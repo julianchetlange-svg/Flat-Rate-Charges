@@ -7,7 +7,7 @@ Usage:
 
 Same rules as the CPM build: invoices split evenly across the assets on them; registration/tax
 sub-categories and non-fleet categories (Insulation Blower, Holtec Saw, Ancillary Materials) and rows
-without a unit number removed; month = invoice transaction date, Jan-Oct 2026. Pickups and cargo vans
+without a unit number removed; invoices with status Canceled, Internal Charge or Rejected removed; month = invoice transaction date, Jan-Oct 2026. Pickups and cargo vans
 keep the CPM standard ($0.14 x miles).
 """
 import sys, json
@@ -15,6 +15,11 @@ import pandas as pd
 
 spend, src, out = sys.argv[1:4]
 SP = pd.read_excel(spend)
+# Invoices that are not real spend: drop by status (column B) - Canceled/Cancelled, Internal Charge, Rejected (user, 11/23/2026)
+_st = SP['Subcontractor Invoice Status'].astype(str).str.lower()
+_drop = _st.str.contains(r'cancel|internal charge|reject', regex=True)
+if _drop.any(): print(f'Excluded {int(_drop.sum())} invoice rows by status: ' + ', '.join(f'{k} {v}' for k, v in SP.loc[_drop, 'Subcontractor Invoice Status'].value_counts().items()))
+SP = SP[~_drop].copy()
 amt = 'Subcontractor Invoice Total'
 SP['dt'] = pd.to_datetime(SP['Subcontractor Invoice Transaction Date'], format='mixed')
 SP = SP[(SP.dt.dt.year == 2026) & (SP.dt.dt.month <= 10)].copy(); SP['Month'] = SP.dt.dt.month
