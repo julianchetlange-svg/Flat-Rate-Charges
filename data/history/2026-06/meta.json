@@ -1,0 +1,6 @@
+{
+ "month": "2026-06",
+ "status": "billed (2026 program)",
+ "source": "old_billing_2026.json",
+ "note": "2026 flat-rate files: base by asset class, $0.42/store mile, $36 Lytx camera, damages; 450 left out"
+}

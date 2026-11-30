@@ -1,0 +1,354 @@
+"""Monthly flat-rate run: update the variable (maintenance) rates on the rolling 12 and bill the month just ended.
+
+Run on the 1st (option B, user 11/23/2026): the run on the 1st of month N+1 bills month N. Rates come from the rolling
+12 months ending with month N (Fexa spend from scripts/rolling12_spend.py) and are applied to month N's miles/hours.
+
+Inputs (all in data/):
+  rates_2027_locked.json   fixed charge by rate type, locked for 2027 (base + 0.40% buffer + registration + GPS + Lytx)
+  roster.json              scripts/roster.py: who each unit bills to (Asset Location rule), status, template
+  spend_r12.json           scripts/rolling12_spend.py: Fexa spend by unit and month for the 12-month window
+  miles/YYYY-MM.json       scripts/geotab_miles.py
+  hours/YYYY-MM.json       scripts/load_monthly_hours.py (user's workbook) or scripts/dvir_hours.py
+  usage_history.json       miles/hours by unit and month (seeded from usage_2026.json + prior_miles.json; each run adds
+                           the billed month)
+
+Variable rates (same rules as the 2027 build):
+  per mile / per hour   12-month Fexa spend / 12-month miles or hours of the type's units at flat-rate locations.
+                        A unit-month counts only when it has usage (spend and usage both drop out otherwise), so a missing
+                        reading never inflates the rate. Hour-rated units with no Dec 2025 reading use their own Jan-Oct
+                        average month (as the build did); estimated hours count as usage.
+  flat monthly          trailers, reach truck, scissor lifts: 12-month spend / active unit-months.
+  held                  Pickup $0.14/mi and Car $0.09/mi (locked), 24' Conveyor $0.765/mi (held at its Jan-Oct rate);
+                        16' Van Body borrows the 24' Van Body rate; unit 694028 is left out of the 24' Van Body rate.
+  A type whose rolling 12 cannot be computed keeps its last rate (2027 build value on the first run), flagged.
+
+Bill per unit (Active or Loaner, billed to a flat-rate location): locked fixed + variable rate x the month's miles/hours
+(0 miles = fixed only), or + flat monthly maintenance. Totals by billed-to location.
+
+History (never overwritten): data/history/YYYY-MM/ rates.json, billing_units.csv, billing_locations.csv, meta.json.
+A month marked "sample" (Nov and Dec 2026 trial runs) can be re-run with --replace-sample; a billed month cannot.
+
+Usage:
+  python3 scripts/monthly_run.py 2026-11 --sample [--allow-partial] [--replace-sample] [--xlsx report.xlsx]
+  python3 scripts/monthly_run.py seed      # build usage_history.json and the 2026 Jan-Oct old-billing history
+"""
+import sys, json, csv, argparse, calendar, datetime as dt, collections
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / 'data'
+HIST = DATA / 'history'
+EX = {'353', '355', '355CD', '356', '359', '489', '450', '950'}
+COMBINE = {"24' TA Flatbed": "24' TA Flatbed & Slide", "24' TA Slide Flatbed": "24' TA Flatbed & Slide",
+           'Truck Mounted Forklift': 'Truck Mounted Forklift & 4-Way',
+           '4-Way Truck Mounted Forklift': 'Truck Mounted Forklift & 4-Way',
+           'Tractor TA': 'Tractor (TA & SA)', 'Tractor SA': 'Tractor (TA & SA)'}
+LOCKED_VAR = {'Pickup': 0.14, 'Car': 0.09, "24' Conveyor": 0.765}
+BORROW = {"16' Van Body": "24' Van Body"}
+MAINT_EXCLUDE = {'694028'}
+MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+
+def rtype(template):
+    return COMBINE.get(template, template)
+
+
+def j(p):
+    return json.loads(Path(p).read_text())
+
+
+def window(ym):
+    y, m = map(int, ym.split('-'))
+    out = []
+    for k in range(11, -1, -1):
+        mm = m - k
+        yy = y + (mm - 1) // 12
+        mm = (mm - 1) % 12 + 1
+        out.append(f'{yy}-{mm:02d}')
+    return out
+
+
+# ---------------------------------------------------------------- seed
+def seed():
+    """usage_history.json from usage_2026.json (Jan-Oct 2026) + prior_miles.json (Nov-Dec 2025), and the 2026 Jan-Oct
+    old-program billing by location as history."""
+    U, PM = j(DATA / 'usage_2026.json'), j(DATA / 'prior_miles.json')
+    hist = {}
+    for uid, store, tmpl, mask, vals, _ in U['units']:
+        h = hist.setdefault(uid, {'template': tmpl, 'store': store, 'months': {}})
+        for i, mon in enumerate(U['months']):
+            ym = f'2026-{i + 1:02d}'
+            active = mask[i] == '1'
+            use = vals[i] if vals else None
+            h['months'][ym] = dict(active=active, use=use)
+    for uid, v in PM.items():
+        h = hist.setdefault(uid, {'template': None, 'store': None, 'months': {}})
+        for k, ym in (('nov', '2025-11'), ('dec', '2025-12')):
+            if v.get(k):
+                h['months'][ym] = dict(active=True, use=v[k], src='geotab')
+    (DATA / 'usage_history.json').write_text(json.dumps(dict(meta=dict(seeded=dt.date.today().isoformat(),
+        note='Jan-Oct 2026 from usage_2026.json (CPM report; hours Jan-Aug are lifetime-average estimates); '
+             'Nov-Dec 2025 miles from Geotab (prior_miles.json). Each monthly run adds its month.'), units=hist),
+        separators=(',', ':')))
+    O = j(DATA / 'old_billing_2026.json')
+    for i, mon in enumerate(O['months']):
+        ym = f'2026-{i + 1:02d}'
+        d = HIST / ym
+        d.mkdir(parents=True, exist_ok=True)
+        if (d / 'meta.json').exists():
+            continue
+        with open(d / 'billing_locations.csv', 'w', newline='') as fh:
+            w = csv.writer(fh); w.writerow(['location', 'base', 'variable', 'camera', 'damages', 'total'])
+            for s, v in sorted(O['stores'].items(), key=lambda x: (len(x[0]), x[0])):
+                if s == '450':
+                    continue                                   # straight P&L, never part of the flat rate
+                b, va, c, dm = (v[k][i] for k in ('base', 'variable', 'camera', 'damages'))
+                w.writerow([s, b, va, c, dm, round(b + va + c + dm, 2)])
+        (d / 'meta.json').write_text(json.dumps(dict(month=ym, status='billed (2026 program)', source='old_billing_2026.json',
+            note='2026 flat-rate files: base by asset class, $0.42/store mile, $36 Lytx camera, damages; 450 left out'), indent=1))
+    print(f'usage_history.json: {len(hist)} units; history seeded for 2026-01..2026-{len(O["months"]):02d}')
+
+
+# ---------------------------------------------------------------- rates
+def unit_usage(hist, uid, ym, meas):
+    m = hist.get(uid, {}).get('months', {}).get(ym)
+    if m and m.get('use') is not None and m['use'] > 0:
+        return m['use']
+    if meas == 'hour' and ym < '2026-01':                     # no hour readings before 2026: unit's own average month
+        vals = [x['use'] for k, x in hist.get(uid, {}).get('months', {}).items()
+                if k.startswith('2026') and x.get('use')]
+        return sum(vals) / len(vals) if vals else 0
+    return 0
+
+
+def unit_active(hist, roster, uid, ym, spend):
+    m = hist.get(uid, {}).get('months', {}).get(ym)
+    if m is not None:
+        return bool(m.get('active')) or spend > 0
+    jan = hist.get(uid, {}).get('months', {}).get('2026-01', {}).get('active')
+    if ym < '2026-01':
+        return bool(spend) or bool(jan)
+    r = roster.get(uid)
+    return bool(spend) or bool(r and r['status'] in ('Active', 'Loaner'))
+
+
+def compute_rates(ym, locked, roster, spend, hist, prev):
+    W = window(ym)
+    if spend['window'] != [W[0], W[-1]]:
+        sys.exit(f"spend_r12.json covers {spend['window']}, but billing {ym} needs {W[0]}..{W[-1]}")
+    S = spend['units']
+    # template and store for every unit seen anywhere
+    info = {}
+    for uid, h in hist.items():
+        info[uid] = dict(t=h.get('template'), s=h.get('store'))
+    for uid, v in S.items():
+        info.setdefault(uid, dict(t=v.get('tmpl'), s=None))
+        info[uid]['t'] = info[uid]['t'] or v.get('tmpl')
+    for uid, r in roster.items():
+        info[uid] = dict(t=r['template'], s=r['billed_to'])              # current roster wins
+    acc = collections.defaultdict(lambda: dict(spend=0.0, use=0.0, unit_months=0, units=set(), dropped_months=0))
+    for uid, x in info.items():
+        t = rtype(x['t'] or '')
+        if t not in locked or x['s'] in EX or x['s'] is None or uid in MAINT_EXCLUDE:
+            continue
+        L = locked[t]
+        sp = S.get(uid, {}).get('months', {})
+        a = acc[t]
+        for m in W:
+            s = sp.get(m, 0.0)
+            if L['per']:
+                u = unit_usage(hist, uid, m, L['per'])
+                if u > 0:
+                    a['spend'] += s; a['use'] += u; a['unit_months'] += 1; a['units'].add(uid)
+                elif s > 0:
+                    a['dropped_months'] += 1
+            else:
+                if unit_active(hist, roster, uid, m, s):
+                    a['spend'] += s; a['unit_months'] += 1; a['units'].add(uid)
+    rates = {}
+    for t, L in locked.items():
+        a = acc.get(t)
+        p = (prev or {}).get(t, {})
+        last_var = p.get('variable_rate', L['variable_rate'])
+        last_flat = p.get('flat_maint', L['flat_maint'])
+        r = dict(rate_class=L['rate_class'], fixed=L['fixed'], per=L['per'], build_variable=L['variable_rate'],
+                 build_flat=L['flat_maint'], units=len(a['units']) if a else 0,
+                 spend_12=round(a['spend'], 2) if a else 0, use_12=round(a['use'], 1) if a else 0,
+                 unit_months=a['unit_months'] if a else 0, dropped_months=a['dropped_months'] if a else 0, note=None)
+        if L['per']:
+            if t in LOCKED_VAR:
+                r['variable_rate'], r['note'] = LOCKED_VAR[t], 'locked' if t != "24' Conveyor" else 'held at Jan-Oct rate'
+            elif a and a['use'] > 0:
+                r['variable_rate'] = round(a['spend'] / a['use'], 4)
+            else:
+                r['variable_rate'], r['note'] = last_var, 'no usable data: last rate kept'
+            r['flat_maint'] = 0.0
+        else:
+            r['variable_rate'] = None
+            if a and a['unit_months']:
+                r['flat_maint'] = round(a['spend'] / a['unit_months'], 2)
+            else:
+                r['flat_maint'], r['note'] = last_flat, 'no usable data: last rate kept'
+        rates[t] = r
+    for t, src in BORROW.items():
+        rates[t]['variable_rate'] = rates[src]['variable_rate']
+        rates[t]['note'] = f'borrows {src}'
+    return rates
+
+
+# ---------------------------------------------------------------- billing
+def bill(ym, rates, roster, miles, hours):
+    rows = []
+    for uid, r in roster.items():
+        if not r['charge'] or r['status'] not in ('Active', 'Loaner'):
+            continue
+        t = rtype(r['template'])
+        R = rates[t]
+        use, basis = None, None
+        if R['per'] == 'mile':
+            m = miles['units'].get(uid)
+            use, basis = (m['miles'], 'geotab') if m else (0.0, 'no geotab row')
+            if use == 0 and m:
+                basis = 'geotab: 0 miles'
+            var = round(R['variable_rate'] * use, 2)
+        elif R['per'] == 'hour':
+            h = hours['units'].get(uid)
+            if h is None or h.get('hours') is None:
+                use, basis = 0.0, 'no hours'
+            else:
+                use, basis = h['hours'], h['status'] + (f" ({h['basis']})" if h.get('basis') and h['status'] != 'actual' else '')
+            var = round(R['variable_rate'] * use, 2)
+        else:
+            var, basis = R['flat_maint'], 'flat monthly'
+        rows.append(dict(unit=uid, template=r['template'], rate_type=t, store=r['store'], billed_to=r['billed_to'],
+                         rule=r['rule'], status=r['status'], fixed=R['fixed'], per=R['per'],
+                         rate=R['variable_rate'] if R['per'] else R['flat_maint'], usage=use, usage_basis=basis,
+                         variable=var, total=round(R['fixed'] + var, 2)))
+    return rows
+
+
+def write_history(ym, rates, rows, meta, replace_sample):
+    d = HIST / ym
+    if (d / 'meta.json').exists():
+        old = j(d / 'meta.json')
+        if not (old.get('status') == 'sample' and replace_sample):
+            sys.exit(f'{ym} already in history ({old.get("status")}); history is never overwritten'
+                     + (' (use --replace-sample to re-run a sample month)' if old.get('status') == 'sample' else ''))
+    d.mkdir(parents=True, exist_ok=True)
+    (d / 'rates.json').write_text(json.dumps(rates, indent=1))
+    with open(d / 'billing_units.csv', 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    loc = collections.defaultdict(lambda: [0, 0.0, 0.0, 0.0])
+    for r in rows:
+        x = loc[r['billed_to']]; x[0] += 1; x[1] += r['fixed']; x[2] += r['variable']; x[3] += r['total']
+    with open(d / 'billing_locations.csv', 'w', newline='') as fh:
+        w = csv.writer(fh); w.writerow(['location', 'units', 'fixed', 'variable', 'total'])
+        for k in sorted(loc, key=lambda s: (len(s), s)):
+            w.writerow([k, loc[k][0], round(loc[k][1], 2), round(loc[k][2], 2), round(loc[k][3], 2)])
+    (d / 'meta.json').write_text(json.dumps(meta, indent=1))
+    return loc
+
+
+def add_usage(ym, hist_doc, roster, miles, hours):
+    H = hist_doc['units']
+    for uid, m in miles['units'].items():
+        h = H.setdefault(uid, {'template': m['template'], 'store': m['billed_to'], 'months': {}})
+        h['months'][ym] = dict(active=True, use=m['miles'], src='geotab')
+    for uid, x in hours['units'].items():
+        if x.get('hours') is None:
+            continue
+        r = roster.get(uid, {})
+        h = H.setdefault(uid, {'template': r.get('template') or x.get('template'), 'store': r.get('billed_to'), 'months': {}})
+        h['months'][ym] = dict(active=True, use=x['hours'], src=x['status'])
+    (DATA / 'usage_history.json').write_text(json.dumps(hist_doc, separators=(',', ':')))
+
+
+def previous_rates(ym):
+    ms = sorted(p.name for p in HIST.glob('*') if (p / 'rates.json').exists() and p.name < ym)
+    return j(HIST / ms[-1] / 'rates.json') if ms else None
+
+
+def xlsx_report(path, ym, rates, rows, loc, meta):
+    import openpyxl
+    from openpyxl.styles import Font, PatternFill, Alignment
+    wb = openpyxl.Workbook()
+    hdr = Font(bold=True, color='FFFFFF'); fill = PatternFill('solid', fgColor='415635')
+    def sheet(ws, head, data, money=(), widths=None):
+        ws.append(head)
+        for c in ws[1]: c.font = hdr; c.fill = fill; c.alignment = Alignment(wrap_text=True, vertical='top')
+        for r in data: ws.append(r)
+        for col in money:
+            for c in ws[col][1:]: c.number_format = '$#,##0.00'
+        for i, c in enumerate(ws[1], 1):
+            ws.column_dimensions[c.column_letter].width = (widths or {}).get(i, max(10, min(38, len(str(c.value)) + 4)))
+        ws.freeze_panes = 'B2'
+    ws = wb.active; ws.title = 'Summary'
+    tag = 'SAMPLE – not billed' if meta['status'] == 'sample' else 'Billed'
+    ws.append([f'Fleet Flat Rate – {MON[int(ym[5:]) - 1]} {ym[:4]} ({tag})']); ws['A1'].font = Font(bold=True, size=14)
+    ws.append([f"Rates: rolling 12 {meta['window'][0]} to {meta['window'][1]}; fixed charges locked at 2027 build values"])
+    for w in meta.get('warnings', []): ws.append([f'Warning: {w}'])
+    ws.append([])
+    ws.append(['Units billed', len(rows)]); ws.append(['Fixed', sum(r['fixed'] for r in rows)])
+    ws.append(['Variable', sum(r['variable'] for r in rows)]); ws.append(['Total', sum(r['total'] for r in rows)])
+    for r in ws.iter_rows(min_row=ws.max_row - 2, max_row=ws.max_row):
+        r[1].number_format = '$#,##0.00'
+    ws.column_dimensions['A'].width = 28; ws.column_dimensions['B'].width = 16
+    sheet(wb.create_sheet('By Location'), ['Location', 'Units', 'Fixed', 'Variable', 'Total'],
+          [[k, v[0], round(v[1], 2), round(v[2], 2), round(v[3], 2)] for k, v in sorted(loc.items(), key=lambda x: (len(x[0]), x[0]))],
+          money=('C', 'D', 'E'))
+    sheet(wb.create_sheet('Rates'), ['Rate Type', 'Class', 'Fixed / Mo (locked)', 'Per', 'Variable Rate (this month)',
+          'Variable Rate (2027 build)', 'Flat Maint / Mo (this month)', 'Flat Maint / Mo (2027 build)', 'Units in Rate',
+          '12-mo Spend', '12-mo Miles / Hours', 'Unit-Months', 'Note'],
+          [[t, r['rate_class'], r['fixed'], r['per'], r['variable_rate'], r['build_variable'], r['flat_maint'] if not r['per'] else None,
+            r['build_flat'] if not r['per'] else None, r['units'], r['spend_12'], r['use_12'] or None, r['unit_months'], r['note']]
+           for t, r in sorted(rates.items())], money=('C', 'G', 'H', 'J'))
+    for col in ('E', 'F'):
+        for c in wb['Rates'][col][1:]: c.number_format = '$0.0000'
+    sheet(wb.create_sheet('By Unit'), ['Unit', 'Template', 'Rate Type', 'Store', 'Billed To', 'Billing Rule', 'Status',
+          'Fixed', 'Per', 'Rate', 'Miles / Hours', 'Usage Basis', 'Variable', 'Total'],
+          [[r['unit'], r['template'], r['rate_type'], r['store'], r['billed_to'], r['rule'], r['status'], r['fixed'], r['per'],
+            r['rate'], r['usage'], r['usage_basis'], r['variable'], r['total']]
+           for r in sorted(rows, key=lambda r: ((len(r['billed_to']), r['billed_to']), r['rate_type'], r['unit']))],
+          money=('H', 'M', 'N'))
+    wb.save(path)
+
+
+def run(ym, sample, allow_partial, replace_sample, xlsx):
+    locked = j(DATA / 'rates_2027_locked.json')['types']
+    roster = {r['unit']: r for r in j(DATA / 'roster.json')['units']}
+    spend = j(DATA / 'spend_r12.json')
+    miles, hours = j(DATA / 'miles' / f'{ym}.json'), j(DATA / 'hours' / f'{ym}.json')
+    hist_doc = j(DATA / 'usage_history.json')
+    warnings = []
+    if not miles['meta'].get('complete'):
+        msg = miles['meta'].get('note') or 'miles report does not cover the full month'
+        if not allow_partial:
+            sys.exit(f'Stopped: {msg}. Re-pull the Geotab report for the full month, or pass --allow-partial.')
+        warnings.append(msg)
+    if spend['log'].get('warning_empty_months'):
+        warnings.append(f"Fexa spend has empty months: {spend['log']['warning_empty_months']}")
+    add_usage(ym, hist_doc, roster, miles, hours)                 # the billed month joins the rolling 12
+    rates = compute_rates(ym, locked, roster, spend, hist_doc['units'], (previous_rates(ym) or {}))
+    rows = bill(ym, rates, roster, miles, hours)
+    est = sum(1 for r in rows if r['per'] == 'hour' and not str(r['usage_basis']).startswith('actual'))
+    if est:
+        warnings.append(f'{est} hour-rated units billed on estimated hours')
+    meta = dict(month=ym, status='sample' if sample else 'billed', run=dt.datetime.now().isoformat(timespec='seconds'),
+                window=window(ym)[::11], spend_file=spend.get('run'), miles_file=miles['meta']['file'],
+                hours_file=hours['meta'].get('file'), roster_file=j(DATA / 'roster.json')['meta']['file'],
+                units=len(rows), total=round(sum(r['total'] for r in rows), 2), warnings=warnings)
+    loc = write_history(ym, rates, rows, meta, replace_sample)
+    if xlsx:
+        xlsx_report(xlsx, ym, rates, rows, loc, meta)
+    print(json.dumps(meta, indent=1))
+    return meta
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'seed':
+        seed(); sys.exit()
+    ap = argparse.ArgumentParser()
+    ap.add_argument('ym'); ap.add_argument('--sample', action='store_true'); ap.add_argument('--allow-partial', action='store_true')
+    ap.add_argument('--replace-sample', action='store_true'); ap.add_argument('--xlsx')
+    a = ap.parse_args()
+    run(a.ym, a.sample, a.allow_partial, a.replace_sample, a.xlsx)

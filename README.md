@@ -122,3 +122,13 @@ python3 scripts/roster.py Daily_Fleet_Asset_Report.xlsx --csv roster_changes.csv
 ```
 python3 scripts/geotab_miles.py Default_Asset_Utilization_Report_*.xlsx 2026-11   # -> data/miles/2026-11.json
 ```
+
+## Monthly run (Phase 3)
+`scripts/monthly_run.py` bills the month just ended (run on the 1st). Fixed charges are locked for 2027 (`data/rates_2027_locked.json`, from the Rates by Type sheet). Maintenance rates are recomputed on the rolling 12 that ends with the billed month, using the build's rules: spend ÷ usage for units at flat-rate locations, months without usage left out, flat monthly maintenance for trailers etc., pickups/cars locked, the 24' Conveyor held, and the 16' Van Body borrowing the 24' Van Body rate. History in `data/history/YYYY-MM/` is never overwritten (sample months can be re-run with `--replace-sample`). 2026 Jan–Oct old-program billing is seeded by `seed`.
+```
+python3 scripts/monthly_run.py seed                                   # once
+python3 scripts/rolling12_spend.py "Rolling 12 Asset Spend Data.xls" 2026-12-01
+python3 scripts/geotab_miles.py Default_Asset_Utilization_Report_*.xlsx 2026-11
+python3 scripts/monthly_run.py 2026-11 --sample --xlsx Fleet_Flat_Rate_2026-11_Sample.xlsx
+```
+The run stops if the Geotab report doesn't cover the whole month (`--allow-partial` overrides) and lists hour units billed on estimates.
