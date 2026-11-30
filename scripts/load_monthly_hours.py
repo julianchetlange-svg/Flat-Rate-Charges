@@ -9,7 +9,11 @@ Writes data/hours/YYYY-MM.json in the same shape scripts/dvir_hours.py uses (uni
 'actual' or 'estimate' and the estimate basis. If data/hours/YYYY-MM.json already holds a dvir_hours.py result, it is
 kept as data/hours/YYYY-MM.dvir.json for comparison.
 
+Also reads the average-hours workbook (mccoys_avg_monthly_hours_by_asset_*.xlsx), whose "<Mon> YYYY Actual"
+column gives actual hours and "Avg Hrs / Month" the estimate for units without them.
+
 Usage: python3 scripts/load_monthly_hours.py mccoys_monthly_hours_2026_1.xlsx 2026-11
+       python3 scripts/load_monthly_hours.py mccoys_avg_monthly_hours_by_asset_nov2026_1.xlsx 2026-11
 """
 import sys, json, datetime as dt
 from pathlib import Path
@@ -33,10 +37,41 @@ def kind(cell):
     return 'estimate', 'unformatted (treated as estimate)'
 
 
+def load_avg(wb, ym):
+    """Average-hours workbook (mccoys_avg_monthly_hours_by_asset_*.xlsx): "<Mon> YYYY Actual" = actual DVIR hours;
+    blank = estimate from "Avg Hrs / Month" (unit lifetime average; TMFL fleet average for units with no readings)."""
+    y, m = map(int, ym.split('-'))
+    col = f'{MON[m - 1]} {y} Actual'
+    out = {}
+    for sheet, fleet in SHEETS.items():
+        it = wb[sheet].iter_rows(values_only=True)
+        for _ in range(3): next(it)
+        hdr = list(next(it))
+        for r in it:
+            x = dict(zip(hdr, r))
+            a = x.get('Asset #')
+            if not isinstance(a, (int, float)):
+                continue
+            act, avg = x.get(col), x.get('Avg Hrs / Month')
+            if isinstance(act, (int, float)):
+                h, st, basis = act, 'actual', x.get('Basis')
+            elif isinstance(avg, (int, float)):
+                h, st, basis = avg, 'estimate', 'unit lifetime average' + (f' ({x.get("Basis")})' if x.get('Basis') else '')
+            else:
+                continue
+            out[str(int(a))] = dict(hours=round(float(h), 1), status=st, basis=basis, fleet=fleet, template=x.get('Type'),
+                                    location=str(x.get('Location')), reading=x.get('Hours (last validated)'),
+                                    reading_date=str(x.get('Reading Date'))[:10] if x.get('Reading Date') else None)
+    return out
+
+
 def load(path, ym):
     y, m = map(int, ym.split('-'))
     col = MON[m - 1]
     wb = openpyxl.load_workbook(path)          # formatting needed, so not read-only
+    hdr4 = [c.value for c in wb['Store Forklifts'][4]]
+    if f'{col} {y} Actual' in hdr4:
+        return load_avg(openpyxl.load_workbook(path, data_only=True), ym)   # averages are formulas: use cached values
     out = {}
     for sheet, fleet in SHEETS.items():
         ws = wb[sheet]

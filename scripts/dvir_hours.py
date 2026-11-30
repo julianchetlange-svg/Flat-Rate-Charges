@@ -154,7 +154,10 @@ def anchor(path):
                 store['unit_avg'][u] = dict(avg=round(x['Avg Hrs / Month'], 2), basis=x.get('Basis'), file=Path(path).name)
             if isinstance(h, (int, float)) and h > 0 and rd is not None:
                 day = (rd.date() if hasattr(rd, 'date') else d(str(rd)[:10])).isoformat()
-                store['anchors'].setdefault(u, {})[day] = float(h)
+                ua = store['anchors'].setdefault(u, {})
+                for k in [k for k in ua if k[:7] == day[:7]]:    # a newer file supersedes that month's reading
+                    del ua[k]
+                ua[day] = float(h)
                 n += 1
     READINGS.write_text(json.dumps(store, separators=(',', ':'), sort_keys=True))
     print(f'{n} validated readings, {len(store["unit_avg"])} unit averages from {Path(path).name}')
