@@ -96,3 +96,10 @@ Maintenance is set on a rolling 12 months (decided 11/18/2026); the annual rate 
 python3 scripts/dvir_hours.py ingest DVIR-REPORT-MASTER-2026-11-*.csv
 python3 scripts/dvir_hours.py month 2026-11 --csv hours_2026-11.csv   # writes data/hours/2026-11.json
 ```
+
+### Hours of record: the monthly hours workbook
+When the user supplies `mccoys_monthly_hours_2026_*.xlsx` (Store Forklifts / Distribution Forklifts / TMFLs; bold = DVIR actual, gray italic = lifetime-average estimate; TMFLs re-validated with a 4 h/day cap and invoice readings), it is the hours of record for the month:
+```
+python3 scripts/load_monthly_hours.py mccoys_monthly_hours_2026_1.xlsx 2026-11   # -> data/hours/2026-11.json (dvir_hours.py result kept as 2026-11.dvir.json)
+```
+November 2026: the workbook's forklift hours run ~12% below the parser's prorated figures (median ratio 0.88), because the workbook has a real October baseline and covers Thanksgiving week. The parser had to scale 11/2–11/21 to a full month.
