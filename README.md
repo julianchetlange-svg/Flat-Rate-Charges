@@ -110,3 +110,9 @@ November 2026: the workbook's forklift hours run ~12% below the parser's prorate
 python3 scripts/dvir_hours.py anchor mccoys_avg_monthly_hours_by_asset_nov2026.xlsx
 ```
 Validated readings are stored under `anchors` in `data/dvir_readings.json`. The cleaning chain is forced through them, and on their date they replace that day's raw readings, so each month starts from the user's validated reading (December = last clean December reading − validated November reading). Lifetime averages are stored under `unit_avg` and given as the `estimate` for units with no reading in a month (TMFLs with no average: fleet average 18.3 h). `month` never overwrites a workbook-sourced `data/hours/YYYY-MM.json`; it writes `YYYY-MM.dvir.json` instead.
+
+## Billing roster from the Daily Fleet Asset Report
+`scripts/roster.py` reads Fexa's "Daily Fleet Asset Report" and decides who each unit bills to. Rule (user, 11/30/2026): when Asset Location differs from Store Name, the unit bills to the Asset Location, which is resolved as a code ("764 Region 4" → 764), "Region N" (→ 76N), another store's name, or a known spelling variant. Units out at a vendor or job site (EA Construction, Superior Trailers, JRS Road Service, etc.) stay on their Store Number. Confirmed exceptions are in `KEEP`. Unknown locations are flagged `unresolved`.
+```
+python3 scripts/roster.py Daily_Fleet_Asset_Report.xlsx --csv roster_changes.csv   # -> data/roster.json
+```
