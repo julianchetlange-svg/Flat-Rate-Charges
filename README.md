@@ -80,3 +80,19 @@ When a newer Fexa Asset Spend export arrives before the CPM report is rebuilt, `
 ## Rolling 12-month maintenance
 
 Maintenance is set on a rolling 12 months (decided 11/18/2026); the annual rate is adjusted up or down on it instead of a quarterly review. `scripts/prior_spend.py` loads the prior Nov–Dec Fexa spend into `data/prior_spend.json`, and `build_data.py` adds it to the unit-month rates (forklifts, TMFLs, trailers, other equipment). Per-mile truck rates use `data/prior_miles.json` (`scripts/prior_miles.py`, Geotab Nov–Dec 2025); a prior month counts for a unit only when Geotab has its miles that month.
+
+## Monthly hours from HedronMX DVIR (forklifts, TMFLs)
+
+`scripts/dvir_hours.py` turns the daily HedronMX "DVIR Report - YYYY-MM-DD" emails (attachment `DVIR-REPORT-MASTER-YYYY-MM-DD.csv`, sent ~6:30 AM CT the next day to mccoysfleet@gmail.com) into monthly hours for hour-rated units.
+
+- `engineHours` is the hour-meter reading keyed at that day's inspection (0 = no inspection), so hours are a difference of readings.
+- **ingest** keeps every non-zero reading for hour-rated units in `data/dvir_readings.json` (unit → date → readings); nothing is dropped, so history is never lost.
+- **clean**: per unit, the longest chain of readings that never falls by more than 0.5 h and rises no faster than 20 h a day. This removes keying errors (extra digit, odometer or another unit's meter).
+- **month**: hours = last clean reading in the month − last clean reading before it. With no baseline (November 2026, the feed's first month) the in-month change is scaled to the full month (status `prorated`, needs ≥ 7 days between readings). Otherwise `no reading`.
+- Flags: meter did not move; hours above 3× the type's median (TMFLs with a meter above 8,000 h are probably the truck's engine hours).
+- Units match on unit number in `vehicleName`, then serial number. Rentals and units not on the roster are kept under `unmatched`.
+
+```
+python3 scripts/dvir_hours.py ingest DVIR-REPORT-MASTER-2026-11-*.csv
+python3 scripts/dvir_hours.py month 2026-11 --csv hours_2026-11.csv   # writes data/hours/2026-11.json
+```
