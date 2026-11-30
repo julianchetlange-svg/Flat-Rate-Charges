@@ -116,3 +116,9 @@ Validated readings are stored under `anchors` in `data/dvir_readings.json`. The 
 ```
 python3 scripts/roster.py Daily_Fleet_Asset_Report.xlsx --csv roster_changes.csv   # -> data/roster.json
 ```
+
+## Monthly miles from Geotab
+`scripts/geotab_miles.py` reads the Geotab "Asset Utilization Report" (sheet Report, header row 12; Distance driven = miles, Odometer). Rows with no VIN are dropped. Units match on VIN = Asset Serial Number on `data/roster.json`, then on the unit number in Asset. Rows not on the roster (rentals, For Sale, OOS Risk units off the asset list) are ignored and listed. Road units on the roster with no row or 0 miles are recorded at 0 (fixed charge only). A report that doesn't cover the whole month (To must be the 1st of the next month) is flagged `partial`; miles are not scaled.
+```
+python3 scripts/geotab_miles.py Default_Asset_Utilization_Report_*.xlsx 2026-11   # -> data/miles/2026-11.json
+```
