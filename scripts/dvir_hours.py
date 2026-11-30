@@ -38,6 +38,7 @@ MAX_PER_DAY = 20.0      # hours a meter can plausibly add per calendar day
 DOWN_TOL = 0.5          # a reading may sit this far below the previous one (rounding / re-keying)
 MIN_DAYS = 7            # a prorated month needs readings at least this many days apart
 CHECK_X = 3.0           # flag hours above this multiple of the template's median for the month
+TMFL_FLEET_AVG = 18.3   # h/month for TMFLs with no readings (user's workbook, through 11/28/2026)
 EX = {'353', '355', '355CD', '356', '359', '489', '450', '950'}
 
 
@@ -129,26 +130,62 @@ def ingest(files, roster):
     return store
 
 
+# ---------------------------------------------------------------- validated anchors from the user's workbook
+def anchor(path):
+    """Load "Hours (last validated)" + "Reading Date" per unit from the user's average-hours workbook
+    (mccoys_avg_monthly_hours_by_asset_*.xlsx: Store Forklifts / Distribution Forklifts / TMFLs, header row 4) as
+    validated meter readings, and "Avg Hrs / Month" as each unit's lifetime average (fallback for no-reading months)."""
+    import openpyxl
+    store = json.loads(READINGS.read_text()) if READINGS.exists() else {'readings': {}, 'unmatched': {}, 'files': {}}
+    store.setdefault('anchors', {}); store.setdefault('unit_avg', {})
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    n = 0
+    for s in ('Store Forklifts', 'Distribution Forklifts', 'TMFLs'):
+        it = wb[s].iter_rows(values_only=True)
+        for _ in range(3): next(it)
+        hdr = list(next(it))
+        for r in it:
+            x = dict(zip(hdr, r))
+            a, h, rd = x.get('Asset #'), x.get('Hours (last validated)'), x.get('Reading Date')
+            if not isinstance(a, (int, float)):
+                continue
+            u = str(int(a))
+            if isinstance(x.get('Avg Hrs / Month'), (int, float)):
+                store['unit_avg'][u] = dict(avg=round(x['Avg Hrs / Month'], 2), basis=x.get('Basis'), file=Path(path).name)
+            if isinstance(h, (int, float)) and h > 0 and rd is not None:
+                day = (rd.date() if hasattr(rd, 'date') else d(str(rd)[:10])).isoformat()
+                store['anchors'].setdefault(u, {})[day] = float(h)
+                n += 1
+    READINGS.write_text(json.dumps(store, separators=(',', ':'), sort_keys=True))
+    print(f'{n} validated readings, {len(store["unit_avg"])} unit averages from {Path(path).name}')
+
+
 # ---------------------------------------------------------------- cleaning and monthly hours
 def d(s):
     return dt.date.fromisoformat(s)
 
 
-def clean_chain(series):
-    """series: {date: [readings]} -> sorted [(date, reading)] on the longest plausible chain, and the dropped points."""
-    pts = sorted((d(day), v) for day, vals in series.items() for v in vals)
+def clean_chain(series, anchors=None):
+    """series: {date: [readings]} -> sorted [(date, reading)] on the longest plausible chain, and the dropped points.
+    anchors: {date: reading} validated by the user (anchor command); they carry a large weight so the chain runs
+    through them, and on their date they replace that day's raw readings."""
+    anchors = anchors or {}
+    pts = sorted({(d(day), v) for day, vals in series.items() if day not in anchors for v in vals} |
+                 {(d(day), v) for day, v in anchors.items()})
+    adates = {d(k) for k in anchors}
+    w = [1000 if p[0] in adates else 1 for p in pts]
     n = len(pts)
     if n == 0:
         return [], []
-    best, prev = [1] * n, [-1] * n
+    best, prev = w[:], [-1] * n
     for j in range(n):
         for i in range(j):
             gap = (pts[j][0] - pts[i][0]).days
             if gap <= 0:
                 continue                                       # one reading per day on the chain
             rise = pts[j][1] - pts[i][1]
-            if -DOWN_TOL <= rise <= MAX_PER_DAY * gap and best[i] + 1 > best[j]:
-                best[j], prev[j] = best[i] + 1, i
+            if -DOWN_TOL <= rise <= MAX_PER_DAY * gap and best[i] + w[j] > best[j]:
+                best[j], prev[j] = best[i] + w[j], i
     # longest chain; ties go to the one ending latest (most recent meter wins)
     j = max(range(n), key=lambda k: (best[k], pts[k][0], -pts[k][1]))
     keep = []
@@ -196,13 +233,19 @@ def run_month(ym, roster, csv_out=None):
     out, rows = {}, []
     for u in units:
         a = by_unit[u]
-        chain, dropped = clean_chain(store['readings'].get(u, {}))
+        chain, dropped = clean_chain(store['readings'].get(u, {}), store.get('anchors', {}).get(u))
         r = month_hours(chain, ym)
         r.update(template=a[4], store=str(a[0]), asset_location=a[11] if len(a) > 11 else None,
                  status_asset=a[8], charge=str(a[0]) not in EX,
                  dropped=[[p[0].isoformat(), p[1]] for p in dropped])
         if r['status'] != 'no reading' and r['hours'] == 0:
             r['flag'] = 'meter did not move'
+        if r['status'] == 'no reading':             # fallback the user's workbooks use: unit lifetime avg, else TMFL fleet avg
+            ua = store.get('unit_avg', {}).get(u)
+            if ua:
+                r['estimate'], r['estimate_basis'] = ua['avg'], 'unit lifetime average'
+            elif 'Truck Mounted' in a[4]:
+                r['estimate'], r['estimate_basis'] = TMFL_FLEET_AVG, 'TMFL fleet average'
         out[u] = r
     # outliers vs the template median (charge units with hours)
     import statistics
@@ -224,7 +267,12 @@ def run_month(ym, roster, csv_out=None):
     meta = dict(month=ym, built=dt.date.today().isoformat(), feed_days=sorted(k for k in store['files'] if k.startswith(ym)),
                 max_per_day=MAX_PER_DAY, method='last clean reading in month - last clean reading before month; '
                 'prorated to the full month when there is no baseline')
-    (DATA / 'hours' / f'{ym}.json').write_text(json.dumps(dict(meta=meta, units=out), indent=1))
+    dest = DATA / 'hours' / f'{ym}.json'
+    if dest.exists() and json.loads(dest.read_text()).get('meta', {}).get('source') == 'workbook':
+        dest = DATA / 'hours' / f'{ym}.dvir.json'          # never overwrite the user's hours of record
+    meta['source'] = 'dvir'
+    dest.write_text(json.dumps(dict(meta=meta, units=out), indent=1))
+    print(f'-> {dest.relative_to(ROOT)}')
     if csv_out:
         with open(csv_out, 'w', newline='') as fh:
             w = csv.writer(fh)
@@ -261,8 +309,11 @@ if __name__ == '__main__':
     a = sub.add_parser('ingest'); a.add_argument('files', nargs='+'); a.add_argument('--roster', default=str(DATA / 'assets.json'))
     b = sub.add_parser('month'); b.add_argument('ym'); b.add_argument('--roster', default=str(DATA / 'assets.json'))
     b.add_argument('--csv')
+    c = sub.add_parser('anchor'); c.add_argument('workbook')
     args = ap.parse_args()
     if args.cmd == 'ingest':
         ingest(args.files, args.roster)
+    elif args.cmd == 'anchor':
+        anchor(args.workbook)
     else:
         summarize(*run_month(args.ym, args.roster, args.csv))

@@ -103,3 +103,10 @@ When the user supplies `mccoys_monthly_hours_2026_*.xlsx` (Store Forklifts / Dis
 python3 scripts/load_monthly_hours.py mccoys_monthly_hours_2026_1.xlsx 2026-11   # -> data/hours/2026-11.json (dvir_hours.py result kept as 2026-11.dvir.json)
 ```
 November 2026: the workbook's forklift hours run ~12% below the parser's prorated figures (median ratio 0.88), because the workbook has a real October baseline and covers Thanksgiving week. The parser had to scale 11/2–11/21 to a full month.
+
+### Validated starting readings (anchors)
+`mccoys_avg_monthly_hours_by_asset_*.xlsx` (same three sheets) gives each unit's last validated meter reading ("Hours (last validated)", "Reading Date") and lifetime "Avg Hrs / Month":
+```
+python3 scripts/dvir_hours.py anchor mccoys_avg_monthly_hours_by_asset_nov2026.xlsx
+```
+Validated readings are stored under `anchors` in `data/dvir_readings.json`. The cleaning chain is forced through them, and on their date they replace that day's raw readings, so each month starts from the user's validated reading (December = last clean December reading − validated November reading). Lifetime averages are stored under `unit_avg` and given as the `estimate` for units with no reading in a month (TMFLs with no average: fleet average 18.3 h). `month` never overwrites a workbook-sourced `data/hours/YYYY-MM.json`; it writes `YYYY-MM.dvir.json` instead.
