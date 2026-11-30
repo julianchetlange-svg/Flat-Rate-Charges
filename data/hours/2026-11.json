@@ -6855,6 +6855,18 @@
    "location": "355CD",
    "reading": 267.8,
    "reading_date": "2026-11-30"
+  },
+  "235010": {
+   "hours": 0.0,
+   "status": "no usage expected",
+   "basis": "Tractor that sits at the airport (900 Corporate); no hour billing (user, 11/30/2026)",
+   "override": true
+  },
+  "381071": {
+   "hours": 116.2,
+   "status": "estimate",
+   "basis": "Still active (user, 11/30/2026) but not in the hours workbook; DVIR readings 11/10-11/21 (3,792.7 -> 3,835.3) prorated to 30 days. Prorated forklift hours ran ~12% above validated hours in November.",
+   "override": true
   }
  }
 }

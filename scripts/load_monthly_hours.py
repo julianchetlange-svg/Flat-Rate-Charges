@@ -95,6 +95,12 @@ def load(path, ym):
 if __name__ == '__main__':
     path, ym = sys.argv[1], sys.argv[2]
     units = load(path, ym)
+    ov = DATA / 'hours' / 'overrides.json'
+    if ov.exists():                                    # units the workbook lacks (235010 airport tractor, 381071, ...)
+        o = json.loads(ov.read_text())
+        for u, v in {**o.get('always', {}), **o.get(ym, {})}.items():
+            if u not in units:
+                units[u] = dict(v, override=True)
     dest = DATA / 'hours' / f'{ym}.json'
     dest.parent.mkdir(exist_ok=True)
     if dest.exists():
@@ -104,7 +110,7 @@ if __name__ == '__main__':
     meta = dict(month=ym, source='workbook', file=Path(path).name, loaded=dt.date.today().isoformat())
     dest.write_text(json.dumps(dict(meta=meta, units=units), indent=1))
     import collections
-    c = collections.Counter((u['fleet'], u['status']) for u in units.values())
+    c = collections.Counter((u.get('fleet', 'override'), u['status']) for u in units.values())
     for k in sorted(c):
         print(f'{k[0]:22s} {k[1]:9s} {c[k]:4d}')
     print(f'{len(units)} units -> {dest.relative_to(ROOT)}')

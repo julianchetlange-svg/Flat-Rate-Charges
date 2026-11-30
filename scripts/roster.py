@@ -39,7 +39,11 @@ CONFIRM = {}
 KEEP = {('353', 'dayton'),            # 754034: Dayton Distribution, not store 112 Dayton
         ('450', 'new braunfels'),     # 698013: New Braunfels Millwork site, not store 16
         ('355CD', 'pharr'),           # 247025, 758005, 380041, 386038: stay at Pharr Central Delivery
-        ('25', 'sa')}                 # 757010: San Antonio = its own store
+        ('25', 'sa'),                 # 757010: San Antonio = its own store
+        ('450', 'nb window central delivery'),   # 599004, 383004 stay at 450 (user, 11/30/2026)
+        ('450', 'baytown'),           # 754011 stays at 450
+        ('19', 'midland distribution center'),   # 239010 stays at 019 Midland
+        ('355CD', 'fleet')}           # 13064 stays at 355CD
 
 
 def norm_store(s):
