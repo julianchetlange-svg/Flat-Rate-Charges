@@ -1,0 +1,18 @@
+{
+ "month": "2026-11",
+ "status": "sample",
+ "run": "2026-12-01T07:51:18",
+ "window": [
+  "2025-12",
+  "2026-11"
+ ],
+ "spend_file": "2026-12-01",
+ "miles_file": "Default_Asset_Utilization_Report_20261201_074818.xlsx",
+ "hours_file": "avg.xlsx",
+ "roster_file": "dfar.xlsx",
+ "units": 1174,
+ "total": 1673102.3,
+ "warnings": [
+  "162 hour-rated units billed on estimated hours"
+ ]
+}

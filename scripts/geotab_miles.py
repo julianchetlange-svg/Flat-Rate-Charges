@@ -7,8 +7,9 @@ Rows with no VIN are dropped (they read as 0). Match: VIN = Asset Serial Number 
 Units not on the roster (sold, for sale, rentals) are ignored and listed. Roster road units with no Geotab row, or 0
 miles, pay the fixed charge with $0 variable; their zero month does not count toward the rate average.
 
-The report period must cover the whole month: To = the 1st of the next month 00:00 (Days = days in month). A
-report that stops short (e.g. pulled during the last day) is flagged "partial"; the miles are NOT scaled.
+The report period must cover the whole month: From = the 1st, To = the last day (Geotab's To is inclusive; Days = To -
+From). A report pulled on or before the last day (pull stamp in the file name, _YYYYMMDD_HHMMSS) is flagged "partial";
+the miles are NOT scaled.
 
 Usage: python3 scripts/geotab_miles.py Default_Asset_Utilization_Report_*.xlsx 2026-11 [--csv out.csv]
 Writes data/miles/YYYY-MM.json.
@@ -50,9 +51,15 @@ def run(path, ym, roster_path):
     y, m = map(int, ym.split('-'))
     meta, rows = read_report(path)
     frm, to, days = meta.get('From'), meta.get('To'), meta.get('Days')
-    full_to = dt.datetime(y + (m == 12), m % 12 + 1, 1)
+    # Geotab's To is an inclusive date (To 11/30 = through the end of 11/30; Days = To - From), so a full month reads
+    # From = the 1st, To = the last day (or the 1st of next month). A report pulled ON the last day still says To = the
+    # last day but stops at the pull time: its file name carries the pull stamp, checked below.
+    last = dt.datetime(y, m, calendar.monthrange(y, m)[1])
     first = dt.datetime(y, m, 1)
-    complete = (frm == first and to == full_to)
+    complete = frm == first and to in (last, last + dt.timedelta(days=1))
+    stamp = re.search(r'_(\d{8})_\d{6}', Path(path).name)
+    if complete and stamp and dt.datetime.strptime(stamp.group(1), '%Y%m%d') <= last:
+        complete = False                                  # pulled before the month was over
     R = json.loads(Path(roster_path).read_text())['units']
     by_vin = {str(r['serial']).strip().upper(): r for r in R if r.get('serial')}
     by_unit = {r['unit']: r for r in R}
@@ -79,7 +86,7 @@ def run(path, ym, roster_path):
                         billed_to=r['billed_to'], charge=r['charge'], status=r['status'])
     m_meta = dict(month=ym, file=Path(path).name, report_from=str(frm), report_to=str(to), days=days,
                   complete=complete, built=dt.date.today().isoformat(),
-                  note=None if complete else f'partial: report covers {frm} to {to} ({days} days), not the full month; miles not scaled')
+                  note=None if complete else f'partial: report {frm:%m/%d} to {to:%m/%d} pulled before the month ended ({Path(path).name}); miles not scaled')
     (DATA / 'miles').mkdir(exist_ok=True)
     (DATA / 'miles' / f'{ym}.json').write_text(json.dumps(dict(meta=m_meta, units=units, unmatched=unmatched,
                                                                duplicates=dup), indent=1))

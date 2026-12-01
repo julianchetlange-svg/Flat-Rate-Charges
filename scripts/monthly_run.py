@@ -132,10 +132,12 @@ def unit_active(hist, roster, uid, ym, spend):
     return bool(spend) or bool(r and r['status'] in ('Active', 'Loaner'))
 
 
-def compute_rates(ym, locked, roster, spend, hist, prev):
+def compute_rates(ym, locked, roster, spend, hist, prev, skip_latest=False):
     W = window(ym)
     if spend['window'] != [W[0], W[-1]]:
         sys.exit(f"spend_r12.json covers {spend['window']}, but billing {ym} needs {W[0]}..{W[-1]}")
+    if skip_latest:                       # the billed month's invoices are still coming in on the 1st: leave it out of
+        W = W[:-1]                        # the rate (spend and usage both), so the rate rests on 11 complete months
     S = spend['units']
     # template and store for every unit seen anywhere
     info = {}
