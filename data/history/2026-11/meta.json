@@ -1,7 +1,7 @@
 {
  "month": "2026-11",
  "status": "sample",
- "run": "2026-12-01T07:51:18",
+ "run": "2026-12-01T07:54:33",
  "window": [
   "2025-12",
   "2026-11"
@@ -11,7 +11,7 @@
  "hours_file": "avg.xlsx",
  "roster_file": "dfar.xlsx",
  "units": 1174,
- "total": 1673102.3,
+ "total": 1672556.6,
  "warnings": [
   "162 hour-rated units billed on estimated hours"
  ]

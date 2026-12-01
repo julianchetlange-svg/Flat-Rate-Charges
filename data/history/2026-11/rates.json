@@ -10,8 +10,8 @@
   "use_12": 2630.9,
   "unit_months": 36,
   "dropped_months": 4,
-  "note": null,
-  "variable_rate": 10.6976,
+  "note": "small group: held at 2027 build rate",
+  "variable_rate": 10.1546,
   "flat_maint": 0.0
  },
  "12' Slide Flatbed": {
@@ -55,8 +55,8 @@
   "use_12": 14610.9,
   "unit_months": 11,
   "dropped_months": 1,
-  "note": "borrows 24' Van Body",
-  "variable_rate": 0.4881,
+  "note": "small group: held at 2027 build rate",
+  "variable_rate": 0.4219,
   "flat_maint": 0.0
  },
  "20' Slide Flatbed": {
@@ -115,8 +115,8 @@
   "use_12": 21526.7,
   "unit_months": 12,
   "dropped_months": 0,
-  "note": null,
-  "variable_rate": 0.4881,
+  "note": "small group: held at 2027 build rate",
+  "variable_rate": 0.4219,
   "flat_maint": 0.0
  },
  "3K Yard Forklift": {
@@ -130,8 +130,8 @@
   "use_12": 146.6,
   "unit_months": 12,
   "dropped_months": 0,
-  "note": null,
-  "variable_rate": 8.3669,
+  "note": "small group: held at 2027 build rate",
+  "variable_rate": 7.7387,
   "flat_maint": 0.0
  },
  "4K Yard Forklift": {
@@ -145,8 +145,8 @@
   "use_12": 488.3,
   "unit_months": 12,
   "dropped_months": 0,
-  "note": null,
-  "variable_rate": 4.4943,
+  "note": "small group: held at 2027 build rate",
+  "variable_rate": 4.631,
   "flat_maint": 0.0
  },
  "6K Yard Forklift": {
@@ -280,7 +280,7 @@
   "use_12": 0.0,
   "unit_months": 12,
   "dropped_months": 0,
-  "note": null,
+  "note": "small group: held at 2027 build rate",
   "variable_rate": null,
   "flat_maint": 223.32
  },
@@ -295,9 +295,9 @@
   "use_12": 0.0,
   "unit_months": 19,
   "dropped_months": 0,
-  "note": null,
+  "note": "small group: held at 2027 build rate",
   "variable_rate": null,
-  "flat_maint": 691.08
+  "flat_maint": 493.51
  },
  "Tractor (TA & SA)": {
   "rate_class": "Tractor",
@@ -340,8 +340,8 @@
   "use_12": 0.0,
   "unit_months": 9,
   "dropped_months": 0,
-  "note": null,
+  "note": "small group: held at 2027 build rate",
   "variable_rate": null,
-  "flat_maint": 93.61
+  "flat_maint": 286.93
  }
 }

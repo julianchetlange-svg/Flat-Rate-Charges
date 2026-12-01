@@ -115,7 +115,7 @@ unit,template,rate_type,store,billed_to,rule,status,fixed,per,rate,usage,usage_b
 750053,16' Conveyor,16' Conveyor,85,85,store,Active,795.34,mile,3.3771,177.7,geotab,600.11,1395.45
 750014,16' Conveyor,16' Conveyor,91,91,store,Active,795.34,mile,3.3771,23.6,geotab,79.7,875.04
 749014,16' Conveyor,16' Conveyor,119,119,store,Active,795.34,mile,3.3771,115.6,geotab,390.39,1185.73
-694027,16' Van Body,16' Van Body,119,119,store,Active,1079.77,mile,0.4881,2476.8,geotab,1208.93,2288.7
+694027,16' Van Body,16' Van Body,119,119,store,Active,1079.77,mile,0.4219,2476.8,geotab,1044.96,2124.73
 694002,20' Slide Flatbed,20' Slide Flatbed,114,114,store,Active,993.11,mile,0.5564,347.3,geotab,193.24,1186.35
 694004,20' Slide Flatbed,20' Slide Flatbed,3,3,store,Active,993.11,mile,0.5564,875.5,geotab,487.13,1480.24
 694003,20' Slide Flatbed,20' Slide Flatbed,24,24,store,Active,993.11,mile,0.5564,1302.4,geotab,724.66,1717.77
@@ -170,7 +170,7 @@ unit,template,rate_type,store,billed_to,rule,status,fixed,per,rate,usage,usage_b
 596006,Pickup,Pickup,115,115,store,Active,631.55,mile,0.14,2320.8,geotab,324.91,956.46
 596007,Pickup,Pickup,8,8,store,Active,631.55,mile,0.14,1403.7,geotab,196.52,828.07
 596003,Pickup,Pickup,735,735,store,Active,631.55,mile,0.14,739.4,geotab,103.52,735.07
-531014,Van Trailer,Van Trailer,900,900,store,Active,133.45,,93.61,,flat monthly,93.61,227.06
+531014,Van Trailer,Van Trailer,900,900,store,Active,133.45,,286.93,,flat monthly,286.93,420.38
 757018,24' TA Flatbed,24' TA Flatbed & Slide,47,762,code,Loaner,1943.49,mile,0.562,1708.8,geotab,960.35,2903.84
 754021,24' TA Flatbed,24' TA Flatbed & Slide,117,117,store,Active,1943.49,mile,0.562,287.7,geotab,161.69,2105.18
 599024,Pickup,Pickup,62,62,store,Active,631.55,mile,0.14,733.8,geotab,102.73,734.28
@@ -389,7 +389,7 @@ unit,template,rate_type,store,billed_to,rule,status,fixed,per,rate,usage,usage_b
 753035,Tractor TA,Tractor (TA & SA),18,18,store,Active,1448.01,mile,0.8451,1797.6,geotab,1519.15,2967.16
 244022,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,38,38,store,Active,717.78,hour,24.1202,34.8,actual,839.38,1557.16
 755018,24' TA Flatbed,24' TA Flatbed & Slide,20,20,store,Active,1943.49,mile,0.562,2525.3,geotab,1419.22,3362.71
-698014,24' Van Body,24' Van Body,17,17,store,Active,1489.69,mile,0.4881,1332.2,geotab,650.25,2139.94
+698014,24' Van Body,24' Van Body,17,17,store,Active,1489.69,mile,0.4219,1332.2,geotab,562.06,2051.75
 244009,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,41,41,store,Active,717.78,hour,24.1202,38.6,actual,931.04,1648.82
 244007,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,20,20,store,Active,717.78,hour,24.1202,14.1,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),340.09,1057.87
 599020,Car,Car,900,900,store,Active,450.82,mile,0.09,569.8,geotab,51.28,502.1
@@ -753,7 +753,7 @@ unit,template,rate_type,store,billed_to,rule,status,fixed,per,rate,usage,usage_b
 386010,6K Yard Forklift,6K Yard Forklift,35,35,store,Active,453.86,hour,6.8503,89.3,actual,611.73,1065.59
 386006,6K Yard Forklift,6K Yard Forklift,18,18,store,Active,453.86,hour,6.8503,132.7,actual,909.03,1362.89
 384071,8K Yard Forklift,8K Yard Forklift,28,28,store,Active,607.15,hour,8.9725,60.0,actual,538.35,1145.5
-444001,Scissor Lift,Scissor Lift,730,730,store,Active,159.0,,691.08,,flat monthly,691.08,850.08
+444001,Scissor Lift,Scissor Lift,730,730,store,Active,159.0,,493.51,,flat monthly,493.51,652.51
 384022,8K Yard Forklift,8K Yard Forklift,55,55,store,Active,607.15,hour,8.9725,36.8,actual,330.19,937.34
 381033,6K Yard Forklift,6K Yard Forklift,103,103,store,Active,453.86,hour,6.8503,67.0,actual,458.97,912.83
 383071,6K Yard Forklift,6K Yard Forklift,49,49,store,Active,453.86,hour,6.8503,97.4,actual,667.22,1121.08
@@ -779,7 +779,7 @@ unit,template,rate_type,store,billed_to,rule,status,fixed,per,rate,usage,usage_b
 382069,6K Yard Forklift,6K Yard Forklift,17,17,same store,Active,453.86,hour,6.8503,87.6,actual,600.09,1053.95
 383020,6K Yard Forklift,6K Yard Forklift,55,55,store,Active,453.86,hour,6.8503,49.6,actual,339.77,793.63
 383069,6K Yard Forklift,6K Yard Forklift,47,47,store,Active,453.86,hour,6.8503,96.0,estimate (unit lifetime average (DVIR (no accepted reading since 11/14))),657.63,1111.49
-384104,10K Yard Forklift,10K Yard Forklift,114,114,store,Active,664.08,hour,10.6976,63.8,actual,682.51,1346.59
+384104,10K Yard Forklift,10K Yard Forklift,114,114,store,Active,664.08,hour,10.1546,63.8,actual,647.86,1311.94
 383055,6K Yard Forklift,6K Yard Forklift,34,34,store,Active,453.86,hour,6.8503,138.9,actual,951.51,1405.37
 384039,8K Yard Forklift,8K Yard Forklift,83,83,store,Active,607.15,hour,8.9725,42.7,estimate (unit lifetime average (DVIR)),383.13,990.28
 384038,8K Yard Forklift,8K Yard Forklift,101,101,store,Active,607.15,hour,8.9725,55.6,actual,498.87,1106.02
@@ -841,7 +841,7 @@ unit,template,rate_type,store,billed_to,rule,status,fixed,per,rate,usage,usage_b
 380037,6K Yard Forklift,6K Yard Forklift,19,19,store,Active,453.86,hour,6.8503,61.0,actual,417.87,871.73
 382048,6K Yard Forklift,6K Yard Forklift,82,82,store,Active,453.86,hour,6.8503,34.0,estimate (unit lifetime average (DVIR (no accepted reading since 10/31))),232.91,686.77
 382052,6K Yard Forklift,6K Yard Forklift,97,97,store,Active,453.86,hour,6.8503,77.4,actual,530.21,984.07
-443133,Scissor Lift,Scissor Lift,730,730,store,Active,159.0,,691.08,,flat monthly,691.08,850.08
+443133,Scissor Lift,Scissor Lift,730,730,store,Active,159.0,,493.51,,flat monthly,493.51,652.51
 381074,8K Yard Forklift,8K Yard Forklift,114,114,store,Active,607.15,hour,8.9725,18.4,actual,165.09,772.24
 380054,6K Yard Forklift,6K Yard Forklift,57,57,store,Active,453.86,hour,6.8503,48.7,actual,333.61,787.47
 381003,6K Yard Forklift,6K Yard Forklift,117,117,store,Active,453.86,hour,6.8503,73.7,actual,504.87,958.73
@@ -892,7 +892,7 @@ unit,template,rate_type,store,billed_to,rule,status,fixed,per,rate,usage,usage_b
 384093,8K Yard Forklift,8K Yard Forklift,113,113,store,Active,607.15,hour,8.9725,70.3,actual,630.77,1237.92
 482021,Pup Trailer,Pup Trailer,75,75,store,Active,67.72,,110.2,,flat monthly,110.2,177.92
 383117,6K Yard Forklift,6K Yard Forklift,114,114,store,Active,453.86,hour,6.8503,90.9,actual,622.69,1076.55
-382016,10K Yard Forklift,10K Yard Forklift,1,1,store,Active,664.08,hour,10.6976,36.9,actual,394.74,1058.82
+382016,10K Yard Forklift,10K Yard Forklift,1,1,store,Active,664.08,hour,10.1546,36.9,actual,374.7,1038.78
 382082,6K Yard Forklift,6K Yard Forklift,3,3,store,Active,453.86,hour,6.8503,83.9,actual,574.74,1028.6
 382012,6K Yard Forklift,6K Yard Forklift,111,111,store,Active,453.86,hour,6.8503,144.2,actual,987.81,1441.67
 383029,6K Yard Forklift,6K Yard Forklift,6,6,store,Active,453.86,hour,6.8503,77.3,actual,529.53,983.39
@@ -921,7 +921,7 @@ unit,template,rate_type,store,billed_to,rule,status,fixed,per,rate,usage,usage_b
 380070,6K Yard Forklift,6K Yard Forklift,108,108,store,Active,453.86,hour,6.8503,97.5,actual,667.9,1121.76
 386002,6K Yard Forklift,6K Yard Forklift,121,121,store,Active,453.86,hour,6.8503,66.0,actual,452.12,905.98
 235010,6K Yard Forklift,6K Yard Forklift,900,900,store,Active,453.86,hour,6.8503,0.0,"no usage expected (Tractor that sits at the airport (900 Corporate); no hour billing (user, 11/30/2026))",0.0,453.86
-384102,10K Yard Forklift,10K Yard Forklift,17,17,store,Active,664.08,hour,10.6976,78.8,estimate (unit lifetime average (DVIR)),842.97,1507.05
+384102,10K Yard Forklift,10K Yard Forklift,17,17,store,Active,664.08,hour,10.1546,78.8,estimate (unit lifetime average (DVIR)),800.18,1464.26
 482027,Pup Trailer,Pup Trailer,75,75,store,Active,67.72,,110.2,,flat monthly,110.2,177.92
 382067,6K Yard Forklift,6K Yard Forklift,17,17,store,Active,453.86,hour,6.8503,96.9,actual,663.79,1117.65
 381094,6K Yard Forklift,6K Yard Forklift,116,116,store,Active,453.86,hour,6.8503,101.5,estimate (unit lifetime average (DVIR)),695.31,1149.17
@@ -1043,7 +1043,7 @@ unit,template,rate_type,store,billed_to,rule,status,fixed,per,rate,usage,usage_b
 384081,8K Yard Forklift,8K Yard Forklift,118,118,store,Active,607.15,hour,8.9725,33.7,actual,302.37,909.52
 482018,Pup Trailer,Pup Trailer,75,75,store,Active,67.72,,110.2,,flat monthly,110.2,177.92
 386039,8K Yard Forklift,8K Yard Forklift,24,24,store,Active,607.15,hour,8.9725,92.9,actual,833.55,1440.7
-384106,3K Yard Forklift,3K Yard Forklift,113,113,store,Active,290.37,hour,8.3669,2.3,actual,19.24,309.61
+384106,3K Yard Forklift,3K Yard Forklift,113,113,store,Active,290.37,hour,7.7387,2.3,actual,17.8,308.17
 383080,6K Yard Forklift,6K Yard Forklift,53,53,store,Active,453.86,hour,6.8503,72.3,actual,495.28,949.14
 381065,8K Yard Forklift,8K Yard Forklift,13,13,store,Active,607.15,hour,8.9725,26.6,actual,238.67,845.82
 384019,8K Yard Forklift,8K Yard Forklift,20,20,store,Active,607.15,hour,8.9725,97.1,actual,871.23,1478.38
@@ -1142,7 +1142,7 @@ unit,template,rate_type,store,billed_to,rule,status,fixed,per,rate,usage,usage_b
 384002,8K Yard Forklift,8K Yard Forklift,113,113,store,Active,607.15,hour,8.9725,67.9,actual,609.23,1216.38
 382053,6K Yard Forklift,6K Yard Forklift,70,70,store,Active,453.86,hour,6.8503,42.4,actual,290.45,744.31
 381006,6K Yard Forklift,6K Yard Forklift,117,117,store,Active,453.86,hour,6.8503,86.3,actual,591.18,1045.04
-383005,4K Yard Forklift,4K Yard Forklift,119,119,store,Active,321.31,hour,4.4943,52.7,actual,236.85,558.16
+383005,4K Yard Forklift,4K Yard Forklift,119,119,store,Active,321.31,hour,4.631,52.7,actual,244.05,565.36
 384066,8K Yard Forklift,8K Yard Forklift,16,16,store,Active,607.15,hour,8.9725,66.0,actual,592.19,1199.34
 485010,Pup Trailer,Pup Trailer,75,75,store,Active,67.72,,110.2,,flat monthly,110.2,177.92
 379007,6K Yard Forklift,6K Yard Forklift,108,108,store,Active,453.86,hour,6.8503,165.0,actual,1130.3,1584.16

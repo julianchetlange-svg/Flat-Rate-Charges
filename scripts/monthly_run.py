@@ -19,6 +19,8 @@ Variable rates (same rules as the 2027 build):
                         average month (as the build did); estimated hours count as usage.
   flat monthly          trailers, reach truck, scissor lifts: 12-month spend / active unit-months.
   held                  Pickup $0.14/mi and Car $0.09/mi (locked), 24' Conveyor $0.765/mi (held at its Jan-Oct rate);
+                        small groups (1-3 flat-rate units: Van Trailer, Scissor Lift, Reach Truck, 3K/4K/10K Yard
+                        Forklift, 16'/24' Van Body) held at the 2027 build rate (user, 12/1/2026);
                         16' Van Body borrows the 24' Van Body rate; unit 694028 is left out of the 24' Van Body rate.
   A type whose rolling 12 cannot be computed keeps its last rate (2027 build value on the first run), flagged.
 
@@ -44,6 +46,9 @@ COMBINE = {"24' TA Flatbed": "24' TA Flatbed & Slide", "24' TA Slide Flatbed": "
            '4-Way Truck Mounted Forklift': 'Truck Mounted Forklift & 4-Way',
            'Tractor TA': 'Tractor (TA & SA)', 'Tractor SA': 'Tractor (TA & SA)'}
 LOCKED_VAR = {'Pickup': 0.14, 'Car': 0.09, "24' Conveyor": 0.765}
+# types with only 1-3 flat-rate units swing on one repair: held at the 2027 build rate all year (user, 12/1/2026)
+HOLD_BUILD = {'Van Trailer', 'Scissor Lift', 'Reach Truck', '3K Yard Forklift', '4K Yard Forklift', '10K Yard Forklift',
+              "16' Van Body", "24' Van Body"}
 BORROW = {"16' Van Body": "24' Van Body"}
 MAINT_EXCLUDE = {'694028'}
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -178,7 +183,9 @@ def compute_rates(ym, locked, roster, spend, hist, prev, skip_latest=False):
                  spend_12=round(a['spend'], 2) if a else 0, use_12=round(a['use'], 1) if a else 0,
                  unit_months=a['unit_months'] if a else 0, dropped_months=a['dropped_months'] if a else 0, note=None)
         if L['per']:
-            if t in LOCKED_VAR:
+            if t in HOLD_BUILD:
+                r['variable_rate'], r['note'] = L['variable_rate'], 'small group: held at 2027 build rate'
+            elif t in LOCKED_VAR:
                 r['variable_rate'], r['note'] = LOCKED_VAR[t], 'locked' if t != "24' Conveyor" else 'held at Jan-Oct rate'
             elif a and a['use'] > 0:
                 r['variable_rate'] = round(a['spend'] / a['use'], 4)
@@ -187,12 +194,16 @@ def compute_rates(ym, locked, roster, spend, hist, prev, skip_latest=False):
             r['flat_maint'] = 0.0
         else:
             r['variable_rate'] = None
-            if a and a['unit_months']:
+            if t in HOLD_BUILD:
+                r['flat_maint'], r['note'] = L['flat_maint'], 'small group: held at 2027 build rate'
+            elif a and a['unit_months']:
                 r['flat_maint'] = round(a['spend'] / a['unit_months'], 2)
             else:
                 r['flat_maint'], r['note'] = last_flat, 'no usable data: last rate kept'
         rates[t] = r
     for t, src in BORROW.items():
+        if t in HOLD_BUILD:
+            continue
         rates[t]['variable_rate'] = rates[src]['variable_rate']
         rates[t]['note'] = f'borrows {src}'
     return rates
