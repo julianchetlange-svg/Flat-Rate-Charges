@@ -1,17 +1,18 @@
 {
  "month": "2026-11",
  "status": "sample",
- "run": "2026-12-01T07:54:33",
+ "run": "2026-12-01T08:06:47",
  "window": [
-  "2025-12",
-  "2026-11"
+  "2025-11",
+  "2026-10"
  ],
- "spend_file": "2026-12-01",
+ "rate_basis": "12 complete months ending the month before (spend archive)",
+ "spend_file": "archive (2026-12-01, Asset_Spend_Data_2026_11_18_2026.xlsx (prior_spend.json))",
  "miles_file": "Default_Asset_Utilization_Report_20261201_074818.xlsx",
  "hours_file": "avg.xlsx",
  "roster_file": "dfar.xlsx",
  "units": 1174,
- "total": 1672556.6,
+ "total": 1681912.09,
  "warnings": [
   "162 hour-rated units billed on estimated hours"
  ]

@@ -138,9 +138,9 @@ def unit_active(hist, roster, uid, ym, spend):
 
 
 def compute_rates(ym, locked, roster, spend, hist, prev, skip_latest=False):
-    W = window(ym)
+    W = window(spend['window'][1])
     if spend['window'] != [W[0], W[-1]]:
-        sys.exit(f"spend_r12.json covers {spend['window']}, but billing {ym} needs {W[0]}..{W[-1]}")
+        sys.exit(f"spend window {spend['window']} is not 12 months")
     if skip_latest:                       # the billed month's invoices are still coming in on the 1st: leave it out of
         W = W[:-1]                        # the rate (spend and usage both), so the rate rests on 11 complete months
     S = spend['units']
@@ -276,6 +276,39 @@ def add_usage(ym, hist_doc, roster, miles, hours):
     (DATA / 'usage_history.json').write_text(json.dumps(hist_doc, separators=(',', ':')))
 
 
+def archive_spend(spend):
+    """Merge a rolling12_spend.py result into data/spend_archive.json (month -> unit -> $). Fexa caps the report at
+    365 days and invoices for the newest month are still being entered on the 1st, so the newest month is stored as
+    partial; a later report's figures replace an earlier one's for every month it covers."""
+    f = DATA / 'spend_archive.json'
+    A = j(f) if f.exists() else {'months': {}, 'partial': [], 'sources': {}}
+    win = window(spend['window'][1])
+    for m in win:
+        A['months'][m] = {u: v['months'][m] for u, v in spend['units'].items() if v['months'].get(m)}
+        A['sources'][m] = spend.get('run')
+    A['partial'] = [m for m in A['partial'] if m not in win] + [win[-1]]
+    A.setdefault('templates', {}).update({u: v.get('tmpl') for u, v in spend['units'].items() if v.get('tmpl')})
+    f.write_text(json.dumps(A, separators=(',', ':')))
+    return A
+
+
+def lagged_spend(ym, A):
+    """Spend for the 12 complete months ending the month before ym, in spend_r12.json's shape."""
+    y, m = map(int, ym.split('-'))
+    prev = f'{y - (m == 1)}-{(m - 2) % 12 + 1:02d}'
+    W = window(prev)
+    miss = [k for k in W if k not in A['months']]
+    part = [k for k in W if k in A['partial']]
+    if miss or part:
+        sys.exit(f'spend archive cannot give 12 complete months {W[0]}..{W[-1]}: missing {miss}, partial {part}')
+    units = {}
+    for k in W:
+        for u, v in A['months'][k].items():
+            units.setdefault(u, {'tmpl': A.get('templates', {}).get(u), 'months': {}})['months'][k] = v
+    return {'window': [W[0], W[-1]], 'run': f"archive ({', '.join(sorted(set(A['sources'][k] for k in W)))})",
+            'units': units, 'log': {}}
+
+
 def previous_rates(ym):
     ms = sorted(p.name for p in HIST.glob('*') if (p / 'rates.json').exists() and p.name < ym)
     return j(HIST / ms[-1] / 'rates.json') if ms else None
@@ -298,7 +331,7 @@ def xlsx_report(path, ym, rates, rows, loc, meta):
     ws = wb.active; ws.title = 'Summary'
     tag = 'SAMPLE – not billed' if meta['status'] == 'sample' else 'Billed'
     ws.append([f'Fleet Flat Rate – {MON[int(ym[5:]) - 1]} {ym[:4]} ({tag})']); ws['A1'].font = Font(bold=True, size=14)
-    ws.append([f"Rates: rolling 12 {meta['window'][0]} to {meta['window'][1]}; fixed charges locked at 2027 build values"])
+    ws.append([f"Maintenance rates: {meta['window'][0]} to {meta['window'][1]} ({meta['rate_basis']}); fixed charges locked at 2027 build values"])
     for w in meta.get('warnings', []): ws.append([f'Warning: {w}'])
     ws.append([])
     ws.append(['Units billed', len(rows)]); ws.append(['Fixed', sum(r['fixed'] for r in rows)])
@@ -326,10 +359,13 @@ def xlsx_report(path, ym, rates, rows, loc, meta):
     wb.save(path)
 
 
-def run(ym, sample, allow_partial, replace_sample, xlsx):
+def run(ym, sample, allow_partial, replace_sample, xlsx, same_month=False):
     locked = j(DATA / 'rates_2027_locked.json')['types']
     roster = {r['unit']: r for r in j(DATA / 'roster.json')['units']}
     spend = j(DATA / 'spend_r12.json')
+    A = archive_spend(spend)
+    if not same_month:                                     # rates on the 12 complete months ending the month before
+        spend = lagged_spend(ym, A)
     miles, hours = j(DATA / 'miles' / f'{ym}.json'), j(DATA / 'hours' / f'{ym}.json')
     hist_doc = j(DATA / 'usage_history.json')
     warnings = []
@@ -338,7 +374,7 @@ def run(ym, sample, allow_partial, replace_sample, xlsx):
         if not allow_partial:
             sys.exit(f'Stopped: {msg}. Re-pull the Geotab report for the full month, or pass --allow-partial.')
         warnings.append(msg)
-    if spend['log'].get('warning_empty_months'):
+    if spend.get('log', {}).get('warning_empty_months'):
         warnings.append(f"Fexa spend has empty months: {spend['log']['warning_empty_months']}")
     add_usage(ym, hist_doc, roster, miles, hours)                 # the billed month joins the rolling 12
     rates = compute_rates(ym, locked, roster, spend, hist_doc['units'], (previous_rates(ym) or {}))
@@ -347,7 +383,8 @@ def run(ym, sample, allow_partial, replace_sample, xlsx):
     if est:
         warnings.append(f'{est} hour-rated units billed on estimated hours')
     meta = dict(month=ym, status='sample' if sample else 'billed', run=dt.datetime.now().isoformat(timespec='seconds'),
-                window=window(ym)[::11], spend_file=spend.get('run'), miles_file=miles['meta']['file'],
+                window=spend['window'], rate_basis='same month (newest month partial)' if same_month else
+                '12 complete months ending the month before (spend archive)', spend_file=spend.get('run'), miles_file=miles['meta']['file'],
                 hours_file=hours['meta'].get('file'), roster_file=j(DATA / 'roster.json')['meta']['file'],
                 units=len(rows), total=round(sum(r['total'] for r in rows), 2), warnings=warnings)
     loc = write_history(ym, rates, rows, meta, replace_sample)
@@ -363,5 +400,6 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('ym'); ap.add_argument('--sample', action='store_true'); ap.add_argument('--allow-partial', action='store_true')
     ap.add_argument('--replace-sample', action='store_true'); ap.add_argument('--xlsx')
+    ap.add_argument('--same-month', action='store_true', help='old basis: rolling 12 ending with the billed month')
     a = ap.parse_args()
-    run(a.ym, a.sample, a.allow_partial, a.replace_sample, a.xlsx)
+    run(a.ym, a.sample, a.allow_partial, a.replace_sample, a.xlsx, a.same_month)
