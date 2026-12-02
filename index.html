@@ -748,6 +748,8 @@ function fillSumView(){
   const sel=$("sumView"); if(sel.options.length) return;
   sel.innerHTML = BILLING.months.slice().reverse().map(m=>`<option value="${m.ym}">${m.label}${m.status==="sample"?" – test run (not billed)":""}</option>`).join("")
     + `<option value="rate">${S.year} rate card (budget at average use)</option>`;
+  const latest = BILLING.months.map(m=>m.ym).sort().pop();       // always open on the most current month
+  sel.value = latest || "rate";
 }
 const useTxt = (u, per) => u==null ? "" : per==="mile" ? `${fmt(u,0)} mi` : `${fmt(u,1)} hrs`;
 const rateTxt = (r, per) => per ? `$${fmt(r, per==="mile"?4:2)}/${per==="mile"?"mi":"hr"}` : "flat";
