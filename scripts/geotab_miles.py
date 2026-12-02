@@ -108,6 +108,6 @@ if __name__ == '__main__':
     print(f'Geotab rows not on roster: {len(unm)}; duplicate matches: {dup}')
     if a.csv:
         with open(a.csv, 'w', newline='') as fh:
-            w = csv.writer(fh); w.writerow(['unit', 'template', 'billed_to', 'charge', 'miles', 'odometer', 'match', 'geotab_asset'])
+            w = csv.writer(fh, lineterminator='\n'); w.writerow(['unit', 'template', 'billed_to', 'charge', 'miles', 'odometer', 'match', 'geotab_asset'])
             for k, u in sorted(units.items()):
                 w.writerow([k, u['template'], u['billed_to'], u['charge'], u['miles'], u['odometer'], u['match'], u['geotab_asset']])

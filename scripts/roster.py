@@ -110,5 +110,5 @@ if __name__ == '__main__':
           f'{sum(r["charge"] for r in rows)} on flat rate')
     if a.csv:
         with open(a.csv, 'w', newline='') as fh:
-            w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader()
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator='\n'); w.writeheader()
             w.writerows(r for r in rows if r['rule'] not in ('store', 'same store'))

@@ -278,7 +278,7 @@ def run_month(ym, roster, csv_out=None):
     print(f'-> {dest.relative_to(ROOT)}')
     if csv_out:
         with open(csv_out, 'w', newline='') as fh:
-            w = csv.writer(fh)
+            w = csv.writer(fh, lineterminator='\n')
             w.writerow(['unit', 'template', 'store', 'charge', 'status', 'hours', 'readings_in_month', 'first', 'last',
                         'readings_dropped', 'flag'])
             w.writerows(rows)

@@ -107,7 +107,7 @@ def seed():
         if (d / 'meta.json').exists():
             continue
         with open(d / 'billing_locations.csv', 'w', newline='') as fh:
-            w = csv.writer(fh); w.writerow(['location', 'base', 'variable', 'camera', 'damages', 'total'])
+            w = csv.writer(fh, lineterminator='\n'); w.writerow(['location', 'base', 'variable', 'camera', 'damages', 'total'])
             for s, v in sorted(O['stores'].items(), key=lambda x: (len(x[0]), x[0])):
                 if s == '450':
                     continue                                   # straight P&L, never part of the flat rate
@@ -254,7 +254,7 @@ def write_history(ym, rates, rows, meta, replace_sample, damages=()):
     d.mkdir(parents=True, exist_ok=True)
     (d / 'rates.json').write_text(json.dumps(rates, indent=1))
     with open(d / 'billing_units.csv', 'w', newline='') as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator='\n'); w.writeheader(); w.writerows(rows)
     loc = collections.defaultdict(lambda: [0, 0.0, 0.0, 0.0, 0.0])      # units, fixed, variable, flat-rate total, damages
     for r in rows:
         x = loc[r['billed_to']]; x[0] += 1; x[1] += r['fixed']; x[2] += r['variable']; x[3] += r['total']
@@ -262,12 +262,12 @@ def write_history(ym, rates, rows, meta, replace_sample, damages=()):
         if e['billed']:
             loc[e['location']][4] += e['amount']
     with open(d / 'billing_locations.csv', 'w', newline='') as fh:
-        w = csv.writer(fh); w.writerow(['location', 'units', 'fixed', 'variable', 'flat_rate_total', 'damages', 'total'])
+        w = csv.writer(fh, lineterminator='\n'); w.writerow(['location', 'units', 'fixed', 'variable', 'flat_rate_total', 'damages', 'total'])
         for k in sorted(loc, key=lambda s: (len(s), s)):
             v = loc[k]
             w.writerow([k, v[0], round(v[1], 2), round(v[2], 2), round(v[3], 2), round(v[4], 2), round(v[3] + v[4], 2)])
     with open(d / 'damages.csv', 'w', newline='') as fh:
-        w = csv.writer(fh); w.writerow(['location', 'store', 'unit', 'description', 'amount', 'billed', 'note'])
+        w = csv.writer(fh, lineterminator='\n'); w.writerow(['location', 'store', 'unit', 'description', 'amount', 'billed', 'note'])
         for e in damages:
             w.writerow([e['location'], e['store'], e['unit'], e['description'], e['amount'], e['billed'], e['note'] or ''])
     (d / 'meta.json').write_text(json.dumps(meta, indent=1))
