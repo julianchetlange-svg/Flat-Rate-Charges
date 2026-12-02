@@ -1,0 +1,29 @@
+{
+ "source": "Flat_Rate_November_2026.xlsx",
+ "events": [
+  {
+   "store": "111",
+   "unit": "382012",
+   "description": "control arm on steer assembly was snapped",
+   "amount": 10562.03
+  },
+  {
+   "store": "6",
+   "unit": "383031",
+   "description": "fork cylinder was bent",
+   "amount": 4150.65
+  },
+  {
+   "store": "43",
+   "unit": "245012",
+   "description": "replaced smashed hood and tail light assembly",
+   "amount": 3094.95
+  },
+  {
+   "store": "30",
+   "unit": "244036",
+   "description": "rear engine cover damaged and was replaced",
+   "amount": 4070.62
+  }
+ ]
+}

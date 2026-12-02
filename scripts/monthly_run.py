@@ -33,6 +33,10 @@ A month marked "sample" (Nov and Dec 2026 trial runs) can be re-run with --repla
 Usage:
   python3 scripts/monthly_run.py 2026-11 --sample [--allow-partial] [--replace-sample] [--xlsx report.xlsx]
   python3 scripts/monthly_run.py seed      # build usage_history.json and the 2026 Jan-Oct old-billing history
+  python3 scripts/monthly_run.py damages-from-old Flat_Rate_November_2026.xlsx 2026-11   # damage events -> data/damages
+
+Damages (user, 12/2/2026): data/damages/YYYY-MM.json events (store, unit, description, amount) are billed as their own
+line to the unit's billed-to location when over $2,500 (smaller events are covered by the rate).
 """
 import sys, json, csv, argparse, calendar, datetime as dt, collections
 from pathlib import Path
@@ -240,7 +244,7 @@ def bill(ym, rates, roster, miles, hours):
     return rows
 
 
-def write_history(ym, rates, rows, meta, replace_sample):
+def write_history(ym, rates, rows, meta, replace_sample, damages=()):
     d = HIST / ym
     if (d / 'meta.json').exists():
         old = j(d / 'meta.json')
@@ -251,13 +255,21 @@ def write_history(ym, rates, rows, meta, replace_sample):
     (d / 'rates.json').write_text(json.dumps(rates, indent=1))
     with open(d / 'billing_units.csv', 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-    loc = collections.defaultdict(lambda: [0, 0.0, 0.0, 0.0])
+    loc = collections.defaultdict(lambda: [0, 0.0, 0.0, 0.0, 0.0])      # units, fixed, variable, flat-rate total, damages
     for r in rows:
         x = loc[r['billed_to']]; x[0] += 1; x[1] += r['fixed']; x[2] += r['variable']; x[3] += r['total']
+    for e in damages:
+        if e['billed']:
+            loc[e['location']][4] += e['amount']
     with open(d / 'billing_locations.csv', 'w', newline='') as fh:
-        w = csv.writer(fh); w.writerow(['location', 'units', 'fixed', 'variable', 'total'])
+        w = csv.writer(fh); w.writerow(['location', 'units', 'fixed', 'variable', 'flat_rate_total', 'damages', 'total'])
         for k in sorted(loc, key=lambda s: (len(s), s)):
-            w.writerow([k, loc[k][0], round(loc[k][1], 2), round(loc[k][2], 2), round(loc[k][3], 2)])
+            v = loc[k]
+            w.writerow([k, v[0], round(v[1], 2), round(v[2], 2), round(v[3], 2), round(v[4], 2), round(v[3] + v[4], 2)])
+    with open(d / 'damages.csv', 'w', newline='') as fh:
+        w = csv.writer(fh); w.writerow(['location', 'store', 'unit', 'description', 'amount', 'billed', 'note'])
+        for e in damages:
+            w.writerow([e['location'], e['store'], e['unit'], e['description'], e['amount'], e['billed'], e['note'] or ''])
     (d / 'meta.json').write_text(json.dumps(meta, indent=1))
     return loc
 
@@ -309,12 +321,46 @@ def lagged_spend(ym, A):
             'units': units, 'log': {}}
 
 
+DAMAGE_MIN = 2500.0      # only damage events over $2,500 bill to the store; smaller ones are in the rate (11/18/2026)
+
+
+def damages_from_old(path, ym):
+    """Pull the DAMAGES lines (Store, Asset Number, description, Charge) from a monthly flat-rate file's Data Detail
+    sheet into data/damages/YYYY-MM.json."""
+    import openpyxl
+    ws = openpyxl.load_workbook(path, read_only=True, data_only=True)['Data Detail']
+    it = ws.iter_rows(values_only=True)
+    h = [str(x).strip() if x else x for x in next(it)]
+    iS, iA, iC, iCh = (h.index(x) for x in ('Store', 'Asset Number', 'Asset Class', 'Charge'))
+    ev = []
+    for r in it:
+        if r[iC] and 'DAMAGE' in str(r[iC]).upper() and isinstance(r[iCh], (int, float)):
+            ev.append(dict(store=str(r[iS]).lstrip('0') or str(r[iS]), unit=str(r[iA]).split('.')[0],
+                           description=str(r[iC]).replace('DAMAGES - ', '').strip(), amount=round(r[iCh], 2)))
+    (DATA / 'damages').mkdir(exist_ok=True)
+    (DATA / 'damages' / f'{ym}.json').write_text(json.dumps(dict(source=Path(path).name, events=ev), indent=1))
+    print(f'{len(ev)} damage events, ${sum(e["amount"] for e in ev):,.2f} -> data/damages/{ym}.json')
+
+
+def load_damages(ym, roster):
+    f = DATA / 'damages' / f'{ym}.json'
+    if not f.exists():
+        return []
+    out = []
+    for e in j(f)['events']:
+        r = roster.get(e['unit'])
+        loc = r['billed_to'] if r else e['store']
+        out.append(dict(e, location=loc, billed=e['amount'] > DAMAGE_MIN,
+                        note=None if e['amount'] > DAMAGE_MIN else f'not over ${DAMAGE_MIN:,.0f}: covered by the rate'))
+    return out
+
+
 def previous_rates(ym):
     ms = sorted(p.name for p in HIST.glob('*') if (p / 'rates.json').exists() and p.name < ym)
     return j(HIST / ms[-1] / 'rates.json') if ms else None
 
 
-def xlsx_report(path, ym, rates, rows, loc, meta):
+def xlsx_report(path, ym, rates, rows, loc, meta, damages=()):
     import openpyxl
     from openpyxl.styles import Font, PatternFill, Alignment
     wb = openpyxl.Workbook()
@@ -335,13 +381,22 @@ def xlsx_report(path, ym, rates, rows, loc, meta):
     for w in meta.get('warnings', []): ws.append([f'Warning: {w}'])
     ws.append([])
     ws.append(['Units billed', len(rows)]); ws.append(['Fixed', sum(r['fixed'] for r in rows)])
-    ws.append(['Variable', sum(r['variable'] for r in rows)]); ws.append(['Total', sum(r['total'] for r in rows)])
-    for r in ws.iter_rows(min_row=ws.max_row - 2, max_row=ws.max_row):
+    ws.append(['Variable', sum(r['variable'] for r in rows)]); ws.append(['Flat rate total', sum(r['total'] for r in rows)])
+    ws.append([f'Damages (events over ${DAMAGE_MIN:,.0f})', sum(e['amount'] for e in damages if e['billed'])])
+    ws.append(['Total billed', sum(r['total'] for r in rows) + sum(e['amount'] for e in damages if e['billed'])])
+    ws.cell(ws.max_row, 1).font = Font(bold=True)
+    for r in ws.iter_rows(min_row=ws.max_row - 4, max_row=ws.max_row):
         r[1].number_format = '$#,##0.00'
     ws.column_dimensions['A'].width = 28; ws.column_dimensions['B'].width = 16
-    sheet(wb.create_sheet('By Location'), ['Location', 'Units', 'Fixed', 'Variable', 'Total'],
-          [[k, v[0], round(v[1], 2), round(v[2], 2), round(v[3], 2)] for k, v in sorted(loc.items(), key=lambda x: (len(x[0]), x[0]))],
-          money=('C', 'D', 'E'))
+    sheet(wb.create_sheet('By Location'), ['Location', 'Units', 'Fixed', 'Variable', 'Flat Rate Total', 'Damages', 'Total Billed'],
+          [[k, v[0], round(v[1], 2), round(v[2], 2), round(v[3], 2), round(v[4], 2) or None, round(v[3] + v[4], 2)]
+           for k, v in sorted(loc.items(), key=lambda x: (len(x[0]), x[0]))],
+          money=('C', 'D', 'E', 'F', 'G'))
+    if damages:
+        sheet(wb.create_sheet('Damages'), ['Location', 'Unit', 'Description', 'Amount', 'Billed to Store', 'Note'],
+              [[e['location'], e['unit'], e['description'], e['amount'], 'Yes' if e['billed'] else 'No', e['note']]
+               for e in damages], money=('D',))
+        wb['Damages'].column_dimensions['C'].width = 55
     sheet(wb.create_sheet('Rates'), ['Rate Type', 'Class', 'Fixed / Mo (locked)', 'Per', 'Variable Rate (this month)',
           'Variable Rate (2027 build)', 'Flat Maint / Mo (this month)', 'Flat Maint / Mo (2027 build)', 'Units in Rate',
           '12-mo Spend', '12-mo Miles / Hours', 'Unit-Months', 'Note'],
@@ -387,9 +442,12 @@ def run(ym, sample, allow_partial, replace_sample, xlsx, same_month=False):
                 '12 complete months ending the month before (spend archive)', spend_file=spend.get('run'), miles_file=miles['meta']['file'],
                 hours_file=hours['meta'].get('file'), roster_file=j(DATA / 'roster.json')['meta']['file'],
                 units=len(rows), total=round(sum(r['total'] for r in rows), 2), warnings=warnings)
-    loc = write_history(ym, rates, rows, meta, replace_sample)
+    dmg = load_damages(ym, roster)
+    meta['damages'] = round(sum(e['amount'] for e in dmg if e['billed']), 2)
+    meta['total_with_damages'] = round(meta['total'] + meta['damages'], 2)
+    loc = write_history(ym, rates, rows, meta, replace_sample, dmg)
     if xlsx:
-        xlsx_report(xlsx, ym, rates, rows, loc, meta)
+        xlsx_report(xlsx, ym, rates, rows, loc, meta, dmg)
     print(json.dumps(meta, indent=1))
     return meta
 
@@ -397,6 +455,8 @@ def run(ym, sample, allow_partial, replace_sample, xlsx, same_month=False):
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'seed':
         seed(); sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == 'damages-from-old':
+        damages_from_old(sys.argv[2], sys.argv[3]); sys.exit()
     ap = argparse.ArgumentParser()
     ap.add_argument('ym'); ap.add_argument('--sample', action='store_true'); ap.add_argument('--allow-partial', action='store_true')
     ap.add_argument('--replace-sample', action='store_true'); ap.add_argument('--xlsx')
