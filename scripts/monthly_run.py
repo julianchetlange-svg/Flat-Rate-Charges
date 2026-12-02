@@ -39,7 +39,7 @@ Usage:
 Damages (user, 12/2/2026): data/damages/YYYY-MM.json events (store, unit, description, amount) are billed as their own
 line to the unit's billed-to location when over $2,500 (smaller events are covered by the rate).
 """
-import sys, json, csv, argparse, calendar, datetime as dt, collections
+import sys, re, json, csv, argparse, calendar, datetime as dt, collections
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -368,6 +368,87 @@ def previous_rates(ym):
     return j(HIST / ms[-1] / 'rates.json') if ms else None
 
 
+def location_names():
+    """Location number -> name, from the roster (store names; department names for code-billed locations)."""
+    names = {}
+    for r in j(DATA / 'roster.json')['units']:
+        names.setdefault(r['store'], r['store_name'])
+        if r['rule'] in ('code', 'region') and r['billed_to'] not in names:
+            nm = re.sub(r'^\s*\d{3,4}\s*', '', str(r['asset_location'])).split(' - ')[0].strip()
+            names[r['billed_to']] = nm or r['billed_to']
+    return names
+
+
+def short_basis(b):
+    b = str(b or '')
+    if b.startswith('geotab: 0'): return 'Geotab: 0 mi'
+    if b.startswith('geotab'): return 'Geotab'
+    if b.startswith('actual'): return 'DVIR actual'
+    if b.startswith('estimate'): return 'Est. (lifetime avg)'
+    if b.startswith('no usage'): return 'No usage expected'
+    return b
+
+
+def by_location_sheet(ws, rows, loc, damages, hdr, fill):
+    """One bold row per location with its totals; its assets (and damage events) are grouped underneath, collapsed,
+    so Excel's +/- toggle at the location row opens that location's charges for the month."""
+    from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+    names = location_names()
+    head = ['Location / Unit', 'Name / Template', 'Rate Type', 'Units', 'Miles / Hours', 'Usage Basis', 'Base',
+            'Registration', 'GPS', 'Lytx', 'Maintenance', 'Flat Rate Total', 'Damages', 'Total Billed']
+    ws.append(head)
+    for c in ws[1]:
+        c.font = hdr; c.fill = fill; c.alignment = Alignment(wrap_text=True, vertical='top')
+    ws.sheet_properties.outlinePr.summaryBelow = False          # the toggle sits on the location row
+    loc_font, loc_fill = Font(bold=True), PatternFill('solid', fgColor='EEF1EA')
+    kid_font = Font(color='444444', size=10)
+    top = Border(top=Side(style='thin', color='C9CFC2'))
+    by_loc = collections.defaultdict(list)
+    for r in rows:
+        by_loc[r['billed_to']].append(r)
+    dm = collections.defaultdict(list)
+    for e in damages:
+        if e['billed']:
+            dm[e['location']].append(e)
+    for k in sorted(loc, key=lambda s: (len(s), s)):
+        v = loc[k]
+        ws.append([k, names.get(k, ''), None, v[0], None, None, round(v[5], 2), round(v[6], 2), round(v[7], 2), round(v[8], 2),
+                   round(v[2], 2), round(v[3], 2), round(v[4], 2) or None, round(v[3] + v[4], 2)])
+        for c in ws[ws.max_row]:
+            c.font = loc_font; c.fill = loc_fill; c.border = top
+        for r in sorted(by_loc.get(k, []), key=lambda r: (r['rate_type'], r['unit'])):
+            unit_use = None if r['per'] is None else r['usage']
+            ws.append([r['unit'], r['template'], r['rate_type'], None, unit_use,
+                       ('flat monthly' if r['per'] is None else
+                        f"{short_basis(r['usage_basis'])} · ${r['rate']:,.4f}/{'mi' if r['per'] == 'mile' else 'hr'}"),
+                       r['base'], r['registration'], r['gps'], r['lytx'], r['variable'], r['total'], None, r['total']])
+            rd = ws.row_dimensions[ws.max_row]; rd.outlineLevel = 1; rd.hidden = True
+            for c in ws[ws.max_row]:
+                c.font = kid_font
+            ws.cell(ws.max_row, 1).alignment = Alignment(indent=2)
+        for e in dm.get(k, []):
+            ws.append([e['unit'], f"Damage: {e['description']}", None, None, None, None, None, None, None, None, None, None,
+                       e['amount'], e['amount']])
+            rd = ws.row_dimensions[ws.max_row]; rd.outlineLevel = 1; rd.hidden = True
+            for c in ws[ws.max_row]:
+                c.font = kid_font
+            ws.cell(ws.max_row, 1).alignment = Alignment(indent=2)
+    tot = [sum(v[i] for v in loc.values()) for i in range(9)]
+    ws.append(['Total', None, None, tot[0], None, None, round(tot[5], 2), round(tot[6], 2), round(tot[7], 2), round(tot[8], 2),
+               round(tot[2], 2), round(tot[3], 2), round(tot[4], 2), round(tot[3] + tot[4], 2)])
+    for c in ws[ws.max_row]:
+        c.font = Font(bold=True); c.border = Border(top=Side(style='medium', color='415635'))
+    for col in 'GHIJKLMN':
+        for c in ws[col][1:]:
+            c.number_format = '$#,##0.00'
+    for c in ws['E'][1:]:
+        c.number_format = '#,##0.0'
+    widths = dict(A=16, B=30, C=26, D=7, E=12, F=27, G=13, H=13, I=10, J=10, K=13, L=15, M=12, N=15)
+    for col, w in widths.items():
+        ws.column_dimensions[col].width = w
+    ws.freeze_panes = 'C2'
+
+
 def xlsx_report(path, ym, rates, rows, loc, meta, damages=()):
     import openpyxl
     from openpyxl.styles import Font, PatternFill, Alignment
@@ -383,10 +464,12 @@ def xlsx_report(path, ym, rates, rows, loc, meta, damages=()):
             ws.column_dimensions[c.column_letter].width = (widths or {}).get(i, max(10, min(38, len(str(c.value)) + 4)))
         ws.freeze_panes = 'B2'
     ws = wb.active; ws.title = 'Summary'
-    tag = 'SAMPLE – not billed' if meta['status'] == 'sample' else 'Billed'
-    ws.append([f'Fleet Flat Rate – {MON[int(ym[5:]) - 1]} {ym[:4]} ({tag})']); ws['A1'].font = Font(bold=True, size=14)
+    ws.append([f'Fleet Flat Rate – {MON[int(ym[5:]) - 1]} {ym[:4]}']); ws['A1'].font = Font(bold=True, size=14)
+    ws.append(['Status: ' + ('test run in the 2027 production format – not billed, not distributed' if meta['status'] == 'sample'
+                             else 'billed')])
     ws.append([f"Maintenance rates: {meta['window'][0]} to {meta['window'][1]} ({meta['rate_basis']}); fixed charges locked at 2027 build values"])
     for w in meta.get('warnings', []): ws.append([f'Warning: {w}'])
+    ws.append(['By Location: use the + beside each location row to list its assets and their charges for the month.'])
     ws.append([])
     ws.append(['Units billed', len(rows)])
     ws.append(['Base', sum(r['base'] for r in rows)]); ws.append(['Registration', sum(r['registration'] for r in rows)])
@@ -398,11 +481,7 @@ def xlsx_report(path, ym, rates, rows, loc, meta, damages=()):
     for r in ws.iter_rows(min_row=ws.max_row - 7, max_row=ws.max_row):
         r[1].number_format = '$#,##0.00'
     ws.column_dimensions['A'].width = 28; ws.column_dimensions['B'].width = 16
-    sheet(wb.create_sheet('By Location'), ['Location', 'Units', 'Base', 'Registration', 'GPS', 'Lytx', 'Maintenance',
-          'Flat Rate Total', 'Damages', 'Total Billed'],
-          [[k, v[0], round(v[5], 2), round(v[6], 2), round(v[7], 2), round(v[8], 2), round(v[2], 2), round(v[3], 2),
-            round(v[4], 2) or None, round(v[3] + v[4], 2)] for k, v in sorted(loc.items(), key=lambda x: (len(x[0]), x[0]))],
-          money=('C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'))
+    by_location_sheet(wb.create_sheet('By Location'), rows, loc, damages, hdr, fill)
     if damages:
         sheet(wb.create_sheet('Damages'), ['Location', 'Unit', 'Description', 'Amount', 'Billed to Store', 'Note'],
               [[e['location'], e['unit'], e['description'], e['amount'], 'Yes' if e['billed'] else 'No', e['note']]
