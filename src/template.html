@@ -62,6 +62,9 @@ th.caretcol,td.caretcell{width:22px;padding-left:4px!important;padding-right:0!i
 button.caret{border:0;background:none;cursor:pointer;font-size:11px;line-height:1;padding:2px 4px;color:var(--muted,#777);transition:transform .15s}
 button.caret.open{transform:rotate(90deg);color:inherit}
 tr.detail>td{background:#fbfaf7;padding:8px 10px 12px!important}
+tr.child td{background:#fbfaf7;font-size:12px;padding-top:3px!important;padding-bottom:3px!important;color:#444}
+tr.child td:nth-child(2){padding-left:22px!important}
+tr.child:hover td{background:#f5f2ea}
 tr.detail:hover td{background:#fbfaf7}
 .dwrap{display:flex;gap:32px;align-items:flex-start;position:sticky;left:12px;width:max-content;max-width:calc(100vw - 120px)}
 .dfacts{font-size:12px;line-height:1.7;min-width:220px}
@@ -698,21 +701,26 @@ function renderTable(tableId, cols, rows, opts={}){
   if(st.k){ const c=cols.find(c=>c.k===st.k); const get=c&&c.sv?c.sv:(r=>r[st.k]);
     data.sort((a,b)=>{const x=get(a),y=get(b); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1;
       return (typeof x==="number"&&typeof y==="number"? x-y : (st.k==="store"?storeSort(x,y):String(x).localeCompare(String(y))))*st.d;}); }
-  const det = opts.detail, keyOf = opts.key || (r=>r.asset);
-  const openSet = det ? (openRows[tableId] || (openRows[tableId] = new Set())) : null;
-  const head = "<thead><tr>"+(det?'<th class="nosort caretcol"></th>':"")+cols.map(c=>`<th class="${c.num?"num":""} ${c.nosort?"nosort":""}" data-k="${c.k}">${c.h}${st.k===c.k?(st.d>0?" ▲":" ▼"):""}</th>`).join("")+"</tr></thead>";
+  const det = opts.detail, kids = opts.children, keyOf = opts.key || (r=>r.asset);
+  const openSet = (det||kids) ? (openRows[tableId] || (openRows[tableId] = new Set())) : null;
+  const head = "<thead><tr>"+((det||kids)?'<th class="nosort caretcol"></th>':"")+cols.map(c=>`<th class="${c.num?"num":""} ${c.nosort?"nosort":""}" data-k="${c.k}">${c.h}${st.k===c.k?(st.d>0?" ▲":" ▼"):""}</th>`).join("")+"</tr></thead>";
   const limit = opts.limit||100000;
   const shown = data.slice(0,limit), byKey = {};
-  const body = shown.map(r=>{ const k = det ? String(keyOf(r)) : null; if(det) byKey[k]=r; const open = det && openSet.has(k);
-    return `<tr class="${opts.rowClass?opts.rowClass(r):""}">`+(det?`<td class="caretcell"><button class="caret${open?" open":""}" data-key="${esc(k)}" aria-expanded="${open}" title="Show charges">▶</button></td>`:"")
-      +cols.map(c=>`<td class="${c.num?"num":""}">${c.f?c.f(r):esc(r[c.k])}</td>`).join("")+"</tr>"
-      +(det?`<tr class="detail"${open?"":" hidden"}><td></td><td colspan="${cols.length}">${open?det(r):""}</td></tr>`:""); }).join("");
-  const foot = opts.total ? `<tr class="total">${det?"<td></td>":""}${cols.map(c=>`<td class="${c.num?"num":""}">${opts.total[c.k]??""}</td>`).join("")}</tr>` : "";
+  const cell = (c, r, child) => { const f = child ? (c.cf!==undefined ? c.cf : c.f) : c.f; return f ? (f? f(r):"") : esc(r[c.k]); };
+  const body = shown.map(r=>{ const k = (det||kids) ? String(keyOf(r)) : null; if(det||kids) byKey[k]=r; const open = (det||kids) && openSet.has(k);
+    const ch = kids ? kids(r) : null;
+    return `<tr class="${opts.rowClass?opts.rowClass(r):""}">`
+      +((det||kids)?`<td class="caretcell">${(det||(ch&&ch.length))?`<button class="caret${open?" open":""}" data-key="${esc(k)}" aria-expanded="${open}" title="${kids?"Show assets":"Show charges"}">▶</button>`:""}</td>`:"")
+      +cols.map(c=>`<td class="${c.num?"num":""}">${cell(c,r,false)}</td>`).join("")+"</tr>"
+      +(det?`<tr class="detail"${open?"":" hidden"}><td></td><td colspan="${cols.length}">${open?det(r):""}</td></tr>`:"")
+      +(ch?ch.map(x=>`<tr class="child" data-parent="${esc(k)}"${open?"":" hidden"}><td></td>${cols.map(c=>`<td class="${c.num?"num":""}">${cell(c,x,true)}</td>`).join("")}</tr>`).join(""):""); }).join("");
+  const foot = opts.total ? `<tr class="total">${(det||kids)?"<td></td>":""}${cols.map(c=>`<td class="${c.num?"num":""}">${opts.total[c.k]??""}</td>`).join("")}</tr>` : "";
   const t=$(tableId); t.innerHTML = head+"<tbody>"+body+foot+"</tbody>";
-  if(det) t.querySelectorAll("button.caret").forEach(b=>b.onclick=()=>{
-    const k=b.dataset.key, tr=b.closest("tr").nextElementSibling, open=!openSet.has(k);
-    if(open){ openSet.add(k); tr.lastElementChild.innerHTML = det(byKey[k]); tr.hidden=false; }
-    else { openSet.delete(k); tr.hidden=true; }
+  if(det||kids) t.querySelectorAll("button.caret").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.key, open=!openSet.has(k);
+    if(open) openSet.add(k); else openSet.delete(k);
+    if(det){ const tr=b.closest("tr").nextElementSibling; if(open) tr.lastElementChild.innerHTML = det(byKey[k]); tr.hidden=!open; }
+    if(kids){ let tr=b.closest("tr").nextElementSibling; while(tr && tr.classList.contains("child")){ tr.hidden=!open; tr=tr.nextElementSibling; } }
     b.classList.toggle("open", open); b.setAttribute("aria-expanded", open); });
   t.querySelectorAll("th:not(.nosort)").forEach(th=>th.onclick=()=>{ const k=th.dataset.k; if(st.k===k) st.d*=-1; else {st.k=k; st.d=1;} opts.rerender?opts.rerender():renderAll(); });
   return data.length;
@@ -741,25 +749,31 @@ function renderKpis(){
   ].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join("");
 }
 const SUMCOLS = [
-  {k:"store",h:"Store"},{k:"name",h:"Name"},
-  {k:"units",h:"Units",num:1,f:r=>fmt(r.units,0)},
+  {k:"store",h:"Store",cf:r=>esc(r.asset)},{k:"name",h:"Name",cf:r=>esc(r.template)},
+  {k:"units",h:"Units",num:1,f:r=>fmt(r.units,0),cf:null},
   {k:"base",h:"Base rate",num:1,f:r=>money(r.base)},
   {k:"adval",h:"Buffer",num:1,f:r=>money(r.adval)},
   {k:"reg",h:"Registration",num:1,f:r=>money(r.reg)},
   {k:"gps",h:"GPS",num:1,f:r=>money(r.gps)},
   {k:"lytx",h:"Lytx",num:1,f:r=>money(r.lytx)},
   {k:"maint",h:"Maintenance",num:1,f:r=>money(r.maint)},
-  {k:"monthly",h:"Monthly rate",num:1,f:r=>`<b>${money(r.monthly)}</b>`},
+  {k:"monthly",h:"Monthly rate",num:1,f:r=>`<b>${money(r.monthly)}</b>`,cf:r=>money(r.monthly)},
   {k:"annual",h:"Annual",num:1,f:r=>money(r.annual,0)},
-  {k:"flagged",h:"Flags",f:r=>(r.excluded?'<span class="pill ex">Excluded</span> ':"")+(r.flagged?`<span class="pill bad">${r.flagged}</span>`:"")}
+  {k:"flagged",h:"Flags",f:r=>(r.excluded?'<span class="pill ex">Excluded</span> ':"")+(r.flagged?`<span class="pill bad">${r.flagged}</span>`:""),cf:flagPills}
 ];
+function storeAssets(st){
+  return CALC.rows.filter(r=>r.store===st.store && r.counted)
+    .sort((a,b)=>String(a.rtype).localeCompare(String(b.rtype)) || String(a.asset).localeCompare(String(b.asset)))
+    .map(r=>({...r, annual:r.monthly*12}));
+}
 function renderSummary(){
   const q=$("sumSearch").value.trim().toLowerCase(), showEx=$("sumShowEx").checked;
   let rows = CALC.stores.filter(s=>s.units>0 && (showEx||!s.excluded) && (!q || s.store.toLowerCase().includes(q) || (s.name||"").toLowerCase().includes(q)));
   const ch = rows.filter(r=>!r.excluded);
   const tot={}; ["units","base","adval","reg","gps","lytx","maint","monthly","annual"].forEach(k=>{const v=ch.reduce((t,r)=>t+(r[k]||0),0); tot[k]= k==="units"?fmt(v,0):money(v,k==="annual"?0:2);});
   tot.store="Total"; tot.name = showEx?"charge stores only":"";
-  renderTable("sumTable", SUMCOLS, rows, {sortKey:"store", total:tot, rowClass:r=>r.excluded?"excl":"", rerender:renderSummary});
+  renderTable("sumTable", SUMCOLS, rows, {sortKey:"store", total:tot, rowClass:r=>r.excluded?"excl":"", rerender:renderSummary,
+    key:r=>r.store, children:storeAssets});
 }
 const ACOLS = [
   {k:"store",h:"Store"},{k:"asset",h:"Asset"},{k:"template",h:"Template"},{k:"rtype",h:"Rate type"},{k:"cls",h:"Class"},
