@@ -1,0 +1,5182 @@
+{
+ "meta": {
+  "month": "2026-11",
+  "file": "Default_Asset_Utilization_Report_20261201_074818.xlsx",
+  "report_from": "2026-11-01 00:00:00",
+  "report_to": "2026-11-30 00:00:00",
+  "days": 29,
+  "complete": true,
+  "built": "2026-12-01",
+  "note": null
+ },
+ "units": {
+  "601002": {
+   "miles": 1200.5,
+   "odometer": 38009,
+   "match": "vin",
+   "geotab_asset": "001-601002-pup",
+   "template": "Pickup",
+   "billed_to": "1",
+   "charge": true,
+   "status": "Active"
+  },
+  "697029": {
+   "miles": 710.8,
+   "odometer": 98551,
+   "match": "vin",
+   "geotab_asset": "001-697029-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "1",
+   "charge": true,
+   "status": "Active"
+  },
+  "749001": {
+   "miles": 2144.4,
+   "odometer": 178880,
+   "match": "vin",
+   "geotab_asset": "001-749001-ttr",
+   "template": "Tractor TA",
+   "billed_to": "1",
+   "charge": true,
+   "status": "Active"
+  },
+  "753014": {
+   "miles": 2091.5,
+   "odometer": 142689,
+   "match": "vin",
+   "geotab_asset": "001-753014-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "1",
+   "charge": true,
+   "status": "Active"
+  },
+  "756018": {
+   "miles": 1644.8,
+   "odometer": 77505,
+   "match": "vin",
+   "geotab_asset": "001-756018-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "1",
+   "charge": true,
+   "status": "Active"
+  },
+  "601009": {
+   "miles": 271.5,
+   "odometer": 24829,
+   "match": "vin",
+   "geotab_asset": "003-601009-pup",
+   "template": "Pickup",
+   "billed_to": "3",
+   "charge": true,
+   "status": "Active"
+  },
+  "694004": {
+   "miles": 875.5,
+   "odometer": 198970,
+   "match": "vin",
+   "geotab_asset": "003-694004-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "3",
+   "charge": true,
+   "status": "Active"
+  },
+  "750010": {
+   "miles": 1912.0,
+   "odometer": 229471,
+   "match": "vin",
+   "geotab_asset": "003-750010-ttr",
+   "template": "Tractor TA",
+   "billed_to": "3",
+   "charge": true,
+   "status": "Active"
+  },
+  "755003": {
+   "miles": 3607.1,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "003-755003-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "3",
+   "charge": true,
+   "status": "Active"
+  },
+  "599026": {
+   "miles": 498.3,
+   "odometer": 50078,
+   "match": "vin",
+   "geotab_asset": "004-599026-pup",
+   "template": "Pickup",
+   "billed_to": "4",
+   "charge": true,
+   "status": "Active"
+  },
+  "699013": {
+   "miles": 1743.6,
+   "odometer": 58593,
+   "match": "vin",
+   "geotab_asset": "004-699013-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "4",
+   "charge": true,
+   "status": "Active"
+  },
+  "752015": {
+   "miles": 321.2,
+   "odometer": 211758,
+   "match": "vin",
+   "geotab_asset": "004-752015-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "4",
+   "charge": true,
+   "status": "Active"
+  },
+  "754028": {
+   "miles": 1769.7,
+   "odometer": 71750,
+   "match": "vin",
+   "geotab_asset": "004-754028-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "4",
+   "charge": true,
+   "status": "Active"
+  },
+  "601003": {
+   "miles": 671.7,
+   "odometer": 38290,
+   "match": "vin",
+   "geotab_asset": "006-601003-pup",
+   "template": "Pickup",
+   "billed_to": "6",
+   "charge": true,
+   "status": "Active"
+  },
+  "699018": {
+   "miles": 544.3,
+   "odometer": 34542,
+   "match": "vin",
+   "geotab_asset": "006-699018-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "6",
+   "charge": true,
+   "status": "Active"
+  },
+  "753024": {
+   "miles": 2338.2,
+   "odometer": 161910,
+   "match": "vin",
+   "geotab_asset": "006-753024-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "6",
+   "charge": true,
+   "status": "Active"
+  },
+  "753027": {
+   "miles": 11.8,
+   "odometer": 132585,
+   "match": "vin",
+   "geotab_asset": "006-753027-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "6",
+   "charge": true,
+   "status": "Active"
+  },
+  "754027": {
+   "miles": 2386.1,
+   "odometer": 55429,
+   "match": "vin",
+   "geotab_asset": "006-754027-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "6",
+   "charge": true,
+   "status": "Active"
+  },
+  "601004": {
+   "miles": 593.4,
+   "odometer": 40343,
+   "match": "vin",
+   "geotab_asset": "007-601004-pup",
+   "template": "Pickup",
+   "billed_to": "7",
+   "charge": true,
+   "status": "Active"
+  },
+  "698001": {
+   "miles": 1398.1,
+   "odometer": 93507,
+   "match": "vin",
+   "geotab_asset": "007-698001-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "7",
+   "charge": true,
+   "status": "Active"
+  },
+  "699019": {
+   "miles": 2128.8,
+   "odometer": 60792,
+   "match": "vin",
+   "geotab_asset": "007-699019-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "7",
+   "charge": true,
+   "status": "Active"
+  },
+  "755046": {
+   "miles": 1843.0,
+   "odometer": 57459,
+   "match": "vin",
+   "geotab_asset": "007-755046-ttr",
+   "template": "Tractor TA",
+   "billed_to": "7",
+   "charge": true,
+   "status": "Active"
+  },
+  "756001": {
+   "miles": 1742.3,
+   "odometer": 61928,
+   "match": "vin",
+   "geotab_asset": "007-756001-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "7",
+   "charge": true,
+   "status": "Active"
+  },
+  "596007": {
+   "miles": 1403.7,
+   "odometer": 138572,
+   "match": "vin",
+   "geotab_asset": "008-596007-pup",
+   "template": "Pickup",
+   "billed_to": "8",
+   "charge": true,
+   "status": "Active"
+  },
+  "694021": {
+   "miles": 2049.3,
+   "odometer": 238366,
+   "match": "vin",
+   "geotab_asset": "008-694021-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "8",
+   "charge": true,
+   "status": "Active"
+  },
+  "697038": {
+   "miles": 2425.2,
+   "odometer": 114525,
+   "match": "vin",
+   "geotab_asset": "008-697038-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "8",
+   "charge": true,
+   "status": "Active"
+  },
+  "750015": {
+   "miles": 3646.8,
+   "odometer": 276272,
+   "match": "vin",
+   "geotab_asset": "008-750015-ttr",
+   "template": "Tractor TA",
+   "billed_to": "8",
+   "charge": true,
+   "status": "Active"
+  },
+  "753028": {
+   "miles": 2801.8,
+   "odometer": 177946,
+   "match": "vin",
+   "geotab_asset": "008-753028-ttr",
+   "template": "Tractor TA",
+   "billed_to": "8",
+   "charge": true,
+   "status": "Active"
+  },
+  "599009": {
+   "miles": 2671.9,
+   "odometer": 89425,
+   "match": "vin",
+   "geotab_asset": "010-599009-pup",
+   "template": "Pickup",
+   "billed_to": "10",
+   "charge": true,
+   "status": "Active"
+  },
+  "694016": {
+   "miles": 2686.8,
+   "odometer": 159588,
+   "match": "vin",
+   "geotab_asset": "010-694016-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "10",
+   "charge": true,
+   "status": "Active"
+  },
+  "751010": {
+   "miles": 2845.3,
+   "odometer": 197717,
+   "match": "vin",
+   "geotab_asset": "010-751010-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "10",
+   "charge": true,
+   "status": "Active"
+  },
+  "758008": {
+   "miles": 1862.2,
+   "odometer": 7296,
+   "match": "vin",
+   "geotab_asset": "010-758008-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "10",
+   "charge": true,
+   "status": "Active"
+  },
+  "601005": {
+   "miles": 1595.1,
+   "odometer": 38230,
+   "match": "vin",
+   "geotab_asset": "011-601005-pup",
+   "template": "Pickup",
+   "billed_to": "11",
+   "charge": true,
+   "status": "Active"
+  },
+  "697022": {
+   "miles": 2942.8,
+   "odometer": 104113,
+   "match": "vin",
+   "geotab_asset": "011-697022-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "11",
+   "charge": true,
+   "status": "Active"
+  },
+  "754006": {
+   "miles": 1787.7,
+   "odometer": 67901,
+   "match": "vin",
+   "geotab_asset": "011-754006-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "11",
+   "charge": true,
+   "status": "Active"
+  },
+  "755024": {
+   "miles": 2335.7,
+   "odometer": 53995,
+   "match": "vin",
+   "geotab_asset": "011-755024-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "11",
+   "charge": true,
+   "status": "Active"
+  },
+  "757004": {
+   "miles": 2241.9,
+   "odometer": 27777,
+   "match": "vin",
+   "geotab_asset": "011-757004-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "17",
+   "charge": true,
+   "status": "Active"
+  },
+  "601006": {
+   "miles": 932.1,
+   "odometer": 29874,
+   "match": "vin",
+   "geotab_asset": "012-601006-pup",
+   "template": "Pickup",
+   "billed_to": "12",
+   "charge": true,
+   "status": "Active"
+  },
+  "697012": {
+   "miles": 1343.4,
+   "odometer": 72304,
+   "match": "vin",
+   "geotab_asset": "012-697012-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "12",
+   "charge": true,
+   "status": "Active"
+  },
+  "754023": {
+   "miles": 1584.5,
+   "odometer": 87094,
+   "match": "vin",
+   "geotab_asset": "012-754023-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "12",
+   "charge": true,
+   "status": "Active"
+  },
+  "756004": {
+   "miles": 2130.7,
+   "odometer": 71995,
+   "match": "vin",
+   "geotab_asset": "012-756004-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "12",
+   "charge": true,
+   "status": "Active"
+  },
+  "600001": {
+   "miles": 424.4,
+   "odometer": 16697,
+   "match": "vin",
+   "geotab_asset": "013-600001-pup",
+   "template": "Pickup",
+   "billed_to": "13",
+   "charge": true,
+   "status": "Active"
+  },
+  "626002": {
+   "miles": 1383.2,
+   "odometer": 6819,
+   "match": "vin",
+   "geotab_asset": "013-626002-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "13",
+   "charge": true,
+   "status": "Active"
+  },
+  "753040": {
+   "miles": 2120.1,
+   "odometer": 105946,
+   "match": "vin",
+   "geotab_asset": "013-753040-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "13",
+   "charge": true,
+   "status": "Active"
+  },
+  "757002": {
+   "miles": 2280.4,
+   "odometer": 39700,
+   "match": "vin",
+   "geotab_asset": "013-757002-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "13",
+   "charge": true,
+   "status": "Active"
+  },
+  "597001": {
+   "miles": 856.9,
+   "odometer": 113450,
+   "match": "vin",
+   "geotab_asset": "015-597001-pup",
+   "template": "Pickup",
+   "billed_to": "15",
+   "charge": true,
+   "status": "Active"
+  },
+  "752007": {
+   "miles": 1743.6,
+   "odometer": 207527,
+   "match": "vin",
+   "geotab_asset": "015-752007-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "15",
+   "charge": true,
+   "status": "Active"
+  },
+  "599023": {
+   "miles": 1019.0,
+   "odometer": 9104,
+   "match": "vin",
+   "geotab_asset": "016-599023-pup",
+   "template": "Pickup",
+   "billed_to": "16",
+   "charge": true,
+   "status": "Active"
+  },
+  "696003": {
+   "miles": 3034.2,
+   "odometer": 192304,
+   "match": "vin",
+   "geotab_asset": "016-696003-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "16",
+   "charge": true,
+   "status": "Active"
+  },
+  "699010": {
+   "miles": 912.8,
+   "odometer": 82389,
+   "match": "vin",
+   "geotab_asset": "016-699010-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "16",
+   "charge": true,
+   "status": "Active"
+  },
+  "750017": {
+   "miles": 784.2,
+   "odometer": 228432,
+   "match": "vin",
+   "geotab_asset": "016-750017-ttr",
+   "template": "Tractor TA",
+   "billed_to": "16",
+   "charge": true,
+   "status": "Active"
+  },
+  "753042": {
+   "miles": 2438.9,
+   "odometer": 147171,
+   "match": "vin",
+   "geotab_asset": "016-753042-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "16",
+   "charge": true,
+   "status": "Active"
+  },
+  "753043": {
+   "miles": 2240.0,
+   "odometer": 99584,
+   "match": "vin",
+   "geotab_asset": "016-753043-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "16",
+   "charge": true,
+   "status": "Active"
+  },
+  "757003": {
+   "miles": 2434.5,
+   "odometer": 59529,
+   "match": "vin",
+   "geotab_asset": "016-757003-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "16",
+   "charge": true,
+   "status": "Active"
+  },
+  "601007": {
+   "miles": 1096.7,
+   "odometer": 22758,
+   "match": "vin",
+   "geotab_asset": "017-601007-pup",
+   "template": "Pickup",
+   "billed_to": "17",
+   "charge": true,
+   "status": "Active"
+  },
+  "697006": {
+   "miles": 1143.3,
+   "odometer": 109030,
+   "match": "vin",
+   "geotab_asset": "017-697006-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "17",
+   "charge": true,
+   "status": "Active"
+  },
+  "698014": {
+   "miles": 1332.2,
+   "odometer": 78582,
+   "match": "vin",
+   "geotab_asset": "017-698014-vnb",
+   "template": "24' Van Body",
+   "billed_to": "17",
+   "charge": true,
+   "status": "Active"
+  },
+  "753029": {
+   "miles": 1768.4,
+   "odometer": 133086,
+   "match": "vin",
+   "geotab_asset": "017-753029-ttr",
+   "template": "Tractor TA",
+   "billed_to": "17",
+   "charge": true,
+   "status": "Active"
+  },
+  "753050": {
+   "miles": 668.6,
+   "odometer": 120085,
+   "match": "vin",
+   "geotab_asset": "017-753050-ttr",
+   "template": "Tractor TA",
+   "billed_to": "17",
+   "charge": true,
+   "status": "Active"
+  },
+  "758004": {
+   "miles": 2698.0,
+   "odometer": 11218,
+   "match": "vin",
+   "geotab_asset": "017-758004-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "17",
+   "charge": true,
+   "status": "Active"
+  },
+  "596002": {
+   "miles": 1401.8,
+   "odometer": 138363,
+   "match": "vin",
+   "geotab_asset": "018-596002-pup",
+   "template": "Pickup",
+   "billed_to": "18",
+   "charge": true,
+   "status": "Active"
+  },
+  "697031": {
+   "miles": 803.4,
+   "odometer": 112064,
+   "match": "vin",
+   "geotab_asset": "018-697031-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "18",
+   "charge": true,
+   "status": "Active"
+  },
+  "698018": {
+   "miles": 2556.9,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "018-698018-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "18",
+   "charge": true,
+   "status": "Active"
+  },
+  "699012": {
+   "miles": 1240.3,
+   "odometer": 42929,
+   "match": "vin",
+   "geotab_asset": "018-699012-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "18",
+   "charge": true,
+   "status": "Active"
+  },
+  "747003": {
+   "miles": 969.3,
+   "odometer": 241669,
+   "match": "vin",
+   "geotab_asset": "018-747003-ttr",
+   "template": "Tractor TA",
+   "billed_to": "18",
+   "charge": true,
+   "status": "Active"
+  },
+  "753003": {
+   "miles": 1328.5,
+   "odometer": 137181,
+   "match": "vin",
+   "geotab_asset": "018-753003-ttr",
+   "template": "Tractor TA",
+   "billed_to": "18",
+   "charge": true,
+   "status": "Active"
+  },
+  "753035": {
+   "miles": 1797.6,
+   "odometer": 133261,
+   "match": "vin",
+   "geotab_asset": "018-753035-ttr",
+   "template": "Tractor TA",
+   "billed_to": "18",
+   "charge": true,
+   "status": "Active"
+  },
+  "755002": {
+   "miles": 1342.2,
+   "odometer": 37274,
+   "match": "vin",
+   "geotab_asset": "018-755002-flb",
+   "template": "24' TA Slide Flatbed",
+   "billed_to": "18",
+   "charge": true,
+   "status": "Active"
+  },
+  "600002": {
+   "miles": 1032.1,
+   "odometer": 51298,
+   "match": "vin",
+   "geotab_asset": "019-600002-pup",
+   "template": "Pickup",
+   "billed_to": "19",
+   "charge": true,
+   "status": "Active"
+  },
+  "697003": {
+   "miles": 2431.4,
+   "odometer": 108829,
+   "match": "vin",
+   "geotab_asset": "019-697003-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "19",
+   "charge": true,
+   "status": "Active"
+  },
+  "750038": {
+   "miles": 888.6,
+   "odometer": 149855,
+   "match": "vin",
+   "geotab_asset": "019-750038-ttr",
+   "template": "Tractor TA",
+   "billed_to": "19",
+   "charge": true,
+   "status": "Active"
+  },
+  "754008": {
+   "miles": 2251.8,
+   "odometer": 90741,
+   "match": "vin",
+   "geotab_asset": "019-754008-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "19",
+   "charge": true,
+   "status": "Active"
+  },
+  "754049": {
+   "miles": 1488.2,
+   "odometer": 51870,
+   "match": "vin",
+   "geotab_asset": "019-754049-ttr",
+   "template": "Tractor TA",
+   "billed_to": "19",
+   "charge": true,
+   "status": "Active"
+  },
+  "601008": {
+   "miles": 577.9,
+   "odometer": 16985,
+   "match": "vin",
+   "geotab_asset": "020-601008-pup",
+   "template": "Pickup",
+   "billed_to": "20",
+   "charge": true,
+   "status": "Active"
+  },
+  "697009": {
+   "miles": 100.7,
+   "odometer": 56133,
+   "match": "vin",
+   "geotab_asset": "020-697009-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "20",
+   "charge": true,
+   "status": "Active"
+  },
+  "750025": {
+   "miles": 1835.5,
+   "odometer": 144766,
+   "match": "vin",
+   "geotab_asset": "020-750025-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "20",
+   "charge": true,
+   "status": "Active"
+  },
+  "755018": {
+   "miles": 2525.3,
+   "odometer": 90273,
+   "match": "vin",
+   "geotab_asset": "020-755018-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "20",
+   "charge": true,
+   "status": "Active"
+  },
+  "751016": {
+   "miles": 1195.5,
+   "odometer": 250343,
+   "match": "vin",
+   "geotab_asset": "020-764-751016-ttr-LOANER",
+   "template": "Tractor TA",
+   "billed_to": "764",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "600007": {
+   "miles": 226.8,
+   "odometer": 41857,
+   "match": "vin",
+   "geotab_asset": "024-600007-pup",
+   "template": "Pickup",
+   "billed_to": "24",
+   "charge": true,
+   "status": "Active"
+  },
+  "694003": {
+   "miles": 1302.4,
+   "odometer": 194159,
+   "match": "vin",
+   "geotab_asset": "024-694003-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "24",
+   "charge": true,
+   "status": "Active"
+  },
+  "750039": {
+   "miles": 2075.4,
+   "odometer": 221050,
+   "match": "vin",
+   "geotab_asset": "024-750039-ttr",
+   "template": "Tractor TA",
+   "billed_to": "24",
+   "charge": true,
+   "status": "Active"
+  },
+  "757001": {
+   "miles": 2781.3,
+   "odometer": 50532,
+   "match": "vin",
+   "geotab_asset": "024-757001-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "24",
+   "charge": true,
+   "status": "Active"
+  },
+  "601034": {
+   "miles": 351.7,
+   "odometer": 41925,
+   "match": "vin",
+   "geotab_asset": "025-601034-pup",
+   "template": "Pickup",
+   "billed_to": "25",
+   "charge": true,
+   "status": "Active"
+  },
+  "697005": {
+   "miles": 3127.4,
+   "odometer": 108918,
+   "match": "vin",
+   "geotab_asset": "025-697005-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "25",
+   "charge": true,
+   "status": "Active"
+  },
+  "756017": {
+   "miles": 2902.4,
+   "odometer": 74855,
+   "match": "vin",
+   "geotab_asset": "025-756017-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "25",
+   "charge": true,
+   "status": "Active"
+  },
+  "757010": {
+   "miles": 3177.1,
+   "odometer": 39234,
+   "match": "vin",
+   "geotab_asset": "025-757010-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "25",
+   "charge": true,
+   "status": "Active"
+  },
+  "600003": {
+   "miles": 587.2,
+   "odometer": 61380,
+   "match": "vin",
+   "geotab_asset": "027-600003-pup",
+   "template": "Pickup",
+   "billed_to": "27",
+   "charge": true,
+   "status": "Active"
+  },
+  "697026": {
+   "miles": 2045.6,
+   "odometer": 104969,
+   "match": "vin",
+   "geotab_asset": "027-697026-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "27",
+   "charge": true,
+   "status": "Active"
+  },
+  "756008": {
+   "miles": 0.6,
+   "odometer": 64577,
+   "match": "vin",
+   "geotab_asset": "027-756008-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "27",
+   "charge": true,
+   "status": "Active"
+  },
+  "751017": {
+   "miles": 2850.9,
+   "odometer": 250940,
+   "match": "vin",
+   "geotab_asset": "027-767-751017-flb-LOANER",
+   "template": "24' TA Flatbed",
+   "billed_to": "767",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "601010": {
+   "miles": 22.4,
+   "odometer": 34117,
+   "match": "vin",
+   "geotab_asset": "028-601010-pup",
+   "template": "Pickup",
+   "billed_to": "28",
+   "charge": true,
+   "status": "Active"
+  },
+  "694007": {
+   "miles": 556.1,
+   "odometer": 172915,
+   "match": "vin",
+   "geotab_asset": "028-694007-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "28",
+   "charge": true,
+   "status": "Active"
+  },
+  "750037": {
+   "miles": 2448.8,
+   "odometer": 250485,
+   "match": "vin",
+   "geotab_asset": "028-750037-ttr",
+   "template": "Tractor TA",
+   "billed_to": "28",
+   "charge": true,
+   "status": "Active"
+  },
+  "752011": {
+   "miles": 2987.6,
+   "odometer": 177226,
+   "match": "vin",
+   "geotab_asset": "028-752011-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "28",
+   "charge": true,
+   "status": "Active"
+  },
+  "754013": {
+   "miles": 3658.0,
+   "odometer": 139846,
+   "match": "vin",
+   "geotab_asset": "028-754013-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "28",
+   "charge": true,
+   "status": "Active"
+  },
+  "601011": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "029-601011-pup",
+   "template": "Pickup",
+   "billed_to": "29",
+   "charge": true,
+   "status": "Active"
+  },
+  "697007": {
+   "miles": 3023.0,
+   "odometer": 183841,
+   "match": "vin",
+   "geotab_asset": "029-697007-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "29",
+   "charge": true,
+   "status": "Active"
+  },
+  "757006": {
+   "miles": 2541.4,
+   "odometer": 35711,
+   "match": "vin",
+   "geotab_asset": "029-757006-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "29",
+   "charge": true,
+   "status": "Active"
+  },
+  "601022": {
+   "miles": 1053.8,
+   "odometer": 46272,
+   "match": "vin",
+   "geotab_asset": "030-601022-pup",
+   "template": "Pickup",
+   "billed_to": "30",
+   "charge": true,
+   "status": "Active"
+  },
+  "696014": {
+   "miles": 869.3,
+   "odometer": 121057,
+   "match": "vin",
+   "geotab_asset": "030-696014-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "30",
+   "charge": true,
+   "status": "Active"
+  },
+  "698006": {
+   "miles": 1439.7,
+   "odometer": 68400,
+   "match": "vin",
+   "geotab_asset": "030-698006-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "30",
+   "charge": true,
+   "status": "Active"
+  },
+  "699014": {
+   "miles": 1244.6,
+   "odometer": 51579,
+   "match": "vin",
+   "geotab_asset": "030-699014-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "30",
+   "charge": true,
+   "status": "Active"
+  },
+  "751013": {
+   "miles": 119.9,
+   "odometer": 19525,
+   "match": "vin",
+   "geotab_asset": "030-751013-flb",
+   "template": "24' TA Slide Flatbed",
+   "billed_to": "30",
+   "charge": true,
+   "status": "Active"
+  },
+  "753006": {
+   "miles": 1135.2,
+   "odometer": 147289,
+   "match": "vin",
+   "geotab_asset": "030-753006-ttr",
+   "template": "Tractor TA",
+   "billed_to": "30",
+   "charge": true,
+   "status": "Active"
+  },
+  "755030": {
+   "miles": 1810.7,
+   "odometer": 42654,
+   "match": "vin",
+   "geotab_asset": "030-755030-ttr",
+   "template": "Tractor TA",
+   "billed_to": "30",
+   "charge": true,
+   "status": "Active"
+  },
+  "599028": {
+   "miles": 1194.3,
+   "odometer": 102040,
+   "match": "vin",
+   "geotab_asset": "032-599028-pup",
+   "template": "Pickup",
+   "billed_to": "32",
+   "charge": true,
+   "status": "Active"
+  },
+  "696000": {
+   "miles": 2259.9,
+   "odometer": 181007,
+   "match": "vin",
+   "geotab_asset": "032-696000-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "32",
+   "charge": true,
+   "status": "Active"
+  },
+  "754002": {
+   "miles": 3200.7,
+   "odometer": 142948,
+   "match": "vin",
+   "geotab_asset": "032-754002-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "32",
+   "charge": true,
+   "status": "Active"
+  },
+  "754026": {
+   "miles": 41.0,
+   "odometer": 85150,
+   "match": "vin",
+   "geotab_asset": "032-754026-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "32",
+   "charge": true,
+   "status": "Active"
+  },
+  "752001": {
+   "miles": 2595.5,
+   "odometer": 208151,
+   "match": "vin",
+   "geotab_asset": "032-761-752001-flb-LOANER",
+   "template": "24' TA Flatbed",
+   "billed_to": "761",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "601013": {
+   "miles": 78.9,
+   "odometer": 29094,
+   "match": "vin",
+   "geotab_asset": "033-601013-pup",
+   "template": "Pickup",
+   "billed_to": "33",
+   "charge": true,
+   "status": "Active"
+  },
+  "756006": {
+   "miles": 1832.4,
+   "odometer": 53438,
+   "match": "vin",
+   "geotab_asset": "033-756006-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "33",
+   "charge": true,
+   "status": "Active"
+  },
+  "694008": {
+   "miles": 733.2,
+   "odometer": 166755,
+   "match": "vin",
+   "geotab_asset": "033-765-694008-flb-LOANER",
+   "template": "20' Slide Flatbed",
+   "billed_to": "765",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "600008": {
+   "miles": 245.4,
+   "odometer": 31016,
+   "match": "vin",
+   "geotab_asset": "034-600008-pup",
+   "template": "Pickup",
+   "billed_to": "34",
+   "charge": true,
+   "status": "Active"
+  },
+  "696008": {
+   "miles": 3135.4,
+   "odometer": 101370,
+   "match": "vin",
+   "geotab_asset": "034-696008-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "34",
+   "charge": true,
+   "status": "Active"
+  },
+  "696009": {
+   "miles": 1580.1,
+   "odometer": 103361,
+   "match": "vin",
+   "geotab_asset": "034-696009-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "34",
+   "charge": true,
+   "status": "Active"
+  },
+  "697008": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "034-697008-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "34",
+   "charge": true,
+   "status": "Active"
+  },
+  "748057": {
+   "miles": 821.5,
+   "odometer": 214794,
+   "match": "vin",
+   "geotab_asset": "034-748057-ttr",
+   "template": "Tractor TA",
+   "billed_to": "34",
+   "charge": true,
+   "status": "Active"
+  },
+  "754010": {
+   "miles": 4049.5,
+   "odometer": 80189,
+   "match": "vin",
+   "geotab_asset": "034-754010-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "34",
+   "charge": true,
+   "status": "Active"
+  },
+  "758003": {
+   "miles": 2877.6,
+   "odometer": 9629,
+   "match": "vin",
+   "geotab_asset": "034-758003-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "34",
+   "charge": true,
+   "status": "Active"
+  },
+  "758007": {
+   "miles": 2919.8,
+   "odometer": 10506,
+   "match": "vin",
+   "geotab_asset": "034-758007-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "34",
+   "charge": true,
+   "status": "Active"
+  },
+  "600005": {
+   "miles": 39.8,
+   "odometer": 38186,
+   "match": "vin",
+   "geotab_asset": "035-600005-pup",
+   "template": "Pickup",
+   "billed_to": "35",
+   "charge": true,
+   "status": "Active"
+  },
+  "697002": {
+   "miles": 435.6,
+   "odometer": 56479,
+   "match": "vin",
+   "geotab_asset": "035-697002-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "35",
+   "charge": true,
+   "status": "Active"
+  },
+  "747095": {
+   "miles": 1621.8,
+   "odometer": 148986,
+   "match": "vin",
+   "geotab_asset": "035-747095-ttr",
+   "template": "Tractor TA",
+   "billed_to": "35",
+   "charge": true,
+   "status": "Active"
+  },
+  "750045": {
+   "miles": 2010.1,
+   "odometer": 184959,
+   "match": "vin",
+   "geotab_asset": "035-750045-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "35",
+   "charge": true,
+   "status": "Active"
+  },
+  "753030": {
+   "miles": 1124.7,
+   "odometer": 114100,
+   "match": "vin",
+   "geotab_asset": "035-753030-ttr",
+   "template": "Tractor TA",
+   "billed_to": "35",
+   "charge": true,
+   "status": "Active"
+  },
+  "601012": {
+   "miles": 868.7,
+   "odometer": 46517,
+   "match": "vin",
+   "geotab_asset": "036-601012-pup",
+   "template": "Pickup",
+   "billed_to": "36",
+   "charge": true,
+   "status": "Active"
+  },
+  "698004": {
+   "miles": 366.0,
+   "odometer": 23126,
+   "match": "vin",
+   "geotab_asset": "036-698004-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "36",
+   "charge": true,
+   "status": "Active"
+  },
+  "751008": {
+   "miles": 1314.2,
+   "odometer": 238213,
+   "match": "vin",
+   "geotab_asset": "036-751008-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "36",
+   "charge": true,
+   "status": "Active"
+  },
+  "753022": {
+   "miles": 1729.9,
+   "odometer": 182423,
+   "match": "vin",
+   "geotab_asset": "036-753022-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "36",
+   "charge": true,
+   "status": "Active"
+  },
+  "756009": {
+   "miles": 3121.8,
+   "odometer": 70305,
+   "match": "vin",
+   "geotab_asset": "036-756009-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "36",
+   "charge": true,
+   "status": "Active"
+  },
+  "598012": {
+   "miles": 104.4,
+   "odometer": 45730,
+   "match": "vin",
+   "geotab_asset": "037-598012-pup",
+   "template": "Pickup",
+   "billed_to": "37",
+   "charge": true,
+   "status": "Active"
+  },
+  "697034": {
+   "miles": 1137.1,
+   "odometer": 86633,
+   "match": "vin",
+   "geotab_asset": "037-697034-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "37",
+   "charge": true,
+   "status": "Active"
+  },
+  "699020": {
+   "miles": 764.3,
+   "odometer": 44555,
+   "match": "vin",
+   "geotab_asset": "037-699020-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "37",
+   "charge": true,
+   "status": "Active"
+  },
+  "752017": {
+   "miles": 1047.6,
+   "odometer": 122255,
+   "match": "vin",
+   "geotab_asset": "037-752017-ttr",
+   "template": "Tractor TA",
+   "billed_to": "37",
+   "charge": true,
+   "status": "Active"
+  },
+  "601016": {
+   "miles": 3155.9,
+   "odometer": 54863,
+   "match": "vin",
+   "geotab_asset": "038-601016-pup",
+   "template": "Pickup",
+   "billed_to": "38",
+   "charge": true,
+   "status": "Active"
+  },
+  "694006": {
+   "miles": 2282.9,
+   "odometer": 169729,
+   "match": "vin",
+   "geotab_asset": "038-694006-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "38",
+   "charge": true,
+   "status": "Active"
+  },
+  "749003": {
+   "miles": 2353.1,
+   "odometer": 180527,
+   "match": "vin",
+   "geotab_asset": "038-749003-ttr",
+   "template": "Tractor TA",
+   "billed_to": "38",
+   "charge": true,
+   "status": "Active"
+  },
+  "758001": {
+   "miles": 3265.9,
+   "odometer": 27425,
+   "match": "vin",
+   "geotab_asset": "038-758001-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "38",
+   "charge": true,
+   "status": "Active"
+  },
+  "598006": {
+   "miles": 1205.5,
+   "odometer": 114721,
+   "match": "vin",
+   "geotab_asset": "039-598006-pup",
+   "template": "Pickup",
+   "billed_to": "39",
+   "charge": true,
+   "status": "Active"
+  },
+  "697011": {
+   "miles": 2486.1,
+   "odometer": 175417,
+   "match": "vin",
+   "geotab_asset": "039-697011-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "39",
+   "charge": true,
+   "status": "Active"
+  },
+  "698022": {
+   "miles": 1575.8,
+   "odometer": 121220,
+   "match": "vin",
+   "geotab_asset": "039-698022-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "39",
+   "charge": true,
+   "status": "Active"
+  },
+  "699021": {
+   "miles": 3502.7,
+   "odometer": 51793,
+   "match": "vin",
+   "geotab_asset": "039-699021-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "39",
+   "charge": true,
+   "status": "Active"
+  },
+  "748026": {
+   "miles": 2225.1,
+   "odometer": 334429,
+   "match": "vin",
+   "geotab_asset": "039-748026-ttr",
+   "template": "Tractor TA",
+   "billed_to": "39",
+   "charge": true,
+   "status": "Active"
+  },
+  "748048": {
+   "miles": 677.3,
+   "odometer": 315391,
+   "match": "vin",
+   "geotab_asset": "039-748048-ttr",
+   "template": "Tractor TA",
+   "billed_to": "39",
+   "charge": true,
+   "status": "Active"
+  },
+  "750034": {
+   "miles": 2077.2,
+   "odometer": 241907,
+   "match": "vin",
+   "geotab_asset": "039-750034-ttr",
+   "template": "Tractor TA",
+   "billed_to": "39",
+   "charge": true,
+   "status": "Active"
+  },
+  "754050": {
+   "miles": 2567.5,
+   "odometer": 78303,
+   "match": "vin",
+   "geotab_asset": "039-754050-ttr",
+   "template": "Tractor TA",
+   "billed_to": "39",
+   "charge": true,
+   "status": "Active"
+  },
+  "755005": {
+   "miles": 2200.9,
+   "odometer": 104556,
+   "match": "vin",
+   "geotab_asset": "039-755005-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "39",
+   "charge": true,
+   "status": "Active"
+  },
+  "755008": {
+   "miles": 2130.7,
+   "odometer": 119568,
+   "match": "vin",
+   "geotab_asset": "039-755008-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "39",
+   "charge": true,
+   "status": "Active"
+  },
+  "599006": {
+   "miles": 509.5,
+   "odometer": 66399,
+   "match": "vin",
+   "geotab_asset": "040-599006-pup",
+   "template": "Pickup",
+   "billed_to": "40",
+   "charge": true,
+   "status": "Active"
+  },
+  "696012": {
+   "miles": 806.5,
+   "odometer": 114810,
+   "match": "vin",
+   "geotab_asset": "040-696012-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "40",
+   "charge": true,
+   "status": "Active"
+  },
+  "755011": {
+   "miles": 2764.5,
+   "odometer": 37758,
+   "match": "vin",
+   "geotab_asset": "040-755011-flb",
+   "template": "24' TA Slide Flatbed",
+   "billed_to": "40",
+   "charge": true,
+   "status": "Active"
+  },
+  "748017": {
+   "miles": 5.6,
+   "odometer": 220446,
+   "match": "vin",
+   "geotab_asset": "040-764-748017-ttr-LOANER",
+   "template": "Tractor TA",
+   "billed_to": "764",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "601026": {
+   "miles": 255.4,
+   "odometer": 16314,
+   "match": "vin",
+   "geotab_asset": "041-601026-pup",
+   "template": "Pickup",
+   "billed_to": "41",
+   "charge": true,
+   "status": "Active"
+  },
+  "626003": {
+   "miles": 717.1,
+   "odometer": 3378,
+   "match": "vin",
+   "geotab_asset": "041-626003-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "41",
+   "charge": true,
+   "status": "Active"
+  },
+  "748018": {
+   "miles": 746.3,
+   "odometer": 146680,
+   "match": "vin",
+   "geotab_asset": "041-748018-ttr",
+   "template": "Tractor TA",
+   "billed_to": "41",
+   "charge": true,
+   "status": "Active"
+  },
+  "750035": {
+   "miles": 947.6,
+   "odometer": 113822,
+   "match": "vin",
+   "geotab_asset": "041-750035-ttr",
+   "template": "Tractor TA",
+   "billed_to": "41",
+   "charge": true,
+   "status": "Active"
+  },
+  "601033": {
+   "miles": 1808.2,
+   "odometer": 28903,
+   "match": "vin",
+   "geotab_asset": "042-601033-pup",
+   "template": "Pickup",
+   "billed_to": "42",
+   "charge": true,
+   "status": "Active"
+  },
+  "692002": {
+   "miles": 1220.4,
+   "odometer": 146448,
+   "match": "vin",
+   "geotab_asset": "042-692002-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "42",
+   "charge": true,
+   "status": "Active"
+  },
+  "747105": {
+   "miles": 2115.1,
+   "odometer": 129419,
+   "match": "vin",
+   "geotab_asset": "042-747105-conv",
+   "template": "24' Conveyor",
+   "billed_to": "42",
+   "charge": true,
+   "status": "Active"
+  },
+  "748019": {
+   "miles": 1038.3,
+   "odometer": 64549,
+   "match": "vin",
+   "geotab_asset": "042-748019-ttr",
+   "template": "Tractor TA",
+   "billed_to": "42",
+   "charge": true,
+   "status": "Active"
+  },
+  "755025": {
+   "miles": 0.0,
+   "odometer": 17402,
+   "match": "vin",
+   "geotab_asset": "042-755025-ttr",
+   "template": "Tractor SA",
+   "billed_to": "42",
+   "charge": true,
+   "status": "Active"
+  },
+  "601019": {
+   "miles": 1710.6,
+   "odometer": 45935,
+   "match": "vin",
+   "geotab_asset": "043-601019-pup",
+   "template": "Pickup",
+   "billed_to": "43",
+   "charge": true,
+   "status": "Active"
+  },
+  "694010": {
+   "miles": 2691.8,
+   "odometer": 228547,
+   "match": "vin",
+   "geotab_asset": "043-694010-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "43",
+   "charge": true,
+   "status": "Active"
+  },
+  "753038": {
+   "miles": 4242.1,
+   "odometer": 209561,
+   "match": "vin",
+   "geotab_asset": "043-753038-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "43",
+   "charge": true,
+   "status": "Active"
+  },
+  "755004": {
+   "miles": 4748.5,
+   "odometer": 117041,
+   "match": "vin",
+   "geotab_asset": "043-755004-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "43",
+   "charge": true,
+   "status": "Active"
+  },
+  "751012": {
+   "miles": 3136.7,
+   "odometer": 224030,
+   "match": "vin",
+   "geotab_asset": "043-761-751012-flb-LOANER",
+   "template": "24' TA Flatbed",
+   "billed_to": "761",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "601020": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "044-601020-pup",
+   "template": "Pickup",
+   "billed_to": "44",
+   "charge": true,
+   "status": "Active"
+  },
+  "696006": {
+   "miles": 2219.5,
+   "odometer": 150734,
+   "match": "vin",
+   "geotab_asset": "044-696006-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "44",
+   "charge": true,
+   "status": "Active"
+  },
+  "754024": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "044-754024-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "44",
+   "charge": true,
+   "status": "Active"
+  },
+  "756003": {
+   "miles": 2900.6,
+   "odometer": 70993,
+   "match": "vin",
+   "geotab_asset": "044-756003-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "44",
+   "charge": true,
+   "status": "Active"
+  },
+  "757007": {
+   "miles": 2905.5,
+   "odometer": 61880,
+   "match": "vin",
+   "geotab_asset": "044-757007-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "44",
+   "charge": true,
+   "status": "Active"
+  },
+  "599010": {
+   "miles": 1524.2,
+   "odometer": 107634,
+   "match": "vin",
+   "geotab_asset": "047-599010-pup",
+   "template": "Pickup",
+   "billed_to": "47",
+   "charge": true,
+   "status": "Active"
+  },
+  "693018": {
+   "miles": 1804.5,
+   "odometer": 178157,
+   "match": "vin",
+   "geotab_asset": "047-693018-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "47",
+   "charge": true,
+   "status": "Active"
+  },
+  "753033": {
+   "miles": 636.3,
+   "odometer": 126228,
+   "match": "vin",
+   "geotab_asset": "047-753033-ttr",
+   "template": "Tractor TA",
+   "billed_to": "47",
+   "charge": true,
+   "status": "Active"
+  },
+  "755017": {
+   "miles": 1500.0,
+   "odometer": 35049,
+   "match": "vin",
+   "geotab_asset": "047-755017-flb",
+   "template": "24' TA Slide Flatbed",
+   "billed_to": "47",
+   "charge": true,
+   "status": "Active"
+  },
+  "757018": {
+   "miles": 1708.8,
+   "odometer": 53520,
+   "match": "vin",
+   "geotab_asset": "047-762-757018-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "762",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "599011": {
+   "miles": 1890.8,
+   "odometer": 110929,
+   "match": "vin",
+   "geotab_asset": "049-599011-pup",
+   "template": "Pickup",
+   "billed_to": "49",
+   "charge": true,
+   "status": "Active"
+  },
+  "626004": {
+   "miles": 1321.0,
+   "odometer": 8686,
+   "match": "vin",
+   "geotab_asset": "049-626004-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "49",
+   "charge": true,
+   "status": "Active"
+  },
+  "693011": {
+   "miles": 211.9,
+   "odometer": 173855,
+   "match": "vin",
+   "geotab_asset": "049-693011-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "49",
+   "charge": true,
+   "status": "Active"
+  },
+  "754031": {
+   "miles": 3665.5,
+   "odometer": 140385,
+   "match": "vin",
+   "geotab_asset": "049-754031-ttr",
+   "template": "Tractor TA",
+   "billed_to": "49",
+   "charge": true,
+   "status": "Active"
+  },
+  "756012": {
+   "miles": 2940.9,
+   "odometer": 81568,
+   "match": "vin",
+   "geotab_asset": "049-756012-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "49",
+   "charge": true,
+   "status": "Active"
+  },
+  "757008": {
+   "miles": 2905.5,
+   "odometer": 49249,
+   "match": "vin",
+   "geotab_asset": "049-757008-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "49",
+   "charge": true,
+   "status": "Active"
+  },
+  "601018": {
+   "miles": 1347.8,
+   "odometer": 43669,
+   "match": "vin",
+   "geotab_asset": "050-601018-pup",
+   "template": "Pickup",
+   "billed_to": "50",
+   "charge": true,
+   "status": "Active"
+  },
+  "694019": {
+   "miles": 1279.4,
+   "odometer": 159810,
+   "match": "vin",
+   "geotab_asset": "050-694019-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "50",
+   "charge": true,
+   "status": "Active"
+  },
+  "752018": {
+   "miles": 2175.4,
+   "odometer": 172263,
+   "match": "vin",
+   "geotab_asset": "050-752018-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "50",
+   "charge": true,
+   "status": "Active"
+  },
+  "753037": {
+   "miles": 1230.9,
+   "odometer": 109978,
+   "match": "vin",
+   "geotab_asset": "050-753037-ttr",
+   "template": "Tractor TA",
+   "billed_to": "50",
+   "charge": true,
+   "status": "Active"
+  },
+  "754048": {
+   "miles": 1066.9,
+   "odometer": 67236,
+   "match": "vin",
+   "geotab_asset": "050-754048-ttr",
+   "template": "Tractor TA",
+   "billed_to": "50",
+   "charge": true,
+   "status": "Active"
+  },
+  "599003": {
+   "miles": 2374.3,
+   "odometer": 149995,
+   "match": "vin",
+   "geotab_asset": "052-599003-pup",
+   "template": "Pickup",
+   "billed_to": "52",
+   "charge": true,
+   "status": "Active"
+  },
+  "693008": {
+   "miles": 2140.6,
+   "odometer": 183554,
+   "match": "vin",
+   "geotab_asset": "052-693008-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "52",
+   "charge": true,
+   "status": "Active"
+  },
+  "748023": {
+   "miles": 2617.8,
+   "odometer": 202400,
+   "match": "vin",
+   "geotab_asset": "052-748023-ttr",
+   "template": "Tractor TA",
+   "billed_to": "52",
+   "charge": true,
+   "status": "Active"
+  },
+  "755006": {
+   "miles": 3395.8,
+   "odometer": 93296,
+   "match": "vin",
+   "geotab_asset": "052-755006-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "52",
+   "charge": true,
+   "status": "Active"
+  },
+  "599025": {
+   "miles": 1640.4,
+   "odometer": 138174,
+   "match": "vin",
+   "geotab_asset": "053-599025-pup",
+   "template": "Pickup",
+   "billed_to": "53",
+   "charge": true,
+   "status": "Active"
+  },
+  "697021": {
+   "miles": 2414.6,
+   "odometer": 186978,
+   "match": "vin",
+   "geotab_asset": "053-697021-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "53",
+   "charge": true,
+   "status": "Active"
+  },
+  "754025": {
+   "miles": 1756.6,
+   "odometer": 59771,
+   "match": "vin",
+   "geotab_asset": "053-754025-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "53",
+   "charge": true,
+   "status": "Active"
+  },
+  "754041": {
+   "miles": 1008.5,
+   "odometer": 77420,
+   "match": "vin",
+   "geotab_asset": "053-754041-ttr",
+   "template": "Tractor TA",
+   "billed_to": "53",
+   "charge": true,
+   "status": "Active"
+  },
+  "757009": {
+   "miles": 2361.2,
+   "odometer": 39088,
+   "match": "vin",
+   "geotab_asset": "053-757009-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "53",
+   "charge": true,
+   "status": "Active"
+  },
+  "601015": {
+   "miles": 876.8,
+   "odometer": 47368,
+   "match": "vin",
+   "geotab_asset": "055-601015-pup",
+   "template": "Pickup",
+   "billed_to": "55",
+   "charge": true,
+   "status": "Active"
+  },
+  "699015": {
+   "miles": 812.8,
+   "odometer": 34443,
+   "match": "vin",
+   "geotab_asset": "055-699015-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "55",
+   "charge": true,
+   "status": "Active"
+  },
+  "749019": {
+   "miles": 1772.8,
+   "odometer": 239557,
+   "match": "vin",
+   "geotab_asset": "055-749019-ttr",
+   "template": "Tractor TA",
+   "billed_to": "55",
+   "charge": true,
+   "status": "Active"
+  },
+  "754014": {
+   "miles": 1945.5,
+   "odometer": 67756,
+   "match": "vin",
+   "geotab_asset": "055-754014-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "55",
+   "charge": true,
+   "status": "Active"
+  },
+  "754019": {
+   "miles": 2266.1,
+   "odometer": 97022,
+   "match": "vin",
+   "geotab_asset": "055-754019-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "55",
+   "charge": true,
+   "status": "Active"
+  },
+  "755016": {
+   "miles": 2283.5,
+   "odometer": 73879,
+   "match": "vin",
+   "geotab_asset": "055-755016-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "55",
+   "charge": true,
+   "status": "Active"
+  },
+  "601025": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "057-601025-pup",
+   "template": "Pickup",
+   "billed_to": "57",
+   "charge": true,
+   "status": "Active"
+  },
+  "696016": {
+   "miles": 675.4,
+   "odometer": 115039,
+   "match": "vin",
+   "geotab_asset": "057-696016-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "57",
+   "charge": true,
+   "status": "Active"
+  },
+  "750005": {
+   "miles": 973.7,
+   "odometer": 166976,
+   "match": "vin",
+   "geotab_asset": "057-750005-ttr",
+   "template": "Tractor TA",
+   "billed_to": "57",
+   "charge": true,
+   "status": "Active"
+  },
+  "755007": {
+   "miles": 2335.1,
+   "odometer": 73777,
+   "match": "vin",
+   "geotab_asset": "057-755007-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "57",
+   "charge": true,
+   "status": "Active"
+  },
+  "758002": {
+   "miles": 2607.9,
+   "odometer": 23320,
+   "match": "vin",
+   "geotab_asset": "057-758002-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "57",
+   "charge": true,
+   "status": "Active"
+  },
+  "601029": {
+   "miles": 1280.0,
+   "odometer": 26302,
+   "match": "vin",
+   "geotab_asset": "058-601029-pup",
+   "template": "Pickup",
+   "billed_to": "58",
+   "charge": true,
+   "status": "Active"
+  },
+  "699016": {
+   "miles": 1603.1,
+   "odometer": 38769,
+   "match": "vin",
+   "geotab_asset": "058-699016-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "58",
+   "charge": true,
+   "status": "Active"
+  },
+  "758009": {
+   "miles": 2949.0,
+   "odometer": 7351,
+   "match": "vin",
+   "geotab_asset": "058-758009-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "58",
+   "charge": true,
+   "status": "Active"
+  },
+  "601014": {
+   "miles": 656.8,
+   "odometer": 46746,
+   "match": "vin",
+   "geotab_asset": "060-601014-pup",
+   "template": "Pickup",
+   "billed_to": "60",
+   "charge": true,
+   "status": "Active"
+  },
+  "696002": {
+   "miles": 1991.5,
+   "odometer": 121604,
+   "match": "vin",
+   "geotab_asset": "060-696002-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "60",
+   "charge": true,
+   "status": "Active"
+  },
+  "749005": {
+   "miles": 2756.4,
+   "odometer": 247684,
+   "match": "vin",
+   "geotab_asset": "060-749005-ttr",
+   "template": "Tractor TA",
+   "billed_to": "60",
+   "charge": true,
+   "status": "Active"
+  },
+  "755010": {
+   "miles": 66.5,
+   "odometer": 95145,
+   "match": "vin",
+   "geotab_asset": "060-755010-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "60",
+   "charge": true,
+   "status": "Active"
+  },
+  "598007": {
+   "miles": 433.1,
+   "odometer": 55055,
+   "match": "vin",
+   "geotab_asset": "061-598007-pup",
+   "template": "Pickup",
+   "billed_to": "61",
+   "charge": true,
+   "status": "Active"
+  },
+  "696011": {
+   "miles": 1168.8,
+   "odometer": 88055,
+   "match": "vin",
+   "geotab_asset": "061-696011-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "61",
+   "charge": true,
+   "status": "Active"
+  },
+  "753026": {
+   "miles": 3057.1,
+   "odometer": 171446,
+   "match": "vin",
+   "geotab_asset": "061-753026-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "61",
+   "charge": true,
+   "status": "Active"
+  },
+  "754015": {
+   "miles": 260.4,
+   "odometer": 135535,
+   "match": "vin",
+   "geotab_asset": "061-754015-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "61",
+   "charge": true,
+   "status": "Active"
+  },
+  "758010": {
+   "miles": 2494.8,
+   "odometer": 6895,
+   "match": "vin",
+   "geotab_asset": "061-758010-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "61",
+   "charge": true,
+   "status": "Active"
+  },
+  "599024": {
+   "miles": 733.8,
+   "odometer": 31756,
+   "match": "vin",
+   "geotab_asset": "062-599024-pup",
+   "template": "Pickup",
+   "billed_to": "62",
+   "charge": true,
+   "status": "Active"
+  },
+  "693005": {
+   "miles": 1303.0,
+   "odometer": 102274,
+   "match": "vin",
+   "geotab_asset": "062-693005-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "62",
+   "charge": true,
+   "status": "Active"
+  },
+  "699004": {
+   "miles": 1048.9,
+   "odometer": 77174,
+   "match": "vin",
+   "geotab_asset": "062-699004-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "62",
+   "charge": true,
+   "status": "Active"
+  },
+  "753015": {
+   "miles": 2046.2,
+   "odometer": 138984,
+   "match": "vin",
+   "geotab_asset": "062-753015-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "62",
+   "charge": true,
+   "status": "Active"
+  },
+  "754001": {
+   "miles": 2456.3,
+   "odometer": 82544,
+   "match": "vin",
+   "geotab_asset": "062-754001-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "62",
+   "charge": true,
+   "status": "Active"
+  },
+  "756013": {
+   "miles": 2086.6,
+   "odometer": 45494,
+   "match": "vin",
+   "geotab_asset": "062-756013-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "62",
+   "charge": true,
+   "status": "Active"
+  },
+  "750041": {
+   "miles": 1577.0,
+   "odometer": 186457,
+   "match": "vin",
+   "geotab_asset": "062-768-750041-flb-LOANER",
+   "template": "24' TA Flatbed",
+   "billed_to": "768",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "598008": {
+   "miles": 1555.3,
+   "odometer": 148141,
+   "match": "vin",
+   "geotab_asset": "063-598008-pup",
+   "template": "Pickup",
+   "billed_to": "63",
+   "charge": true,
+   "status": "Active"
+  },
+  "697023": {
+   "miles": 1693.9,
+   "odometer": 112495,
+   "match": "vin",
+   "geotab_asset": "063-697023-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "63",
+   "charge": true,
+   "status": "Active"
+  },
+  "754009": {
+   "miles": 2769.5,
+   "odometer": 97791,
+   "match": "vin",
+   "geotab_asset": "063-754009-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "63",
+   "charge": true,
+   "status": "Active"
+  },
+  "754054": {
+   "miles": 1175.6,
+   "odometer": 86131,
+   "match": "vin",
+   "geotab_asset": "063-754054-ttr",
+   "template": "Tractor TA",
+   "billed_to": "63",
+   "charge": true,
+   "status": "Active"
+  },
+  "757014": {
+   "miles": 3094.4,
+   "odometer": 23739,
+   "match": "vin",
+   "geotab_asset": "063-757014-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "63",
+   "charge": true,
+   "status": "Active"
+  },
+  "601027": {
+   "miles": 561.1,
+   "odometer": 21230,
+   "match": "vin",
+   "geotab_asset": "066-601027-pup",
+   "template": "Pickup",
+   "billed_to": "66",
+   "charge": true,
+   "status": "Active"
+  },
+  "698016": {
+   "miles": 1035.2,
+   "odometer": 78823,
+   "match": "vin",
+   "geotab_asset": "066-698016-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "66",
+   "charge": true,
+   "status": "Active"
+  },
+  "752008": {
+   "miles": 3723.3,
+   "odometer": 202532,
+   "match": "vin",
+   "geotab_asset": "066-752008-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "66",
+   "charge": true,
+   "status": "Active"
+  },
+  "755020": {
+   "miles": 2767.0,
+   "odometer": 103991,
+   "match": "vin",
+   "geotab_asset": "066-755020-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "66",
+   "charge": true,
+   "status": "Active"
+  },
+  "600006": {
+   "miles": 2443.2,
+   "odometer": 150740,
+   "match": "vin",
+   "geotab_asset": "067-600006-pup",
+   "template": "Pickup",
+   "billed_to": "67",
+   "charge": true,
+   "status": "Active"
+  },
+  "697014": {
+   "miles": 2691.2,
+   "odometer": 147574,
+   "match": "vin",
+   "geotab_asset": "067-697014-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "67",
+   "charge": true,
+   "status": "Active"
+  },
+  "699011": {
+   "miles": 2200.9,
+   "odometer": 59322,
+   "match": "vin",
+   "geotab_asset": "067-699011-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "67",
+   "charge": true,
+   "status": "Active"
+  },
+  "750030": {
+   "miles": 2891.2,
+   "odometer": 307454,
+   "match": "vin",
+   "geotab_asset": "067-750030-ttr",
+   "template": "Tractor TA",
+   "billed_to": "67",
+   "charge": true,
+   "status": "Active"
+  },
+  "753036": {
+   "miles": 1665.9,
+   "odometer": 194960,
+   "match": "vin",
+   "geotab_asset": "067-753036-ttr",
+   "template": "Tractor TA",
+   "billed_to": "67",
+   "charge": true,
+   "status": "Active"
+  },
+  "750036": {
+   "miles": 2688.7,
+   "odometer": 191735,
+   "match": "vin",
+   "geotab_asset": "067-762-750036-ttr-LOANER",
+   "template": "Tractor TA",
+   "billed_to": "762",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "600010": {
+   "miles": 272.8,
+   "odometer": 41172,
+   "match": "vin",
+   "geotab_asset": "069-600010-pup",
+   "template": "Pickup",
+   "billed_to": "69",
+   "charge": true,
+   "status": "Active"
+  },
+  "699017": {
+   "miles": 203.2,
+   "odometer": 25914,
+   "match": "vin",
+   "geotab_asset": "069-699017-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "69",
+   "charge": true,
+   "status": "Active"
+  },
+  "753041": {
+   "miles": 1621.2,
+   "odometer": 97388,
+   "match": "vin",
+   "geotab_asset": "069-753041-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "69",
+   "charge": true,
+   "status": "Active"
+  },
+  "754022": {
+   "miles": 2107.7,
+   "odometer": 95547,
+   "match": "vin",
+   "geotab_asset": "069-754022-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "69",
+   "charge": true,
+   "status": "Active"
+  },
+  "755012": {
+   "miles": 1577.7,
+   "odometer": 50934,
+   "match": "vin",
+   "geotab_asset": "069-755012-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "69",
+   "charge": true,
+   "status": "Active"
+  },
+  "751011": {
+   "miles": 1578.3,
+   "odometer": 216724,
+   "match": "vin",
+   "geotab_asset": "069-768-751011-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "768",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "597002": {
+   "miles": 786.0,
+   "odometer": 132811,
+   "match": "vin",
+   "geotab_asset": "070-597002-pup",
+   "template": "Pickup",
+   "billed_to": "70",
+   "charge": true,
+   "status": "Active"
+  },
+  "696013": {
+   "miles": 2363.1,
+   "odometer": 142086,
+   "match": "vin",
+   "geotab_asset": "070-696013-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "70",
+   "charge": true,
+   "status": "Active"
+  },
+  "699003": {
+   "miles": 480.9,
+   "odometer": 87508,
+   "match": "vin",
+   "geotab_asset": "070-699003-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "70",
+   "charge": true,
+   "status": "Active"
+  },
+  "755013": {
+   "miles": 1626.7,
+   "odometer": 72707,
+   "match": "vin",
+   "geotab_asset": "070-755013-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "70",
+   "charge": true,
+   "status": "Active"
+  },
+  "755014": {
+   "miles": 1070.0,
+   "odometer": 78374,
+   "match": "vin",
+   "geotab_asset": "070-755014-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "70",
+   "charge": true,
+   "status": "Active"
+  },
+  "755015": {
+   "miles": 2617.2,
+   "odometer": 87615,
+   "match": "vin",
+   "geotab_asset": "070-755015-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "70",
+   "charge": true,
+   "status": "Active"
+  },
+  "755027": {
+   "miles": 1209.2,
+   "odometer": 49212,
+   "match": "vin",
+   "geotab_asset": "070-755027-ttr",
+   "template": "Tractor TA",
+   "billed_to": "70",
+   "charge": true,
+   "status": "Active"
+  },
+  "599015": {
+   "miles": 1503.1,
+   "odometer": 108081,
+   "match": "vin",
+   "geotab_asset": "071-599015-pup",
+   "template": "Pickup",
+   "billed_to": "71",
+   "charge": true,
+   "status": "Active"
+  },
+  "694024": {
+   "miles": 2368.7,
+   "odometer": 179884,
+   "match": "vin",
+   "geotab_asset": "071-694024-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "71",
+   "charge": true,
+   "status": "Active"
+  },
+  "755001": {
+   "miles": 2701.7,
+   "odometer": 43583,
+   "match": "vin",
+   "geotab_asset": "071-755001-flb",
+   "template": "24' TA Slide Flatbed",
+   "billed_to": "71",
+   "charge": true,
+   "status": "Active"
+  },
+  "757011": {
+   "miles": 2376.7,
+   "odometer": 48065,
+   "match": "vin",
+   "geotab_asset": "071-757011-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "71",
+   "charge": true,
+   "status": "Active"
+  },
+  "601028": {
+   "miles": 626.3,
+   "odometer": 35782,
+   "match": "vin",
+   "geotab_asset": "072-601028-pup",
+   "template": "Pickup",
+   "billed_to": "72",
+   "charge": true,
+   "status": "Active"
+  },
+  "696004": {
+   "miles": 2159.3,
+   "odometer": 119281,
+   "match": "vin",
+   "geotab_asset": "072-696004-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "72",
+   "charge": true,
+   "status": "Active"
+  },
+  "757012": {
+   "miles": 2655.7,
+   "odometer": 46329,
+   "match": "vin",
+   "geotab_asset": "072-757012-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "72",
+   "charge": true,
+   "status": "Active"
+  },
+  "757013": {
+   "miles": 1488.8,
+   "odometer": 38992,
+   "match": "vin",
+   "geotab_asset": "072-757013-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "72",
+   "charge": true,
+   "status": "Active"
+  },
+  "601043": {
+   "miles": 1502.5,
+   "odometer": 52106,
+   "match": "vin",
+   "geotab_asset": "074-601043-pup",
+   "template": "Pickup",
+   "billed_to": "74",
+   "charge": true,
+   "status": "Active"
+  },
+  "697013": {
+   "miles": 2532.7,
+   "odometer": 182441,
+   "match": "vin",
+   "geotab_asset": "074-697013-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "74",
+   "charge": true,
+   "status": "Active"
+  },
+  "751004": {
+   "miles": 1265.7,
+   "odometer": 210069,
+   "match": "vin",
+   "geotab_asset": "074-751004-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "74",
+   "charge": true,
+   "status": "Active"
+  },
+  "753032": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "074-753032-ttr",
+   "template": "Tractor TA",
+   "billed_to": "74",
+   "charge": true,
+   "status": "Active"
+  },
+  "754016": {
+   "miles": 2393.5,
+   "odometer": 66410,
+   "match": "vin",
+   "geotab_asset": "074-754016-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "74",
+   "charge": true,
+   "status": "Active"
+  },
+  "754017": {
+   "miles": 2043.7,
+   "odometer": 70304,
+   "match": "vin",
+   "geotab_asset": "074-754017-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "74",
+   "charge": true,
+   "status": "Active"
+  },
+  "601024": {
+   "miles": 500.2,
+   "odometer": 42963,
+   "match": "vin",
+   "geotab_asset": "075-601024-pup",
+   "template": "Pickup",
+   "billed_to": "75",
+   "charge": true,
+   "status": "Active"
+  },
+  "697027": {
+   "miles": 1240.3,
+   "odometer": 93202,
+   "match": "vin",
+   "geotab_asset": "075-697027-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "75",
+   "charge": true,
+   "status": "Active"
+  },
+  "750052": {
+   "miles": 1490.7,
+   "odometer": 74266,
+   "match": "vin",
+   "geotab_asset": "075-750052-conv",
+   "template": "16' Conveyor",
+   "billed_to": "75",
+   "charge": true,
+   "status": "Active"
+  },
+  "754035": {
+   "miles": 981.1,
+   "odometer": 33005,
+   "match": "vin",
+   "geotab_asset": "075-754035-ttr",
+   "template": "Tractor SA",
+   "billed_to": "75",
+   "charge": true,
+   "status": "Active"
+  },
+  "756014": {
+   "miles": 1380.7,
+   "odometer": 41326,
+   "match": "vin",
+   "geotab_asset": "075-756014-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "75",
+   "charge": true,
+   "status": "Active"
+  },
+  "598009": {
+   "miles": 991.1,
+   "odometer": 113420,
+   "match": "vin",
+   "geotab_asset": "082-598009-pup",
+   "template": "Pickup",
+   "billed_to": "82",
+   "charge": true,
+   "status": "Active"
+  },
+  "693007": {
+   "miles": 1268.2,
+   "odometer": 154394,
+   "match": "vin",
+   "geotab_asset": "082-693007-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "82",
+   "charge": true,
+   "status": "Active"
+  },
+  "599013": {
+   "miles": 1552.8,
+   "odometer": 91494,
+   "match": "vin",
+   "geotab_asset": "082-762-599013-pup-LOANER",
+   "template": "Pickup",
+   "billed_to": "762",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "748022": {
+   "miles": 375.9,
+   "odometer": 254255,
+   "match": "vin",
+   "geotab_asset": "082-762-748022-ttr-LOANER",
+   "template": "Tractor TA",
+   "billed_to": "762",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "756002": {
+   "miles": 2416.5,
+   "odometer": 35312,
+   "match": "vin",
+   "geotab_asset": "082-762-756002-flb-LOANER",
+   "template": "24' TA Slide Flatbed",
+   "billed_to": "762",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "599017": {
+   "miles": 2125.7,
+   "odometer": 71663,
+   "match": "vin",
+   "geotab_asset": "083-599017-pup",
+   "template": "Pickup",
+   "billed_to": "83",
+   "charge": true,
+   "status": "Active"
+  },
+  "697025": {
+   "miles": 2245.0,
+   "odometer": 81070,
+   "match": "vin",
+   "geotab_asset": "083-697025-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "83",
+   "charge": true,
+   "status": "Active"
+  },
+  "750016": {
+   "miles": 831.4,
+   "odometer": 189462,
+   "match": "vin",
+   "geotab_asset": "083-750016-ttr",
+   "template": "Tractor TA",
+   "billed_to": "83",
+   "charge": true,
+   "status": "Active"
+  },
+  "756011": {
+   "miles": 1802.0,
+   "odometer": 60101,
+   "match": "vin",
+   "geotab_asset": "083-756011-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "83",
+   "charge": true,
+   "status": "Active"
+  },
+  "601030": {
+   "miles": 278.4,
+   "odometer": 5513,
+   "match": "vin",
+   "geotab_asset": "084-601030-pup",
+   "template": "Pickup",
+   "billed_to": "84",
+   "charge": true,
+   "status": "Active"
+  },
+  "696001": {
+   "miles": 605.8,
+   "odometer": 37331,
+   "match": "vin",
+   "geotab_asset": "084-696001-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "84",
+   "charge": true,
+   "status": "Active"
+  },
+  "755037": {
+   "miles": 432.5,
+   "odometer": 91709,
+   "match": "vin",
+   "geotab_asset": "084-755037-ttr",
+   "template": "Tractor TA",
+   "billed_to": "84",
+   "charge": true,
+   "status": "Active"
+  },
+  "757015": {
+   "miles": 1309.9,
+   "odometer": 31681,
+   "match": "vin",
+   "geotab_asset": "084-757015-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "84",
+   "charge": true,
+   "status": "Active"
+  },
+  "601031": {
+   "miles": 294.5,
+   "odometer": 20463,
+   "match": "vin",
+   "geotab_asset": "085-601031-pup",
+   "template": "Pickup",
+   "billed_to": "85",
+   "charge": true,
+   "status": "Active"
+  },
+  "750053": {
+   "miles": 177.7,
+   "odometer": 24795,
+   "match": "vin",
+   "geotab_asset": "085-750053-conv",
+   "template": "16' Conveyor",
+   "billed_to": "85",
+   "charge": true,
+   "status": "Active"
+  },
+  "753023": {
+   "miles": 1724.9,
+   "odometer": 117343,
+   "match": "vin",
+   "geotab_asset": "085-753023-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "85",
+   "charge": true,
+   "status": "Active"
+  },
+  "601032": {
+   "miles": 582.8,
+   "odometer": 24540,
+   "match": "vin",
+   "geotab_asset": "086-601032-pup",
+   "template": "Pickup",
+   "billed_to": "86",
+   "charge": true,
+   "status": "Active"
+  },
+  "694015": {
+   "miles": 653.7,
+   "odometer": 191751,
+   "match": "vin",
+   "geotab_asset": "086-694015-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "86",
+   "charge": true,
+   "status": "Active"
+  },
+  "751003": {
+   "miles": 2599.2,
+   "odometer": 250616,
+   "match": "vin",
+   "geotab_asset": "086-751003-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "86",
+   "charge": true,
+   "status": "Active"
+  },
+  "753007": {
+   "miles": 2219.5,
+   "odometer": 137088,
+   "match": "vin",
+   "geotab_asset": "086-753007-ttr",
+   "template": "Tractor TA",
+   "billed_to": "86",
+   "charge": true,
+   "status": "Active"
+  },
+  "601021": {
+   "miles": 37.9,
+   "odometer": 24209,
+   "match": "vin",
+   "geotab_asset": "087-601021-pup",
+   "template": "Pickup",
+   "billed_to": "87",
+   "charge": true,
+   "status": "Active"
+  },
+  "696010": {
+   "miles": 1305.5,
+   "odometer": 75208,
+   "match": "vin",
+   "geotab_asset": "087-696010-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "87",
+   "charge": true,
+   "status": "Active"
+  },
+  "754029": {
+   "miles": 2980.1,
+   "odometer": 157329,
+   "match": "vin",
+   "geotab_asset": "087-754029-ttr",
+   "template": "Tractor TA",
+   "billed_to": "87",
+   "charge": true,
+   "status": "Active"
+  },
+  "601048": {
+   "miles": 405.1,
+   "odometer": 17720,
+   "match": "vin",
+   "geotab_asset": "088-601048-pup",
+   "template": "Pickup",
+   "billed_to": "88",
+   "charge": true,
+   "status": "Active"
+  },
+  "692016": {
+   "miles": 782.9,
+   "odometer": 115306,
+   "match": "vin",
+   "geotab_asset": "088-692016-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "88",
+   "charge": true,
+   "status": "Active"
+  },
+  "752009": {
+   "miles": 331.2,
+   "odometer": 117326,
+   "match": "vin",
+   "geotab_asset": "088-752009-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "88",
+   "charge": true,
+   "status": "Active"
+  },
+  "598013": {
+   "miles": 618.3,
+   "odometer": 70028,
+   "match": "vin",
+   "geotab_asset": "089-598013-pup",
+   "template": "Pickup",
+   "billed_to": "89",
+   "charge": true,
+   "status": "Active"
+  },
+  "752013": {
+   "miles": 621.4,
+   "odometer": 164205,
+   "match": "vin",
+   "geotab_asset": "089-752013-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "89",
+   "charge": true,
+   "status": "Active"
+  },
+  "594179": {
+   "miles": 1019.7,
+   "odometer": 73188,
+   "match": "vin",
+   "geotab_asset": "090-594179-pup",
+   "template": "Pickup",
+   "billed_to": "90",
+   "charge": true,
+   "status": "Active"
+  },
+  "698017": {
+   "miles": 917.8,
+   "odometer": 47372,
+   "match": "vin",
+   "geotab_asset": "090-698017-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "90",
+   "charge": true,
+   "status": "Active"
+  },
+  "754018": {
+   "miles": 1208.6,
+   "odometer": 36176,
+   "match": "vin",
+   "geotab_asset": "090-754018-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "90",
+   "charge": true,
+   "status": "Active"
+  },
+  "601035": {
+   "miles": 298.3,
+   "odometer": 16016,
+   "match": "vin",
+   "geotab_asset": "091-601035-pup",
+   "template": "Pickup",
+   "billed_to": "91",
+   "charge": true,
+   "status": "Active"
+  },
+  "697028": {
+   "miles": 589.1,
+   "odometer": 54310,
+   "match": "vin",
+   "geotab_asset": "091-697028-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "91",
+   "charge": true,
+   "status": "Active"
+  },
+  "750014": {
+   "miles": 23.6,
+   "odometer": 19528,
+   "match": "vin",
+   "geotab_asset": "091-750014-conv",
+   "template": "16' Conveyor",
+   "billed_to": "91",
+   "charge": true,
+   "status": "Active"
+  },
+  "752005": {
+   "miles": 1365.8,
+   "odometer": 116375,
+   "match": "vin",
+   "geotab_asset": "091-752005-ttr",
+   "template": "Tractor TA",
+   "billed_to": "91",
+   "charge": true,
+   "status": "Active"
+  },
+  "755045": {
+   "miles": 1380.1,
+   "odometer": 47644,
+   "match": "vin",
+   "geotab_asset": "091-755045-ttr",
+   "template": "Tractor TA",
+   "billed_to": "91",
+   "charge": true,
+   "status": "Active"
+  },
+  "598011": {
+   "miles": 674.2,
+   "odometer": 108326,
+   "match": "vin",
+   "geotab_asset": "093-598011-pup",
+   "template": "Pickup",
+   "billed_to": "93",
+   "charge": true,
+   "status": "Active"
+  },
+  "693015": {
+   "miles": 1600.0,
+   "odometer": 91716,
+   "match": "vin",
+   "geotab_asset": "093-693015-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "93",
+   "charge": true,
+   "status": "Active"
+  },
+  "752014": {
+   "miles": 1482.6,
+   "odometer": 194082,
+   "match": "vin",
+   "geotab_asset": "093-752014-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "93",
+   "charge": true,
+   "status": "Active"
+  },
+  "697001": {
+   "miles": 415.7,
+   "odometer": 142247,
+   "match": "vin",
+   "geotab_asset": "093-765-697001-flb-LOANER",
+   "template": "20' Slide Flatbed",
+   "billed_to": "765",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "601036": {
+   "miles": 125.5,
+   "odometer": 15904,
+   "match": "vin",
+   "geotab_asset": "096-601036-pup",
+   "template": "Pickup",
+   "billed_to": "96",
+   "charge": true,
+   "status": "Active"
+  },
+  "697032": {
+   "miles": 884.8,
+   "odometer": 58970,
+   "match": "vin",
+   "geotab_asset": "096-697032-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "96",
+   "charge": true,
+   "status": "Active"
+  },
+  "755009": {
+   "miles": 2773.8,
+   "odometer": 98518,
+   "match": "vin",
+   "geotab_asset": "096-755009-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "96",
+   "charge": true,
+   "status": "Active"
+  },
+  "756007": {
+   "miles": 2644.6,
+   "odometer": 73015,
+   "match": "vin",
+   "geotab_asset": "096-756007-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "96",
+   "charge": true,
+   "status": "Active"
+  },
+  "601037": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "097-601037-pup",
+   "template": "Pickup",
+   "billed_to": "97",
+   "charge": true,
+   "status": "Active"
+  },
+  "699001": {
+   "miles": 360.4,
+   "odometer": 16379,
+   "match": "vin",
+   "geotab_asset": "097-699001-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "97",
+   "charge": true,
+   "status": "Active"
+  },
+  "750022": {
+   "miles": 1301.8,
+   "odometer": 137382,
+   "match": "vin",
+   "geotab_asset": "097-750022-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "97",
+   "charge": true,
+   "status": "Active"
+  },
+  "753025": {
+   "miles": 558.6,
+   "odometer": 157908,
+   "match": "vin",
+   "geotab_asset": "097-753025-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "97",
+   "charge": true,
+   "status": "Active"
+  },
+  "601038": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "098-601038-pup",
+   "template": "Pickup",
+   "billed_to": "98",
+   "charge": true,
+   "status": "Active"
+  },
+  "693012": {
+   "miles": 777.3,
+   "odometer": 173251,
+   "match": "vin",
+   "geotab_asset": "098-693012-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "98",
+   "charge": true,
+   "status": "Active"
+  },
+  "697037": {
+   "miles": 153.5,
+   "odometer": 47255,
+   "match": "vin",
+   "geotab_asset": "098-697037-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "98",
+   "charge": true,
+   "status": "Active"
+  },
+  "748021": {
+   "miles": 1278.8,
+   "odometer": 240010,
+   "match": "vin",
+   "geotab_asset": "098-748021-ttr",
+   "template": "Tractor TA",
+   "billed_to": "98",
+   "charge": true,
+   "status": "Active"
+  },
+  "754005": {
+   "miles": 46.0,
+   "odometer": 121604,
+   "match": "vin",
+   "geotab_asset": "098-754005-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "98",
+   "charge": true,
+   "status": "Active"
+  },
+  "756015": {
+   "miles": 3287.1,
+   "odometer": 75498,
+   "match": "vin",
+   "geotab_asset": "098-756015-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "98",
+   "charge": true,
+   "status": "Active"
+  },
+  "757016": {
+   "miles": 554.3,
+   "odometer": 53028,
+   "match": "vin",
+   "geotab_asset": "098-757016-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "98",
+   "charge": true,
+   "status": "Active"
+  },
+  "598015": {
+   "miles": 346.7,
+   "odometer": 50821,
+   "match": "vin",
+   "geotab_asset": "100-598015-pup",
+   "template": "Pickup",
+   "billed_to": "100",
+   "charge": true,
+   "status": "Active"
+  },
+  "754020": {
+   "miles": 1693.9,
+   "odometer": 56486,
+   "match": "vin",
+   "geotab_asset": "100-754020-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "100",
+   "charge": true,
+   "status": "Active"
+  },
+  "601039": {
+   "miles": 1724.9,
+   "odometer": 24786,
+   "match": "vin",
+   "geotab_asset": "101-601039-pup",
+   "template": "Pickup",
+   "billed_to": "101",
+   "charge": true,
+   "status": "Active"
+  },
+  "694014": {
+   "miles": 1273.8,
+   "odometer": 130042,
+   "match": "vin",
+   "geotab_asset": "101-694014-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "101",
+   "charge": true,
+   "status": "Active"
+  },
+  "753020": {
+   "miles": 2616.0,
+   "odometer": 167030,
+   "match": "vin",
+   "geotab_asset": "101-753020-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "101",
+   "charge": true,
+   "status": "Active"
+  },
+  "756010": {
+   "miles": 1806.3,
+   "odometer": 57902,
+   "match": "vin",
+   "geotab_asset": "101-756010-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "101",
+   "charge": true,
+   "status": "Active"
+  },
+  "598016": {
+   "miles": 437.4,
+   "odometer": 108030,
+   "match": "vin",
+   "geotab_asset": "103-598016-pup",
+   "template": "Pickup",
+   "billed_to": "103",
+   "charge": true,
+   "status": "Active"
+  },
+  "754007": {
+   "miles": 2060.5,
+   "odometer": 72858,
+   "match": "vin",
+   "geotab_asset": "103-754007-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "103",
+   "charge": true,
+   "status": "Active"
+  },
+  "598017": {
+   "miles": 1104.8,
+   "odometer": 45904,
+   "match": "vin",
+   "geotab_asset": "108-598017-pup",
+   "template": "Pickup",
+   "billed_to": "108",
+   "charge": true,
+   "status": "Active"
+  },
+  "750019": {
+   "miles": 1752.9,
+   "odometer": 174471,
+   "match": "vin",
+   "geotab_asset": "108-750019-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "108",
+   "charge": true,
+   "status": "Active"
+  },
+  "601040": {
+   "miles": 930.2,
+   "odometer": 28386,
+   "match": "vin",
+   "geotab_asset": "109-601040-pup",
+   "template": "Pickup",
+   "billed_to": "109",
+   "charge": true,
+   "status": "Active"
+  },
+  "698015": {
+   "miles": 1948.6,
+   "odometer": 105972,
+   "match": "vin",
+   "geotab_asset": "109-698015-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "109",
+   "charge": true,
+   "status": "Active"
+  },
+  "749006": {
+   "miles": 1339.1,
+   "odometer": 179754,
+   "match": "vin",
+   "geotab_asset": "109-749006-ttr",
+   "template": "Tractor TA",
+   "billed_to": "109",
+   "charge": true,
+   "status": "Active"
+  },
+  "755028": {
+   "miles": 962.5,
+   "odometer": 62458,
+   "match": "vin",
+   "geotab_asset": "109-755028-ttr",
+   "template": "Tractor TA",
+   "billed_to": "109",
+   "charge": true,
+   "status": "Active"
+  },
+  "601041": {
+   "miles": 1488.8,
+   "odometer": 82577,
+   "match": "vin",
+   "geotab_asset": "111-601041-pup",
+   "template": "Pickup",
+   "billed_to": "111",
+   "charge": true,
+   "status": "Active"
+  },
+  "697004": {
+   "miles": 1937.4,
+   "odometer": 144274,
+   "match": "vin",
+   "geotab_asset": "111-697004-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "111",
+   "charge": true,
+   "status": "Active"
+  },
+  "699009": {
+   "miles": 545.6,
+   "odometer": 84500,
+   "match": "vin",
+   "geotab_asset": "111-699009-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "111",
+   "charge": true,
+   "status": "Active"
+  },
+  "751002": {
+   "miles": 2177.3,
+   "odometer": 254140,
+   "match": "vin",
+   "geotab_asset": "111-751002-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "111",
+   "charge": true,
+   "status": "Active"
+  },
+  "753021": {
+   "miles": 3042.9,
+   "odometer": 209596,
+   "match": "vin",
+   "geotab_asset": "111-753021-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "111",
+   "charge": true,
+   "status": "Active"
+  },
+  "754012": {
+   "miles": 2550.1,
+   "odometer": 107343,
+   "match": "vin",
+   "geotab_asset": "111-754012-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "111",
+   "charge": true,
+   "status": "Active"
+  },
+  "599014": {
+   "miles": 1421.7,
+   "odometer": 66336,
+   "match": "vin",
+   "geotab_asset": "112-599014-pup",
+   "template": "Pickup",
+   "billed_to": "112",
+   "charge": true,
+   "status": "Active"
+  },
+  "697030": {
+   "miles": 2930.4,
+   "odometer": 95784,
+   "match": "vin",
+   "geotab_asset": "112-697030-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "112",
+   "charge": true,
+   "status": "Active"
+  },
+  "749004": {
+   "miles": 2720.4,
+   "odometer": 274859,
+   "match": "vin",
+   "geotab_asset": "112-749004-ttr",
+   "template": "Tractor TA",
+   "billed_to": "112",
+   "charge": true,
+   "status": "Active"
+  },
+  "752012": {
+   "miles": 3201.9,
+   "odometer": 211814,
+   "match": "vin",
+   "geotab_asset": "112-752012-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "112",
+   "charge": true,
+   "status": "Active"
+  },
+  "600009": {
+   "miles": 869.3,
+   "odometer": 58953,
+   "match": "vin",
+   "geotab_asset": "113-600009-pup",
+   "template": "Pickup",
+   "billed_to": "113",
+   "charge": true,
+   "status": "Active"
+  },
+  "699022": {
+   "miles": 3247.9,
+   "odometer": 59719,
+   "match": "vin",
+   "geotab_asset": "113-699022-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "113",
+   "charge": true,
+   "status": "Active"
+  },
+  "750018": {
+   "miles": 1280.6,
+   "odometer": 253525,
+   "match": "vin",
+   "geotab_asset": "113-750018-ttr",
+   "template": "Tractor TA",
+   "billed_to": "113",
+   "charge": true,
+   "status": "Active"
+  },
+  "754004": {
+   "miles": 2448.2,
+   "odometer": 132659,
+   "match": "vin",
+   "geotab_asset": "113-754004-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "113",
+   "charge": true,
+   "status": "Active"
+  },
+  "755019": {
+   "miles": 814.6,
+   "odometer": 62140,
+   "match": "vin",
+   "geotab_asset": "113-755019-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "113",
+   "charge": true,
+   "status": "Active"
+  },
+  "599005": {
+   "miles": 587.2,
+   "odometer": 58906,
+   "match": "vin",
+   "geotab_asset": "114-599005-pup",
+   "template": "Pickup",
+   "billed_to": "114",
+   "charge": true,
+   "status": "Active"
+  },
+  "694002": {
+   "miles": 347.3,
+   "odometer": 224191,
+   "match": "vin",
+   "geotab_asset": "114-694002-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "114",
+   "charge": true,
+   "status": "Active"
+  },
+  "748015": {
+   "miles": 1029.0,
+   "odometer": 215771,
+   "match": "vin",
+   "geotab_asset": "114-748015-ttr",
+   "template": "Tractor TA",
+   "billed_to": "114",
+   "charge": true,
+   "status": "Active"
+  },
+  "750048": {
+   "miles": 1972.9,
+   "odometer": 190682,
+   "match": "vin",
+   "geotab_asset": "114-750048-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "114",
+   "charge": true,
+   "status": "Active"
+  },
+  "757005": {
+   "miles": 2024.4,
+   "odometer": 37944,
+   "match": "vin",
+   "geotab_asset": "114-757005-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "25",
+   "charge": true,
+   "status": "Active"
+  },
+  "596006": {
+   "miles": 2320.8,
+   "odometer": 127277,
+   "match": "vin",
+   "geotab_asset": "115-596006-pup",
+   "template": "Pickup",
+   "billed_to": "115",
+   "charge": true,
+   "status": "Active"
+  },
+  "694020": {
+   "miles": 1932.5,
+   "odometer": 235584,
+   "match": "vin",
+   "geotab_asset": "115-694020-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "115",
+   "charge": true,
+   "status": "Active"
+  },
+  "698007": {
+   "miles": 1209.2,
+   "odometer": 59457,
+   "match": "vin",
+   "geotab_asset": "115-698007-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "115",
+   "charge": true,
+   "status": "Active"
+  },
+  "750033": {
+   "miles": 3152.8,
+   "odometer": 211061,
+   "match": "vin",
+   "geotab_asset": "115-750033-ttr",
+   "template": "Tractor TA",
+   "billed_to": "115",
+   "charge": true,
+   "status": "Active"
+  },
+  "753008": {
+   "miles": 3219.3,
+   "odometer": 159348,
+   "match": "vin",
+   "geotab_asset": "115-753008-ttr",
+   "template": "Tractor TA",
+   "billed_to": "115",
+   "charge": true,
+   "status": "Active"
+  },
+  "757017": {
+   "miles": 1111.0,
+   "odometer": 40042,
+   "match": "vin",
+   "geotab_asset": "115-757017-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "115",
+   "charge": true,
+   "status": "Active"
+  },
+  "601049": {
+   "miles": 708.4,
+   "odometer": 36322,
+   "match": "vin",
+   "geotab_asset": "116-601049-pup",
+   "template": "Pickup",
+   "billed_to": "116",
+   "charge": true,
+   "status": "Active"
+  },
+  "694017": {
+   "miles": 1183.1,
+   "odometer": 142464,
+   "match": "vin",
+   "geotab_asset": "116-694017-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "116",
+   "charge": true,
+   "status": "Active"
+  },
+  "751005": {
+   "miles": 2548.2,
+   "odometer": 239673,
+   "match": "vin",
+   "geotab_asset": "116-751005-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "116",
+   "charge": true,
+   "status": "Active"
+  },
+  "751018": {
+   "miles": 1717.5,
+   "odometer": 186567,
+   "match": "vin",
+   "geotab_asset": "116-751018-ttr",
+   "template": "Tractor TA",
+   "billed_to": "116",
+   "charge": true,
+   "status": "Active"
+  },
+  "599030": {
+   "miles": 1606.2,
+   "odometer": 119876,
+   "match": "vin",
+   "geotab_asset": "117-599030-pup",
+   "template": "Pickup",
+   "billed_to": "117",
+   "charge": true,
+   "status": "Active"
+  },
+  "697015": {
+   "miles": 1946.8,
+   "odometer": 154842,
+   "match": "vin",
+   "geotab_asset": "117-697015-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "117",
+   "charge": true,
+   "status": "Active"
+  },
+  "697036": {
+   "miles": 552.4,
+   "odometer": 83843,
+   "match": "vin",
+   "geotab_asset": "117-697036-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "117",
+   "charge": true,
+   "status": "Active"
+  },
+  "753018": {
+   "miles": 2675.0,
+   "odometer": 193486,
+   "match": "vin",
+   "geotab_asset": "117-753018-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "117",
+   "charge": true,
+   "status": "Active"
+  },
+  "754021": {
+   "miles": 287.7,
+   "odometer": 85542,
+   "match": "vin",
+   "geotab_asset": "117-754021-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "117",
+   "charge": true,
+   "status": "Active"
+  },
+  "754056": {
+   "miles": 1550.9,
+   "odometer": 117364,
+   "match": "vin",
+   "geotab_asset": "117-754056-ttr",
+   "template": "Tractor TA",
+   "billed_to": "117",
+   "charge": true,
+   "status": "Active"
+  },
+  "756016": {
+   "miles": 605.8,
+   "odometer": 61917,
+   "match": "vin",
+   "geotab_asset": "117-756016-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "117",
+   "charge": true,
+   "status": "Active"
+  },
+  "600004": {
+   "miles": 1064.4,
+   "odometer": 73228,
+   "match": "vin",
+   "geotab_asset": "118-600004-pup",
+   "template": "Pickup",
+   "billed_to": "118",
+   "charge": true,
+   "status": "Active"
+  },
+  "698002": {
+   "miles": 3391.4,
+   "odometer": 95090,
+   "match": "vin",
+   "geotab_asset": "118-698002-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "118",
+   "charge": true,
+   "status": "Active"
+  },
+  "753017": {
+   "miles": 2356.2,
+   "odometer": 145986,
+   "match": "vin",
+   "geotab_asset": "118-753017-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "118",
+   "charge": true,
+   "status": "Active"
+  },
+  "753039": {
+   "miles": 2438.3,
+   "odometer": 138353,
+   "match": "vin",
+   "geotab_asset": "118-753039-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "118",
+   "charge": true,
+   "status": "Active"
+  },
+  "754030": {
+   "miles": 500.8,
+   "odometer": 78862,
+   "match": "vin",
+   "geotab_asset": "118-754030-ttr",
+   "template": "Tractor TA",
+   "billed_to": "118",
+   "charge": true,
+   "status": "Active"
+  },
+  "601023": {
+   "miles": 1048.9,
+   "odometer": 41400,
+   "match": "vin",
+   "geotab_asset": "119-601023-pup",
+   "template": "Pickup",
+   "billed_to": "119",
+   "charge": true,
+   "status": "Active"
+  },
+  "694027": {
+   "miles": 2476.8,
+   "odometer": 111096,
+   "match": "vin",
+   "geotab_asset": "119-694027-vnb",
+   "template": "16' Van Body",
+   "billed_to": "119",
+   "charge": true,
+   "status": "Active"
+  },
+  "749014": {
+   "miles": 115.6,
+   "odometer": 69137,
+   "match": "vin",
+   "geotab_asset": "119-749014-conv",
+   "template": "16' Conveyor",
+   "billed_to": "119",
+   "charge": true,
+   "status": "Active"
+  },
+  "753016": {
+   "miles": 1111.6,
+   "odometer": 173365,
+   "match": "vin",
+   "geotab_asset": "119-753016-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "119",
+   "charge": true,
+   "status": "Active"
+  },
+  "754003": {
+   "miles": 2363.1,
+   "odometer": 62164,
+   "match": "vin",
+   "geotab_asset": "119-754003-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "119",
+   "charge": true,
+   "status": "Active"
+  },
+  "754051": {
+   "miles": 2451.3,
+   "odometer": 71170,
+   "match": "vin",
+   "geotab_asset": "119-754051-ttr",
+   "template": "Tractor TA",
+   "billed_to": "119",
+   "charge": true,
+   "status": "Active"
+  },
+  "755029": {
+   "miles": 1827.5,
+   "odometer": 52141,
+   "match": "vin",
+   "geotab_asset": "119-755029-ttr",
+   "template": "Tractor TA",
+   "billed_to": "119",
+   "charge": true,
+   "status": "Active"
+  },
+  "601044": {
+   "miles": 402.6,
+   "odometer": 22097,
+   "match": "vin",
+   "geotab_asset": "120-601044-pup",
+   "template": "Pickup",
+   "billed_to": "120",
+   "charge": true,
+   "status": "Active"
+  },
+  "699002": {
+   "miles": 187.7,
+   "odometer": 17360,
+   "match": "vin",
+   "geotab_asset": "120-699002-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "120",
+   "charge": true,
+   "status": "Active"
+  },
+  "755021": {
+   "miles": 2786.2,
+   "odometer": 81582,
+   "match": "vin",
+   "geotab_asset": "120-755021-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "120",
+   "charge": true,
+   "status": "Active"
+  },
+  "755023": {
+   "miles": 2118.9,
+   "odometer": 63751,
+   "match": "vin",
+   "geotab_asset": "120-755023-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "120",
+   "charge": true,
+   "status": "Active"
+  },
+  "598010": {
+   "miles": 305.7,
+   "odometer": 118899,
+   "match": "vin",
+   "geotab_asset": "121-598010-pup",
+   "template": "Pickup",
+   "billed_to": "121",
+   "charge": true,
+   "status": "Active"
+  },
+  "697010": {
+   "miles": 1718.7,
+   "odometer": 134640,
+   "match": "vin",
+   "geotab_asset": "121-697010-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "121",
+   "charge": true,
+   "status": "Active"
+  },
+  "753013": {
+   "miles": 241.7,
+   "odometer": 113974,
+   "match": "vin",
+   "geotab_asset": "121-753013-ttr",
+   "template": "Tractor TA",
+   "billed_to": "121",
+   "charge": true,
+   "status": "Active"
+  },
+  "753019": {
+   "miles": 2527.1,
+   "odometer": 120392,
+   "match": "vin",
+   "geotab_asset": "121-753019-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "121",
+   "charge": true,
+   "status": "Active"
+  },
+  "756005": {
+   "miles": 1774.6,
+   "odometer": 62914,
+   "match": "vin",
+   "geotab_asset": "121-756005-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "121",
+   "charge": true,
+   "status": "Active"
+  },
+  "601017": {
+   "miles": 1505.0,
+   "odometer": 20711,
+   "match": "vin",
+   "geotab_asset": "353-601017-pup",
+   "template": "Pickup",
+   "billed_to": "353",
+   "charge": false,
+   "status": "Active"
+  },
+  "698005": {
+   "miles": 1102.9,
+   "odometer": 40277,
+   "match": "vin",
+   "geotab_asset": "353-698005-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "353",
+   "charge": false,
+   "status": "Active"
+  },
+  "698008": {
+   "miles": 2321.4,
+   "odometer": 48333,
+   "match": "vin",
+   "geotab_asset": "353-698008-vnb",
+   "template": "24' Van Body",
+   "billed_to": "353",
+   "charge": false,
+   "status": "Active"
+  },
+  "698009": {
+   "miles": 825.2,
+   "odometer": 46328,
+   "match": "vin",
+   "geotab_asset": "353-698009-vnb",
+   "template": "24' Van Body",
+   "billed_to": "353",
+   "charge": false,
+   "status": "Active"
+  },
+  "698010": {
+   "miles": 2174.8,
+   "odometer": 61015,
+   "match": "vin",
+   "geotab_asset": "353-698010-vnb",
+   "template": "24' Van Body",
+   "billed_to": "353",
+   "charge": false,
+   "status": "Active"
+  },
+  "752003": {
+   "miles": 5954.0,
+   "odometer": 596795,
+   "match": "vin",
+   "geotab_asset": "353-752003-ttr",
+   "template": "Tractor TA",
+   "billed_to": "353",
+   "charge": false,
+   "status": "Active"
+  },
+  "753051": {
+   "miles": 5296.6,
+   "odometer": 312055,
+   "match": "vin",
+   "geotab_asset": "353-753051-ttr",
+   "template": "Tractor TA",
+   "billed_to": "353",
+   "charge": false,
+   "status": "Active"
+  },
+  "754034": {
+   "miles": 6228.6,
+   "odometer": 377524,
+   "match": "vin",
+   "geotab_asset": "353-754034-ttr",
+   "template": "Tractor TA",
+   "billed_to": "353",
+   "charge": false,
+   "status": "Active"
+  },
+  "755032": {
+   "miles": 6999.1,
+   "odometer": 247236,
+   "match": "vin",
+   "geotab_asset": "353-755032-ttr",
+   "template": "Tractor TA",
+   "billed_to": "353",
+   "charge": false,
+   "status": "Active"
+  },
+  "755047": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "353-755047-Yard dog",
+   "template": "Tractor SA",
+   "billed_to": "353",
+   "charge": false,
+   "status": "Active"
+  },
+  "599029": {
+   "miles": 251.0,
+   "odometer": 88772,
+   "match": "vin",
+   "geotab_asset": "355-599029-pup",
+   "template": "Pickup",
+   "billed_to": "355CD",
+   "charge": false,
+   "status": "Active"
+  },
+  "747106": {
+   "miles": 3311.3,
+   "odometer": 609299,
+   "match": "vin",
+   "geotab_asset": "355-747106-ttr",
+   "template": "Tractor TA",
+   "billed_to": "355",
+   "charge": false,
+   "status": "Active"
+  },
+  "747112": {
+   "miles": 4339.0,
+   "odometer": 320621,
+   "match": "vin",
+   "geotab_asset": "355-747112-ttr",
+   "template": "Tractor TA",
+   "billed_to": "355",
+   "charge": false,
+   "status": "Active"
+  },
+  "599031": {
+   "miles": 1629.2,
+   "odometer": 145780,
+   "match": "vin",
+   "geotab_asset": "355CD-599031-pup",
+   "template": "Pickup",
+   "billed_to": "355CD",
+   "charge": false,
+   "status": "Active"
+  },
+  "626005": {
+   "miles": 492.1,
+   "odometer": 3313,
+   "match": "vin",
+   "geotab_asset": "355CD-626005-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "355CD",
+   "charge": false,
+   "status": "Active"
+  },
+  "697033": {
+   "miles": 538.1,
+   "odometer": 77651,
+   "match": "vin",
+   "geotab_asset": "355CD-697033-flb",
+   "template": "20' Slide Flatbed",
+   "billed_to": "355CD",
+   "charge": false,
+   "status": "Active"
+  },
+  "747083": {
+   "miles": 1746.1,
+   "odometer": 211635,
+   "match": "vin",
+   "geotab_asset": "355CD-747083-ttr",
+   "template": "Tractor TA",
+   "billed_to": "355CD",
+   "charge": false,
+   "status": "Active"
+  },
+  "747104": {
+   "miles": 611.4,
+   "odometer": 119339,
+   "match": "vin",
+   "geotab_asset": "355CD-747104-conv",
+   "template": "24' Conveyor",
+   "billed_to": "355CD",
+   "charge": false,
+   "status": "Active"
+  },
+  "749002": {
+   "miles": 2220.8,
+   "odometer": 238301,
+   "match": "vin",
+   "geotab_asset": "355CD-749002-ttr",
+   "template": "Tractor TA",
+   "billed_to": "355CD",
+   "charge": false,
+   "status": "Active"
+  },
+  "749007": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "355CD-749007-ttr",
+   "template": "Tractor TA",
+   "billed_to": "355CD",
+   "charge": false,
+   "status": "Active"
+  },
+  "750012": {
+   "miles": 566.1,
+   "odometer": 83077,
+   "match": "vin",
+   "geotab_asset": "355CD-750012-conv",
+   "template": "16' Conveyor",
+   "billed_to": "355CD",
+   "charge": false,
+   "status": "Active"
+  },
+  "751014": {
+   "miles": 1701.3,
+   "odometer": 175554,
+   "match": "vin",
+   "geotab_asset": "355CD-751014-ttr",
+   "template": "Tractor TA",
+   "billed_to": "355CD",
+   "charge": false,
+   "status": "Active"
+  },
+  "758005": {
+   "miles": 2438.9,
+   "odometer": 20482,
+   "match": "vin",
+   "geotab_asset": "355CD-758005-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "355CD",
+   "charge": false,
+   "status": "Active"
+  },
+  "758006": {
+   "miles": 446.1,
+   "odometer": 890,
+   "match": "vin",
+   "geotab_asset": "355PR-758006-ttr",
+   "template": "Tractor TA",
+   "billed_to": "355",
+   "charge": false,
+   "status": "Active"
+  },
+  "698011": {
+   "miles": 784.8,
+   "odometer": 15254,
+   "match": "vin",
+   "geotab_asset": "356-698011-vnb",
+   "template": "24' Van Body",
+   "billed_to": "356",
+   "charge": false,
+   "status": "Active"
+  },
+  "698012": {
+   "miles": 405.1,
+   "odometer": 9997,
+   "match": "vin",
+   "geotab_asset": "356-698012-vnb",
+   "template": "24' Van Body",
+   "billed_to": "356",
+   "charge": false,
+   "status": "Active"
+  },
+  "751015": {
+   "miles": 4631.1,
+   "odometer": 582518,
+   "match": "vin",
+   "geotab_asset": "356-751015-ttr",
+   "template": "Tractor TA",
+   "billed_to": "356",
+   "charge": false,
+   "status": "Active"
+  },
+  "753031": {
+   "miles": 7252.6,
+   "odometer": 366973,
+   "match": "vin",
+   "geotab_asset": "356-753031-ttr",
+   "template": "Tractor TA",
+   "billed_to": "356",
+   "charge": false,
+   "status": "Active"
+  },
+  "753034": {
+   "miles": 7393.7,
+   "odometer": 268558,
+   "match": "vin",
+   "geotab_asset": "356-753034-ttr",
+   "template": "Tractor TA",
+   "billed_to": "356",
+   "charge": false,
+   "status": "Active"
+  },
+  "753048": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "356-753048-ttr",
+   "template": "Tractor TA",
+   "billed_to": "356",
+   "charge": false,
+   "status": "Active"
+  },
+  "753049": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "356-753049-ttr",
+   "template": "Tractor TA",
+   "billed_to": "356",
+   "charge": false,
+   "status": "Active"
+  },
+  "754042": {
+   "miles": 5620.3,
+   "odometer": 376135,
+   "match": "vin",
+   "geotab_asset": "356-754042-ttr",
+   "template": "Tractor TA",
+   "billed_to": "356",
+   "charge": false,
+   "status": "Active"
+  },
+  "754058": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "356-754058-yard dog",
+   "template": "Tractor SA",
+   "billed_to": "356",
+   "charge": false,
+   "status": "Active"
+  },
+  "754059": {
+   "miles": 8455.6,
+   "odometer": 434112,
+   "match": "vin",
+   "geotab_asset": "356-754059-ttr-sleeper",
+   "template": "Tractor TA",
+   "billed_to": "356",
+   "charge": false,
+   "status": "Active"
+  },
+  "750006": {
+   "miles": 1559.0,
+   "odometer": 211110,
+   "match": "vin",
+   "geotab_asset": "359-750006-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "752004": {
+   "miles": 5763.8,
+   "odometer": 616200,
+   "match": "vin",
+   "geotab_asset": "359-752004-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "752016": {
+   "miles": 75.2,
+   "odometer": 37159,
+   "match": "vin",
+   "geotab_asset": "359-752016-Yard Dog",
+   "template": "Tractor SA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "753002": {
+   "miles": 6807.7,
+   "odometer": 536015,
+   "match": "vin",
+   "geotab_asset": "359-753002-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "753004": {
+   "miles": 8177.9,
+   "odometer": 543597,
+   "match": "vin",
+   "geotab_asset": "359-753004-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "753005": {
+   "miles": 9765.5,
+   "odometer": 539450,
+   "match": "vin",
+   "geotab_asset": "359-753005-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "753009": {
+   "miles": 4209.8,
+   "odometer": 582391,
+   "match": "vin",
+   "geotab_asset": "359-753009-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "753010": {
+   "miles": 7383.8,
+   "odometer": 549368,
+   "match": "vin",
+   "geotab_asset": "359-753010-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "753012": {
+   "miles": 8056.7,
+   "odometer": 221160,
+   "match": "vin",
+   "geotab_asset": "359-753012-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "753044": {
+   "miles": 4857.9,
+   "odometer": 450378,
+   "match": "vin",
+   "geotab_asset": "359-753044-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "753045": {
+   "miles": 8469.3,
+   "odometer": 528640,
+   "match": "vin",
+   "geotab_asset": "359-753045-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "753046": {
+   "miles": 4676.4,
+   "odometer": 467377,
+   "match": "vin",
+   "geotab_asset": "359-753046-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "753047": {
+   "miles": 5546.4,
+   "odometer": 307107,
+   "match": "vin",
+   "geotab_asset": "359-753047-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "754032": {
+   "miles": 9862.4,
+   "odometer": 529753,
+   "match": "vin",
+   "geotab_asset": "359-754032-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "754033": {
+   "miles": 3784.2,
+   "odometer": 470279,
+   "match": "vin",
+   "geotab_asset": "359-754033-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "754036": {
+   "miles": 8262.4,
+   "odometer": 512580,
+   "match": "vin",
+   "geotab_asset": "359-754036-ttr-sleeper",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "754037": {
+   "miles": 4245.2,
+   "odometer": 375866,
+   "match": "vin",
+   "geotab_asset": "359-754037-ttr-sleeper",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "754038": {
+   "miles": 5579.3,
+   "odometer": 385120,
+   "match": "vin",
+   "geotab_asset": "359-754038-ttr-sleeper",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "754039": {
+   "miles": 8231.9,
+   "odometer": 337457,
+   "match": "vin",
+   "geotab_asset": "359-754039-ttr-sleeper",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "754043": {
+   "miles": 8615.3,
+   "odometer": 473037,
+   "match": "vin",
+   "geotab_asset": "359-754043-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "754044": {
+   "miles": 7775.2,
+   "odometer": 345926,
+   "match": "vin",
+   "geotab_asset": "359-754044-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "754045": {
+   "miles": 3408.8,
+   "odometer": 340730,
+   "match": "vin",
+   "geotab_asset": "359-754045-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "754052": {
+   "miles": 6809.0,
+   "odometer": 377919,
+   "match": "vin",
+   "geotab_asset": "359-754052-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "754053": {
+   "miles": 6052.8,
+   "odometer": 402828,
+   "match": "vin",
+   "geotab_asset": "359-754053-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "754060": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "359-754060-ttr-sleeper",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "755033": {
+   "miles": 6349.8,
+   "odometer": 247556,
+   "match": "vin",
+   "geotab_asset": "359-755033-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "755034": {
+   "miles": 7775.8,
+   "odometer": 347460,
+   "match": "vin",
+   "geotab_asset": "359-755034-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "755035": {
+   "miles": 7605.0,
+   "odometer": 247798,
+   "match": "vin",
+   "geotab_asset": "359-755035-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "601042": {
+   "miles": 3431.2,
+   "odometer": 73627,
+   "match": "vin",
+   "geotab_asset": "387-601042-pup",
+   "template": "Pickup",
+   "billed_to": "387",
+   "charge": true,
+   "status": "Active"
+  },
+  "599004": {
+   "miles": 1352.1,
+   "odometer": 168231,
+   "match": "vin",
+   "geotab_asset": "450-599004-pup",
+   "template": "Pickup",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "599007": {
+   "miles": 2176.7,
+   "odometer": 203706,
+   "match": "vin",
+   "geotab_asset": "450-599007-pup",
+   "template": "Pickup",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "599019": {
+   "miles": 3139.8,
+   "odometer": 196976,
+   "match": "vin",
+   "geotab_asset": "450-599019-pup",
+   "template": "Pickup",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "601001": {
+   "miles": 5757.0,
+   "odometer": 147095,
+   "match": "vin",
+   "geotab_asset": "450-601001-van",
+   "template": "Cargo Van",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "626001": {
+   "miles": 1106.0,
+   "odometer": 14955,
+   "match": "vin",
+   "geotab_asset": "450-626001-vnb",
+   "template": "24' Van Body",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "698013": {
+   "miles": 2718.5,
+   "odometer": 41284,
+   "match": "vin",
+   "geotab_asset": "450-698013-vnb",
+   "template": "24' Van Body",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "698019": {
+   "miles": 2742.7,
+   "odometer": 66359,
+   "match": "vin",
+   "geotab_asset": "450-698019-vnb",
+   "template": "24' Van Body",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "698020": {
+   "miles": 4347.7,
+   "odometer": 148618,
+   "match": "vin",
+   "geotab_asset": "450-698020-vnb",
+   "template": "24' Van Body",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "699005": {
+   "miles": 3419.4,
+   "odometer": 78696,
+   "match": "vin",
+   "geotab_asset": "450-699005-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "699006": {
+   "miles": 3309.4,
+   "odometer": 78730,
+   "match": "vin",
+   "geotab_asset": "450-699006-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "699007": {
+   "miles": 2226.4,
+   "odometer": 66778,
+   "match": "vin",
+   "geotab_asset": "450-699007-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "699008": {
+   "miles": 2335.7,
+   "odometer": 73009,
+   "match": "vin",
+   "geotab_asset": "450-699008-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "749017": {
+   "miles": 5094.6,
+   "odometer": 371687,
+   "match": "vin",
+   "geotab_asset": "450-749017-ttr",
+   "template": "Tractor TA",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "753011": {
+   "miles": 4068.7,
+   "odometer": 237010,
+   "match": "vin",
+   "geotab_asset": "450-753011-ttr",
+   "template": "Tractor TA",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "754011": {
+   "miles": 79.5,
+   "odometer": 26963,
+   "match": "vin",
+   "geotab_asset": "450-754011-flb-curtain",
+   "template": "24' TA Flatbed",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "754040": {
+   "miles": 4723.0,
+   "odometer": 215270,
+   "match": "vin",
+   "geotab_asset": "450-754040-ttr",
+   "template": "Tractor TA",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "754046": {
+   "miles": 4108.5,
+   "odometer": 166379,
+   "match": "vin",
+   "geotab_asset": "450-754046-ttr",
+   "template": "Tractor TA",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "754055": {
+   "miles": 5325.8,
+   "odometer": 264072,
+   "match": "vin",
+   "geotab_asset": "450-754055-ttr",
+   "template": "Tractor TA",
+   "billed_to": "450",
+   "charge": false,
+   "status": "Active"
+  },
+  "755031": {
+   "miles": 6564.8,
+   "odometer": 314793,
+   "match": "vin",
+   "geotab_asset": "489-755031-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "755036": {
+   "miles": 6530.6,
+   "odometer": 332141,
+   "match": "vin",
+   "geotab_asset": "489-755036-ttr",
+   "template": "Tractor TA",
+   "billed_to": "359",
+   "charge": false,
+   "status": "Active"
+  },
+  "599008": {
+   "miles": 916.5,
+   "odometer": 72055,
+   "match": "vin",
+   "geotab_asset": "510-599008-pup",
+   "template": "Pickup",
+   "billed_to": "900",
+   "charge": true,
+   "status": "Active"
+  },
+  "599020": {
+   "miles": 569.8,
+   "odometer": 71598,
+   "match": "vin",
+   "geotab_asset": "530-599020-car",
+   "template": "Car",
+   "billed_to": "900",
+   "charge": true,
+   "status": "Active"
+  },
+  "599022": {
+   "miles": 720.8,
+   "odometer": 70050,
+   "match": "vin",
+   "geotab_asset": "530-599022-car",
+   "template": "Car",
+   "billed_to": "900",
+   "charge": true,
+   "status": "Active"
+  },
+  "600015": {
+   "miles": 418.8,
+   "odometer": 74348,
+   "match": "vin",
+   "geotab_asset": "530-600015-car",
+   "template": "Car",
+   "billed_to": "900",
+   "charge": true,
+   "status": "Active"
+  },
+  "599001": {
+   "miles": 1898.9,
+   "odometer": 161333,
+   "match": "vin",
+   "geotab_asset": "620-599001-pup",
+   "template": "Pickup",
+   "billed_to": "900",
+   "charge": true,
+   "status": "Active"
+  },
+  "600011": {
+   "miles": 3883.6,
+   "odometer": 170661,
+   "match": "vin",
+   "geotab_asset": "730-600011-pup-Green Team",
+   "template": "Pickup",
+   "billed_to": "730",
+   "charge": true,
+   "status": "Active"
+  },
+  "600012": {
+   "miles": 3112.4,
+   "odometer": 146040,
+   "match": "vin",
+   "geotab_asset": "730-600012-pup-Silver Team",
+   "template": "Pickup",
+   "billed_to": "730",
+   "charge": true,
+   "status": "Active"
+  },
+  "596001": {
+   "miles": 1008.5,
+   "odometer": 101897,
+   "match": "vin",
+   "geotab_asset": "735-596001-pup-LOANER",
+   "template": "Pickup",
+   "billed_to": "735",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "596003": {
+   "miles": 739.4,
+   "odometer": 330725,
+   "match": "vin",
+   "geotab_asset": "735-596003-pup-Fleet Dually",
+   "template": "Pickup",
+   "billed_to": "735",
+   "charge": true,
+   "status": "Active"
+  },
+  "598018": {
+   "miles": 3521.9,
+   "odometer": 152683,
+   "match": "vin",
+   "geotab_asset": "735-598018-pup-Fleet Dually",
+   "template": "Pickup",
+   "billed_to": "735",
+   "charge": true,
+   "status": "Active"
+  },
+  "599002": {
+   "miles": 1521.7,
+   "odometer": 174377,
+   "match": "vin",
+   "geotab_asset": "735-599002-pup",
+   "template": "Pickup",
+   "billed_to": "735",
+   "charge": true,
+   "status": "Active"
+  },
+  "750002": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "735-750002-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "735",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "601047": {
+   "miles": 966.9,
+   "odometer": 36798,
+   "match": "vin",
+   "geotab_asset": "740-601047-pup-Samuel Pruitt",
+   "template": "Pickup",
+   "billed_to": "900",
+   "charge": true,
+   "status": "Active"
+  },
+  "600014": {
+   "miles": 3355.4,
+   "odometer": 142642,
+   "match": "vin",
+   "geotab_asset": "761-600014-pup",
+   "template": "Pickup",
+   "billed_to": "761",
+   "charge": true,
+   "status": "Active"
+  },
+  "750027": {
+   "miles": 1680.8,
+   "odometer": 238215,
+   "match": "vin",
+   "geotab_asset": "763-750027-flb",
+   "template": "24' TA Flatbed",
+   "billed_to": "763",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "599012": {
+   "miles": 1939.9,
+   "odometer": 69902,
+   "match": "vin",
+   "geotab_asset": "764-599012-pup",
+   "template": "Pickup",
+   "billed_to": "764",
+   "charge": true,
+   "status": "Active"
+  },
+  "750029": {
+   "miles": 0.0,
+   "odometer": 217739,
+   "match": "vin",
+   "geotab_asset": "764-750029-flb-LOANER",
+   "template": "24' TA Flatbed",
+   "billed_to": "764",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "600013": {
+   "miles": 2920.4,
+   "odometer": 191261,
+   "match": "vin",
+   "geotab_asset": "766-600013-pup",
+   "template": "Pickup",
+   "billed_to": "766",
+   "charge": true,
+   "status": "Active"
+  },
+  "751007": {
+   "miles": 3072.7,
+   "odometer": 213993,
+   "match": "vin",
+   "geotab_asset": "767-751007-flb-LOANER",
+   "template": "24' TA Flatbed",
+   "billed_to": "767",
+   "charge": true,
+   "status": "Loaner"
+  },
+  "698021": {
+   "miles": 0.0,
+   "odometer": 0,
+   "match": "vin",
+   "geotab_asset": "950-698021-flb",
+   "template": "12' Slide Flatbed",
+   "billed_to": "950",
+   "charge": false,
+   "status": "Active"
+  },
+  "950005": {
+   "miles": 422.5,
+   "odometer": 43865,
+   "match": "vin",
+   "geotab_asset": "950-950005-pup",
+   "template": "Pickup",
+   "billed_to": "950",
+   "charge": false,
+   "status": "Active"
+  },
+  "950014": {
+   "miles": 2489.8,
+   "odometer": 254757,
+   "match": "vin",
+   "geotab_asset": "950-950014-ttr",
+   "template": "Tractor TA",
+   "billed_to": "950",
+   "charge": false,
+   "status": "Active"
+  },
+  "950015": {
+   "miles": 2214.6,
+   "odometer": 376578,
+   "match": "vin",
+   "geotab_asset": "950-950015-ttr",
+   "template": "Tractor SA",
+   "billed_to": "950",
+   "charge": false,
+   "status": "Active"
+  },
+  "950017": {
+   "miles": 8.7,
+   "odometer": 117156,
+   "match": "vin",
+   "geotab_asset": "950-950017-pup",
+   "template": "Pickup",
+   "billed_to": "950",
+   "charge": false,
+   "status": "Active"
+  }
+ },
+ "unmatched": [
+  {
+   "asset": "359-Sub-or-Rental-Unit-#1",
+   "vin": "3HSDZTZR4KN020506",
+   "miles": 6958.1
+  },
+  {
+   "asset": "359-Sub-or-Rental-Unit-#2",
+   "vin": "3HSDZTZR8JN213711",
+   "miles": 0.0
+  },
+  {
+   "asset": "359-Sub-or-Rental-Unit-#5",
+   "vin": "3HSDZAPR0SN044776",
+   "miles": 857.5
+  },
+  {
+   "asset": "387-602002-pup",
+   "vin": "1GC5ALE71TF212837",
+   "miles": 129.9
+  },
+  {
+   "asset": "735-698003-flb",
+   "vin": "1HTKSSWK8NH643960",
+   "miles": 312.5
+  },
+  {
+   "asset": "735-Rental Tractor",
+   "vin": "3HSDZTZR4KN020506",
+   "miles": 0.0
+  },
+  {
+   "asset": "For Sale-058-750046-flb",
+   "vin": "2NKHLJ9X9KM308742",
+   "miles": 0.0
+  },
+  {
+   "asset": "For Sale-387-599018-pup",
+   "vin": "1FTEX1C5XMKD60479",
+   "miles": 9.9
+  },
+  {
+   "asset": "For Sale-763-599027-pup",
+   "vin": "1FTEX1C55MKE76706",
+   "miles": 0.0
+  },
+  {
+   "asset": "OOS Risk-118-697020-flb",
+   "vin": "1HTKSSWM2NH809066",
+   "miles": 0.0
+  },
+  {
+   "asset": "OOS Risk-355CD-755026-ttr",
+   "vin": "3WKZDP9X7RF359284",
+   "miles": 0.0
+  },
+  {
+   "asset": "OOS Risk-355CD-758011-flb",
+   "vin": "1HTEKTAR4TS755162",
+   "miles": 1780.8
+  },
+  {
+   "asset": "Sold-041-692009-flb",
+   "vin": "5PVNE8JV4H4S55223",
+   "miles": 327.5
+  },
+  {
+   "asset": "Sold-049-692011-flb",
+   "vin": "5PVNE8JV0H4S55221",
+   "miles": 58.4
+  },
+  {
+   "asset": "Sold-355-749009-ttr",
+   "vin": "1XKZD49X6JJ184301",
+   "miles": 0.0
+  },
+  {
+   "asset": "Sold-355CD-750049-flb",
+   "vin": "2NKHLJ9X4KM308745",
+   "miles": 233.6
+  },
+  {
+   "asset": "Sold-735-419878-ttr",
+   "vin": "1FUJC5CY4EHFT8988",
+   "miles": 320.6
+  }
+ ],
+ "duplicates": []
+}

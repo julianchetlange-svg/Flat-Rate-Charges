@@ -1,0 +1,1175 @@
+unit,template,rate_type,store,billed_to,rule,status,base,registration,gps,lytx,fixed,per,rate,usage,usage_basis,variable,total
+753030,Tractor TA,Tractor (TA & SA),35,35,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1124.7,geotab,987.04,2435.05
+751013,24' TA Slide Flatbed,24' TA Flatbed & Slide,30,30,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,119.9,geotab,66.34,2009.83
+626003,20' Slide Flatbed,20' Slide Flatbed,41,41,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,717.1,geotab,409.03,1402.14
+757004,24' TA Flatbed,24' TA Flatbed & Slide,11,17,store name,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2241.9,geotab,1240.44,3183.93
+757005,24' TA Flatbed,24' TA Flatbed & Slide,114,25,store name,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2024.4,geotab,1120.1,3063.59
+757014,24' TA Flatbed,24' TA Flatbed & Slide,63,63,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3094.4,geotab,1712.13,3655.62
+242003,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,16,16,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.1,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),424.12,1141.9
+242006,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,116,116,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.7,actual,488.61,1206.39
+242008,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,86,86,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,10.5,actual,260.42,978.2
+242009,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,4,4,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.0,estimate (unit lifetime average (Consistent series)),446.44,1164.22
+751004,24' TA Flatbed,24' TA Flatbed & Slide,74,74,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1265.7,geotab,700.31,2643.8
+751016,Tractor TA,Tractor (TA & SA),20,764,code,Loaner,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1195.5,geotab,1049.17,2497.18
+753028,Tractor TA,Tractor (TA & SA),8,8,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2801.8,geotab,2458.86,3906.87
+757012,24' TA Flatbed,24' TA Flatbed & Slide,72,72,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2655.7,geotab,1469.4,3412.89
+626002,20' Slide Flatbed,20' Slide Flatbed,13,13,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1383.2,geotab,788.98,1782.09
+753032,Tractor TA,Tractor (TA & SA),74,74,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,0.0,geotab: 0 miles,0.0,1448.01
+749001,Tractor TA,Tractor (TA & SA),1,1,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2144.4,geotab,1881.93,3329.94
+750010,Tractor TA,Tractor (TA & SA),3,3,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1912.0,geotab,1677.97,3125.98
+757009,24' TA Flatbed,24' TA Flatbed & Slide,53,53,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2361.2,geotab,1306.45,3249.94
+750018,Tractor TA,Tractor (TA & SA),113,113,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1280.6,geotab,1123.85,2571.86
+750015,Tractor TA,Tractor (TA & SA),8,8,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,3646.8,geotab,3200.43,4648.44
+757017,24' TA Flatbed,24' TA Flatbed & Slide,115,115,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1111.0,geotab,614.72,2558.21
+750017,Tractor TA,Tractor (TA & SA),16,16,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,784.2,geotab,688.21,2136.22
+747003,Tractor TA,Tractor (TA & SA),18,18,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,969.3,geotab,850.66,2298.67
+750038,Tractor TA,Tractor (TA & SA),19,19,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,888.6,geotab,779.84,2227.85
+750039,Tractor TA,Tractor (TA & SA),24,24,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2075.4,geotab,1821.37,3269.38
+750037,Tractor TA,Tractor (TA & SA),28,28,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2448.8,geotab,2149.07,3597.08
+749004,Tractor TA,Tractor (TA & SA),112,112,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2720.4,geotab,2387.42,3835.43
+750036,Tractor TA,Tractor (TA & SA),67,762,code,Loaner,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2688.7,geotab,2359.6,3807.61
+753013,Tractor TA,Tractor (TA & SA),121,121,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,241.7,geotab,212.12,1660.13
+748057,Tractor TA,Tractor (TA & SA),34,34,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,821.5,geotab,720.95,2168.96
+749003,Tractor TA,Tractor (TA & SA),38,38,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2353.1,geotab,2065.08,3513.09
+748048,Tractor TA,Tractor (TA & SA),39,39,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,677.3,geotab,594.4,2042.41
+750034,Tractor TA,Tractor (TA & SA),39,39,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2077.2,geotab,1822.95,3270.96
+748026,Tractor TA,Tractor (TA & SA),39,39,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2225.1,geotab,1952.75,3400.76
+750035,Tractor TA,Tractor (TA & SA),41,41,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,947.6,geotab,831.61,2279.62
+748018,Tractor TA,Tractor (TA & SA),41,41,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,746.3,geotab,654.95,2102.96
+748019,Tractor TA,Tractor (TA & SA),42,42,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1038.3,geotab,911.21,2359.22
+749019,Tractor TA,Tractor (TA & SA),55,55,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1772.8,geotab,1555.81,3003.82
+750005,Tractor TA,Tractor (TA & SA),57,57,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,973.7,geotab,854.52,2302.53
+749005,Tractor TA,Tractor (TA & SA),60,60,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2756.4,geotab,2419.02,3867.03
+750016,Tractor TA,Tractor (TA & SA),83,83,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,831.4,geotab,729.64,2177.65
+748017,Tractor TA,Tractor (TA & SA),40,764,code,Loaner,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,5.6,geotab,4.91,1452.92
+747095,Tractor TA,Tractor (TA & SA),35,35,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1621.8,geotab,1423.29,2871.3
+748022,Tractor TA,Tractor (TA & SA),82,762,code,Loaner,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,375.9,geotab,329.89,1777.9
+748021,Tractor TA,Tractor (TA & SA),98,98,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1278.8,geotab,1122.27,2570.28
+749006,Tractor TA,Tractor (TA & SA),109,109,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1339.1,geotab,1175.19,2623.2
+750033,Tractor TA,Tractor (TA & SA),115,115,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,3152.8,geotab,2766.9,4214.91
+696002,20' Slide Flatbed,20' Slide Flatbed,60,60,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1991.5,geotab,1135.95,2129.06
+696003,20' Slide Flatbed,20' Slide Flatbed,16,16,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,3034.2,geotab,1730.71,2723.82
+754003,24' TA Flatbed,24' TA Flatbed & Slide,119,119,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2363.1,geotab,1307.5,3250.99
+601013,Pickup,Pickup,33,33,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,78.9,geotab,11.05,642.6
+699015,20' Slide Flatbed,20' Slide Flatbed,55,55,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,812.8,geotab,463.62,1456.73
+679767,Flatbed Trailer,Flatbed Trailer,19,19,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+11724,Flatbed Trailer,Flatbed Trailer,735,735,vendor,Loaner,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+873262,Flatbed Trailer,Flatbed Trailer,115,735,store name,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+14209,Flatbed Trailer,Flatbed Trailer,47,735,store name,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+13055,Flatbed Trailer,Flatbed Trailer,49,49,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+10787,Flatbed Trailer,Flatbed Trailer,8,8,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+14215,Flatbed Trailer,Flatbed Trailer,41,41,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+14221,Flatbed Trailer,Flatbed Trailer,117,117,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+10790,Flatbed Trailer,Flatbed Trailer,18,18,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+15699,Flatbed Trailer,Flatbed Trailer,18,18,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+15881,Flatbed Trailer,Flatbed Trailer,42,42,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+15695,Flatbed Trailer,Flatbed Trailer,82,762,code,Loaner,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+755023,24' TA Flatbed,24' TA Flatbed & Slide,120,120,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2118.9,geotab,1172.39,3115.88
+13206,Flatbed Trailer,Flatbed Trailer,39,39,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+14211,Flatbed Trailer,Flatbed Trailer,86,86,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+245041,4-Way Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,61,61,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.7,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),463.8,1181.58
+480019,Flatbed Trailer,Flatbed Trailer,24,24,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+20879,Flatbed Trailer,Flatbed Trailer,112,112,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+226443,Flatbed Trailer,Flatbed Trailer,30,30,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+14220,Flatbed Trailer,Flatbed Trailer,17,17,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+480003,Flatbed Trailer,Flatbed Trailer,34,34,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+10785,Flatbed Trailer,Flatbed Trailer,39,39,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+13065,Flatbed Trailer,Flatbed Trailer,52,52,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+10795,Flatbed Trailer,Flatbed Trailer,28,28,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+14219,Flatbed Trailer,Flatbed Trailer,40,764,code,Loaner,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+13056,Flatbed Trailer,Flatbed Trailer,41,41,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+22690,Flatbed Trailer,Flatbed Trailer,84,84,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+14216,Flatbed Trailer,Flatbed Trailer,91,91,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+15961,Flatbed Trailer,Flatbed Trailer,39,39,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+873260,Flatbed Trailer,Flatbed Trailer,114,114,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+14218,Flatbed Trailer,Flatbed Trailer,55,55,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+14212,Flatbed Trailer,Flatbed Trailer,60,60,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+14213,Flatbed Trailer,Flatbed Trailer,91,91,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+221001,Flatbed Trailer,Flatbed Trailer,1,1,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+696001,20' Slide Flatbed,20' Slide Flatbed,84,84,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,605.8,geotab,345.55,1338.66
+467696,Flatbed Trailer,Flatbed Trailer,74,74,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+226444,Flatbed Trailer,Flatbed Trailer,121,121,vendor,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+10784,Flatbed Trailer,Flatbed Trailer,83,83,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+16560,Flatbed Trailer,Flatbed Trailer,53,53,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+14210,Flatbed Trailer,Flatbed Trailer,37,37,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+221000,Flatbed Trailer,Flatbed Trailer,20,764,code,Loaner,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+226445,Flatbed Trailer,Flatbed Trailer,87,87,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+10802,Flatbed Trailer,Flatbed Trailer,98,98,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+480020,Flatbed Trailer,Flatbed Trailer,109,109,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+480018,Flatbed Trailer,Flatbed Trailer,113,113,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+481011,Flatbed Trailer,Flatbed Trailer,115,115,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+243004,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,38,38,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.9,estimate (unit lifetime average (Consistent series)),468.76,1186.54
+487088,Millwork Trailer,Millwork Trailer,730,730,store,Active,222.7,4.25,0.0,0.0,226.95,,352.84,,flat monthly,352.84,579.79
+487089,Millwork Trailer,Millwork Trailer,730,730,store,Active,222.7,4.25,0.0,0.0,226.95,,352.84,,flat monthly,352.84,579.79
+243005,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,39,39,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.2,actual,476.2,1193.98
+15696,Flatbed Trailer,Flatbed Trailer,7,7,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+15694,Flatbed Trailer,Flatbed Trailer,67,762,code,Loaner,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+243006,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,116,116,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,20.4,estimate (unit lifetime average (Consistent series)),505.97,1223.75
+243007,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,50,50,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.8,estimate (unit lifetime average (Consistent series)),416.68,1134.46
+243008,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,53,53,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,11.3,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),280.27,998.05
+754012,24' TA Flatbed,24' TA Flatbed & Slide,111,111,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2550.1,geotab,1410.97,3354.46
+754056,Tractor TA,Tractor (TA & SA),117,117,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1550.9,geotab,1361.07,2809.08
+754030,Tractor TA,Tractor (TA & SA),118,118,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,500.8,geotab,439.5,1887.51
+243009,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,60,60,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,23.6,actual,585.33,1303.11
+750052,16' Conveyor,16' Conveyor,75,75,store,Active,696.93,36.41,26.0,36.0,795.34,mile,3.4884,1490.7,geotab,5200.16,5995.5
+750053,16' Conveyor,16' Conveyor,85,85,store,Active,696.93,36.41,26.0,36.0,795.34,mile,3.4884,177.7,geotab,619.89,1415.23
+750014,16' Conveyor,16' Conveyor,91,91,store,Active,696.93,36.41,26.0,36.0,795.34,mile,3.4884,23.6,geotab,82.33,877.67
+749014,16' Conveyor,16' Conveyor,119,119,store,Active,696.93,36.41,26.0,36.0,795.34,mile,3.4884,115.6,geotab,403.26,1198.6
+694027,16' Van Body,16' Van Body,119,119,store,Active,972.63,45.14,26.0,36.0,1079.77,mile,0.4219,2476.8,geotab,1044.96,2124.73
+694002,20' Slide Flatbed,20' Slide Flatbed,114,114,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,347.3,geotab,198.1,1191.21
+694004,20' Slide Flatbed,20' Slide Flatbed,3,3,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,875.5,geotab,499.39,1492.5
+694003,20' Slide Flatbed,20' Slide Flatbed,24,24,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1302.4,geotab,742.89,1736.0
+243010,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,60,60,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.5,actual,384.44,1102.22
+694021,20' Slide Flatbed,20' Slide Flatbed,8,8,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2049.3,geotab,1168.92,2162.03
+694016,20' Slide Flatbed,20' Slide Flatbed,10,10,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2686.8,geotab,1532.55,2525.66
+694015,20' Slide Flatbed,20' Slide Flatbed,86,86,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,653.7,geotab,372.87,1365.98
+243011,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,11,11,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.3,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),429.08,1146.86
+694007,20' Slide Flatbed,20' Slide Flatbed,28,28,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,556.1,geotab,317.2,1310.31
+693011,20' Slide Flatbed,20' Slide Flatbed,49,49,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,211.9,geotab,120.87,1113.98
+694008,20' Slide Flatbed,20' Slide Flatbed,33,765,code,Loaner,889.81,41.3,26.0,36.0,993.11,mile,0.5704,733.2,geotab,418.22,1411.33
+692002,20' Slide Flatbed,20' Slide Flatbed,42,42,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1220.4,geotab,696.12,1689.23
+243012,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,36,36,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.1,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),399.32,1117.1
+694019,20' Slide Flatbed,20' Slide Flatbed,50,50,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1279.4,geotab,729.77,1722.88
+693018,20' Slide Flatbed,20' Slide Flatbed,47,47,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1804.5,geotab,1029.29,2022.4
+694024,20' Slide Flatbed,20' Slide Flatbed,71,71,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2368.7,geotab,1351.11,2344.22
+243013,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,67,67,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,20.7,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),513.41,1231.19
+693007,20' Slide Flatbed,20' Slide Flatbed,82,82,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1268.2,geotab,723.38,1716.49
+694014,20' Slide Flatbed,20' Slide Flatbed,101,101,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1273.8,geotab,726.58,1719.69
+693008,20' Slide Flatbed,20' Slide Flatbed,52,52,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2140.6,geotab,1221.0,2214.11
+692016,20' Slide Flatbed,20' Slide Flatbed,88,88,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,782.9,geotab,446.57,1439.68
+693005,20' Slide Flatbed,20' Slide Flatbed,62,62,same store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1303.0,geotab,743.23,1736.34
+694010,20' Slide Flatbed,20' Slide Flatbed,43,43,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2691.8,geotab,1535.4,2528.51
+693012,20' Slide Flatbed,20' Slide Flatbed,98,98,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,777.3,geotab,443.37,1436.48
+243014,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,72,72,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.2,actual,476.2,1193.98
+693015,20' Slide Flatbed,20' Slide Flatbed,93,93,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1600.0,geotab,912.64,1905.75
+694017,20' Slide Flatbed,20' Slide Flatbed,116,116,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1183.1,geotab,674.84,1667.95
+694006,20' Slide Flatbed,20' Slide Flatbed,38,38,same store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2282.9,geotab,1302.17,2295.28
+694020,20' Slide Flatbed,20' Slide Flatbed,115,115,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1932.5,geotab,1102.3,2095.41
+747105,24' Conveyor,24' Conveyor,42,42,store,Active,1583.76,82.75,26.0,36.0,1728.51,mile,0.765,2115.1,geotab,1618.05,3346.56
+750048,24' TA Flatbed,24' TA Flatbed & Slide,114,114,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1972.9,geotab,1091.61,3035.1
+750041,24' TA Flatbed,24' TA Flatbed & Slide,62,768,code,Loaner,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1577.0,geotab,872.55,2816.04
+243015,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,93,93,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,48.8,actual,1210.35,1928.13
+750045,24' TA Flatbed,24' TA Flatbed & Slide,35,35,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2010.1,geotab,1112.19,3055.68
+750029,24' TA Flatbed,24' TA Flatbed & Slide,66,764,code,Loaner,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,0.0,geotab: 0 miles,0.0,1943.49
+243016,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,103,103,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.0,actual,372.03,1089.81
+750027,24' TA Flatbed,24' TA Flatbed & Slide,98,763,code,Loaner,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1680.8,geotab,929.99,2873.48
+750002,24' TA Flatbed,24' TA Flatbed & Slide,735,735,vendor,Loaner,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,0.0,geotab: 0 miles,0.0,1943.49
+243017,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,114,114,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,22.7,actual,563.01,1280.79
+212020,Open Air Trailer,Open Air Trailer,117,117,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+755012,24' TA Flatbed,24' TA Flatbed & Slide,69,69,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1577.7,geotab,872.94,2816.43
+750022,24' TA Flatbed,24' TA Flatbed & Slide,97,97,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1301.8,geotab,720.29,2663.78
+750019,24' TA Flatbed,24' TA Flatbed & Slide,108,108,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1752.9,geotab,969.88,2913.37
+750025,24' TA Flatbed,24' TA Flatbed & Slide,20,20,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1835.5,geotab,1015.58,2959.07
+757002,24' TA Flatbed,24' TA Flatbed & Slide,13,13,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2280.4,geotab,1261.75,3205.24
+751008,24' TA Flatbed,24' TA Flatbed & Slide,36,36,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1314.2,geotab,727.15,2670.64
+751012,24' TA Flatbed,24' TA Flatbed & Slide,43,761,code,Loaner,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3136.7,geotab,1735.54,3679.03
+757007,24' TA Flatbed,24' TA Flatbed & Slide,44,44,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2905.5,geotab,1607.61,3551.1
+757015,24' TA Flatbed,24' TA Flatbed & Slide,84,84,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1309.9,geotab,724.77,2668.26
+596001,Pickup,Pickup,735,735,code,Loaner,561.87,7.68,26.0,36.0,631.55,mile,0.14,1008.5,geotab,141.19,772.74
+594179,Pickup,Pickup,90,90,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1019.7,geotab,142.76,774.31
+596006,Pickup,Pickup,115,115,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,2320.8,geotab,324.91,956.46
+596007,Pickup,Pickup,8,8,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1403.7,geotab,196.52,828.07
+596003,Pickup,Pickup,735,735,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,739.4,geotab,103.52,735.07
+531014,Van Trailer,Van Trailer,900,900,store,Active,130.95,2.5,0.0,0.0,133.45,,286.93,,flat monthly,286.93,420.38
+757018,24' TA Flatbed,24' TA Flatbed & Slide,47,762,code,Loaner,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1708.8,geotab,945.48,2888.97
+754021,24' TA Flatbed,24' TA Flatbed & Slide,117,117,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,287.7,geotab,159.18,2102.67
+599024,Pickup,Pickup,62,62,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,733.8,geotab,102.73,734.28
+751010,24' TA Flatbed,24' TA Flatbed & Slide,10,10,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2845.3,geotab,1574.3,3517.79
+751002,24' TA Flatbed,24' TA Flatbed & Slide,111,111,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2177.3,geotab,1204.7,3148.19
+754023,24' TA Flatbed,24' TA Flatbed & Slide,12,12,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1584.5,geotab,876.7,2820.19
+751005,24' TA Flatbed,24' TA Flatbed & Slide,116,116,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2548.2,geotab,1409.92,3353.41
+599025,Pickup,Pickup,53,53,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1640.4,geotab,229.66,861.21
+18884,Millwork Trailer,Millwork Trailer,900,900,store,Active,222.7,4.25,0.0,0.0,226.95,,352.84,,flat monthly,352.84,579.79
+626004,20' Slide Flatbed,20' Slide Flatbed,49,49,vendor,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1321.0,geotab,753.5,1746.61
+601029,Pickup,Pickup,58,58,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1280.0,geotab,179.2,810.75
+246009,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,109,109,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.6,estimate (unit lifetime average (Consistent series)),486.13,1203.91
+246013,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,29,29,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,12.3,actual,305.07,1022.85
+748023,Tractor TA,Tractor (TA & SA),52,52,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2617.8,geotab,2297.38,3745.39
+242005,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,98,763,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.5,estimate (unit lifetime average (Consistent series)),384.44,1102.22
+751011,24' TA Flatbed,24' TA Flatbed & Slide,69,768,code,Loaner,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1578.3,geotab,873.27,2816.76
+696010,20' Slide Flatbed,20' Slide Flatbed,87,87,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1305.5,geotab,744.66,1737.77
+239016,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,35,35,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,33.7,estimate (unit lifetime average (Consistent series)),835.84,1553.62
+240015,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,72,72,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,14.1,estimate (unit lifetime average (Consistent series)),349.71,1067.49
+696011,20' Slide Flatbed,20' Slide Flatbed,61,61,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1168.8,geotab,666.68,1659.79
+242011,4-Way Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,39,39,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,29.4,actual,729.19,1446.97
+752018,24' TA Flatbed,24' TA Flatbed & Slide,50,50,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2175.4,geotab,1203.65,3147.14
+597001,Pickup,Pickup,15,15,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,856.9,geotab,119.97,751.52
+753014,24' TA Flatbed,24' TA Flatbed & Slide,1,1,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2091.5,geotab,1157.23,3100.72
+241011,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,20,764,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.8,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),391.88,1109.66
+20046,Flatbed Trailer,Flatbed Trailer,900,900,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+240004,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,32,761,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.8,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),491.09,1208.87
+241008,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,67,762,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,0.0,actual,0.0,717.78
+240016,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,113,113,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,25.3,estimate (unit lifetime average (Consistent series)),627.5,1345.28
+241006,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,8,8,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,14.3,estimate (unit lifetime average (Consistent series)),354.67,1072.45
+241007,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,47,47,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.2,estimate (unit lifetime average (Consistent series)),451.4,1169.18
+751007,24' TA Flatbed,24' TA Flatbed & Slide,767,767,code,Loaner,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3072.7,geotab,1700.12,3643.61
+241004,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,8,8,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.8,actual,491.09,1208.87
+241027,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,97,97,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,13.1,actual,324.91,1042.69
+241005,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,82,762,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,13.3,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),329.87,1047.65
+241003,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,43,43,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.2,actual,476.2,1193.98
+241015,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,30,30,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,30.3,estimate (unit lifetime average (Consistent series)),751.51,1469.29
+241016,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,62,768,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,55.3,actual,1371.57,2089.35
+241020,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,61,61,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,11.0,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),272.83,990.61
+241024,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,82,762,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.9,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),468.76,1186.54
+241017,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,7,7,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,20.1,actual,498.53,1216.31
+241030,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,111,111,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.9,estimate (unit lifetime average (Consistent series)),493.57,1211.35
+241018,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,111,111,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.3,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),429.08,1146.86
+241022,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,71,71,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,11.6,estimate (unit lifetime average (Consistent series)),287.71,1005.49
+241023,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,83,83,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,11.7,estimate (unit lifetime average (Consistent series)),290.19,1007.97
+241025,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,90,90,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,8.5,actual,210.82,928.6
+241029,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,34,34,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,23.1,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),572.93,1290.71
+596002,Pickup,Pickup,18,18,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1401.8,geotab,196.25,827.8
+241032,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,39,39,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,29.4,estimate (unit lifetime average (Consistent series)),729.19,1446.97
+241033,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,11,768,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,20.8,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),515.89,1233.67
+241034,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,115,115,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.5,actual,384.44,1102.22
+241035,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,40,764,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,13.4,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),332.35,1050.13
+241039,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,97,97,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,14.0,actual,347.23,1065.01
+241037,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,47,762,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,14.7,estimate (unit lifetime average (Consistent series)),364.59,1082.37
+241038,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,87,87,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,12.5,actual,310.03,1027.81
+241040,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,8,762,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,21.4,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),530.77,1248.55
+755001,24' TA Slide Flatbed,24' TA Flatbed & Slide,71,71,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2701.7,geotab,1494.85,3438.34
+241041,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,17,17,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,20.0,estimate (unit lifetime average (Consistent series)),496.05,1213.83
+753039,24' TA Flatbed,24' TA Flatbed & Slide,118,118,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2438.3,geotab,1349.11,3292.6
+241045,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,19,766,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,13.5,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),334.83,1052.61
+241046,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,70,767,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,12.3,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),305.07,1022.85
+242004,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,25,25,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,21.8,actual,540.69,1258.47
+754031,Tractor TA,Tractor (TA & SA),49,49,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,3665.5,geotab,3216.84,4664.85
+242001,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,55,55,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,11.5,estimate (unit lifetime average (Consistent series)),285.23,1003.01
+242007,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,49,49,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,14.1,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),349.71,1067.49
+242010,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,16,16,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,20.9,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),518.37,1236.15
+482030,Flatbed Trailer,Flatbed Trailer,116,116,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+755011,24' TA Slide Flatbed,24' TA Flatbed & Slide,40,40,vendor,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2764.5,geotab,1529.6,3473.09
+754041,Tractor TA,Tractor (TA & SA),53,53,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1008.5,geotab,885.06,2333.07
+243027,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,1,1,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,42.9,actual,1064.02,1781.8
+243028,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,4,4,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,31.6,actual,783.75,1501.53
+751017,24' TA Flatbed,24' TA Flatbed & Slide,27,767,code,Loaner,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2850.9,geotab,1577.4,3520.89
+755017,24' TA Slide Flatbed,24' TA Flatbed & Slide,47,47,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1500.0,geotab,829.95,2773.44
+239010,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,19,19,same site,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,25.0,actual,620.06,1337.84
+752005,Tractor TA,Tractor (TA & SA),91,91,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1365.8,geotab,1198.63,2646.64
+748015,Tractor TA,Tractor (TA & SA),114,114,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1029.0,geotab,903.05,2351.06
+243030,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,36,36,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.3,estimate (unit lifetime average (Consistent series)),429.08,1146.86
+756002,24' TA Slide Flatbed,24' TA Flatbed & Slide,82,762,code,Loaner,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2416.5,geotab,1337.05,3280.54
+753017,24' TA Flatbed,24' TA Flatbed & Slide,118,118,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2356.2,geotab,1303.69,3247.18
+753018,24' TA Flatbed,24' TA Flatbed & Slide,117,117,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2675.0,geotab,1480.08,3423.57
+753019,24' TA Flatbed,24' TA Flatbed & Slide,121,121,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2527.1,geotab,1398.24,3341.73
+597002,Pickup,Pickup,70,70,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,786.0,geotab,110.04,741.59
+753020,24' TA Flatbed,24' TA Flatbed & Slide,101,101,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2616.0,geotab,1447.43,3390.92
+243001,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,30,30,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.6,actual,386.92,1104.7
+241001,4-Way Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,67,67,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.1,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),424.12,1141.9
+753021,24' TA Flatbed,24' TA Flatbed & Slide,111,111,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3042.9,geotab,1683.64,3627.13
+750030,Tractor TA,Tractor (TA & SA),67,67,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2891.2,geotab,2537.32,3985.33
+598018,Pickup,Pickup,735,735,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,3521.9,geotab,493.07,1124.62
+753022,24' TA Flatbed,24' TA Flatbed & Slide,36,36,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1729.9,geotab,957.15,2900.64
+484005,Flatbed Trailer,Flatbed Trailer,38,38,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+753023,24' TA Flatbed,24' TA Flatbed & Slide,85,85,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1724.9,geotab,954.39,2897.88
+484009,Flatbed Trailer,Flatbed Trailer,70,70,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+696012,20' Slide Flatbed,20' Slide Flatbed,40,40,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,806.5,geotab,460.03,1453.14
+753015,24' TA Flatbed,24' TA Flatbed & Slide,62,62,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2046.2,geotab,1132.16,3075.65
+753016,24' TA Flatbed,24' TA Flatbed & Slide,119,119,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1111.6,geotab,615.05,2558.54
+753025,24' TA Flatbed,24' TA Flatbed & Slide,97,97,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,558.6,geotab,309.07,2252.56
+752007,24' TA Flatbed,24' TA Flatbed & Slide,15,15,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1743.6,geotab,964.73,2908.22
+752008,24' TA Flatbed,24' TA Flatbed & Slide,66,66,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3723.3,geotab,2060.1,4003.59
+753024,24' TA Flatbed,24' TA Flatbed & Slide,6,6,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2338.2,geotab,1293.73,3237.22
+482011,Flatbed Trailer,Flatbed Trailer,18,18,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+601019,Pickup,Pickup,43,43,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1710.6,geotab,239.48,871.03
+601018,Pickup,Pickup,50,50,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1347.8,geotab,188.69,820.24
+752014,24' TA Flatbed,24' TA Flatbed & Slide,93,93,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1482.6,geotab,820.32,2763.81
+753003,Tractor TA,Tractor (TA & SA),18,18,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1328.5,geotab,1165.89,2613.9
+752013,24' TA Flatbed,24' TA Flatbed & Slide,89,89,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,621.4,geotab,343.82,2287.31
+753006,Tractor TA,Tractor (TA & SA),30,30,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1135.2,geotab,996.25,2444.26
+600013,Pickup,Pickup,766,766,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,2920.4,geotab,408.86,1040.41
+753007,Tractor TA,Tractor (TA & SA),86,86,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2219.5,geotab,1947.83,3395.84
+752009,24' TA Flatbed,24' TA Flatbed & Slide,88,88,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,331.2,geotab,183.25,2126.74
+752012,24' TA Flatbed,24' TA Flatbed & Slide,112,112,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3201.9,geotab,1771.61,3715.1
+753008,Tractor TA,Tractor (TA & SA),115,115,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,3219.3,geotab,2825.26,4273.27
+598006,Pickup,Pickup,39,39,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1205.5,geotab,168.77,800.32
+598007,Pickup,Pickup,61,61,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,433.1,geotab,60.63,692.18
+598008,Pickup,Pickup,63,63,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1555.3,geotab,217.74,849.29
+598009,Pickup,Pickup,82,82,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,991.1,geotab,138.75,770.3
+598010,Pickup,Pickup,121,121,vendor,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,305.7,geotab,42.8,674.35
+598011,Pickup,Pickup,93,93,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,674.2,geotab,94.39,725.94
+598012,Pickup,Pickup,37,37,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,104.4,geotab,14.62,646.17
+598013,Pickup,Pickup,89,89,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,618.3,geotab,86.56,718.11
+598015,Pickup,Pickup,100,100,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,346.7,geotab,48.54,680.09
+598016,Pickup,Pickup,103,103,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,437.4,geotab,61.24,692.79
+598017,Pickup,Pickup,108,108,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1104.8,geotab,154.67,786.22
+752017,Tractor TA,Tractor (TA & SA),37,37,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1047.6,geotab,919.37,2367.38
+601026,Pickup,Pickup,41,41,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,255.4,geotab,35.76,667.31
+752001,24' TA Flatbed,24' TA Flatbed & Slide,32,761,region,Loaner,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2595.5,geotab,1436.09,3379.58
+752015,24' TA Flatbed,24' TA Flatbed & Slide,4,4,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,321.2,geotab,177.72,2121.21
+243019,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,24,24,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,47.6,actual,1180.59,1898.37
+243018,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,6,6,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.1,estimate (unit lifetime average (Consistent series)),374.51,1092.29
+243020,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,37,37,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.8,estimate (unit lifetime average (Consistent series)),466.28,1184.06
+243021,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,49,49,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,25.6,actual,634.94,1352.72
+243023,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,70,70,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.1,actual,424.12,1141.9
+243022,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,112,112,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.0,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),396.84,1114.62
+243024,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,96,96,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,10.4,actual,257.94,975.72
+243025,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,44,96,store name,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,12.3,estimate (unit lifetime average (Consistent series)),305.07,1022.85
+243026,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,55,55,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,41.5,actual,1029.3,1747.08
+697001,20' Slide Flatbed,20' Slide Flatbed,33,765,code,Loaner,889.81,41.3,26.0,36.0,993.11,mile,0.5704,415.7,geotab,237.12,1230.23
+697002,20' Slide Flatbed,20' Slide Flatbed,35,35,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,435.6,geotab,248.47,1241.58
+697005,20' Slide Flatbed,20' Slide Flatbed,25,25,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,3127.4,geotab,1783.87,2776.98
+697008,20' Slide Flatbed,20' Slide Flatbed,34,34,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,0.0,geotab: 0 miles,0.0,993.11
+697010,20' Slide Flatbed,20' Slide Flatbed,121,121,vendor,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1718.7,geotab,980.35,1973.46
+601032,Pickup,Pickup,86,86,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,582.8,geotab,81.59,713.14
+599026,Pickup,Pickup,4,4,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,498.3,geotab,69.76,701.31
+697012,20' Slide Flatbed,20' Slide Flatbed,12,12,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1343.4,geotab,766.28,1759.39
+697011,20' Slide Flatbed,20' Slide Flatbed,39,39,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2486.1,geotab,1418.07,2411.18
+697013,20' Slide Flatbed,20' Slide Flatbed,74,74,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2532.7,geotab,1444.65,2437.76
+697004,20' Slide Flatbed,20' Slide Flatbed,111,111,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1937.4,geotab,1105.09,2098.2
+484013,Flatbed Trailer,Flatbed Trailer,119,119,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+484014,Flatbed Trailer,Flatbed Trailer,19,19,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+601038,Pickup,Pickup,98,98,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,0.0,geotab: 0 miles,0.0,631.55
+696013,20' Slide Flatbed,20' Slide Flatbed,70,70,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2363.1,geotab,1347.91,2341.02
+599013,Pickup,Pickup,762,762,code,Loaner,561.87,7.68,26.0,36.0,631.55,mile,0.14,1552.8,geotab,217.39,848.94
+599001,Pickup,Pickup,900,900,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1898.9,geotab,265.85,897.4
+599002,Pickup,Pickup,735,735,vendor,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1521.7,geotab,213.04,844.59
+696004,20' Slide Flatbed,20' Slide Flatbed,72,72,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2159.3,geotab,1231.66,2224.77
+696006,20' Slide Flatbed,20' Slide Flatbed,44,44,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2219.5,geotab,1266.0,2259.11
+696016,20' Slide Flatbed,20' Slide Flatbed,57,57,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,675.4,geotab,385.25,1378.36
+698002,12' Slide Flatbed,12' Slide Flatbed,118,118,store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,3391.4,geotab,1617.7,2507.75
+754002,24' TA Flatbed,24' TA Flatbed & Slide,32,32,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3200.7,geotab,1770.95,3714.44
+599005,Pickup,Pickup,114,114,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,587.2,geotab,82.21,713.76
+599006,Pickup,Pickup,40,40,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,509.5,geotab,71.33,702.88
+599017,Pickup,Pickup,83,83,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,2125.7,geotab,297.6,929.15
+244002,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,62,62,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,26.5,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),657.26,1375.04
+244001,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,36,36,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,25.8,actual,639.9,1357.68
+244003,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,119,119,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,12.6,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),312.51,1030.29
+599023,Pickup,Pickup,16,16,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1019.0,geotab,142.66,774.21
+244004,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,69,69,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,13.8,actual,342.27,1060.05
+244005,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,117,117,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,22.2,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),550.61,1268.39
+244006,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,121,121,vendor,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,11.2,actual,277.79,995.57
+244010,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,53,53,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,13.4,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),332.35,1050.13
+244008,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,117,117,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,12.9,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),319.95,1037.73
+244012,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,19,19,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.4,actual,381.96,1099.74
+601039,Pickup,Pickup,101,101,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1724.9,geotab,241.49,873.04
+244040,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,75,75,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,23.8,actual,590.29,1308.07
+244041,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,85,85,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,13.6,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),337.31,1055.09
+244042,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,91,91,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.4,actual,431.56,1149.34
+244043,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,108,108,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.0,actual,372.03,1089.81
+244045,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,66,764,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,7.3,estimate (unit lifetime average (Consistent series)),181.06,898.84
+244046,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,111,111,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,26.2,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),649.82,1367.6
+755004,24' TA Flatbed,24' TA Flatbed & Slide,43,43,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,4748.5,geotab,2627.35,4570.84
+244013,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,121,121,vendor,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,1.7,actual,42.16,759.94
+244014,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,39,39,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.5,actual,384.44,1102.22
+244015,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,84,84,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,20.4,actual,505.97,1223.75
+244018,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,35,35,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,34.1,actual,845.76,1563.54
+244016,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,20,20,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,12.8,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),317.47,1035.25
+244023,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,15,15,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,12.8,actual,317.47,1035.25
+244025,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,42,42,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,13.4,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),332.35,1050.13
+244026,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,44,44,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.5,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),434.04,1151.82
+244027,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,115,115,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,21.6,actual,535.73,1253.51
+244028,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,50,50,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.3,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),379.48,1097.26
+244029,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,55,55,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.6,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),436.52,1154.3
+244031,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,89,89,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.6,estimate (unit lifetime average (Consistent series)),486.13,1203.91
+244032,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,114,114,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.8,estimate (unit lifetime average (Consistent series)),416.68,1134.46
+244034,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,39,39,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,23.3,actual,577.89,1295.67
+244033,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,1,1,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,24.3,estimate (unit lifetime average (Consistent series)),602.7,1320.48
+244038,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,58,58,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.0,actual,372.03,1089.81
+600014,Pickup,Pickup,761,761,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,3355.4,geotab,469.76,1101.31
+755006,24' TA Flatbed,24' TA Flatbed & Slide,52,52,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3395.8,geotab,1878.9,3822.39
+698006,12' Slide Flatbed,12' Slide Flatbed,30,30,store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,1439.7,geotab,686.74,1576.79
+755010,24' TA Flatbed,24' TA Flatbed & Slide,60,60,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,66.5,geotab,36.79,1980.28
+599012,Pickup,Pickup,764,764,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1939.9,geotab,271.59,903.14
+484001,Flatbed Trailer,Flatbed Trailer,8,8,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+484002,Flatbed Trailer,Flatbed Trailer,30,30,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+484006,Flatbed Trailer,Flatbed Trailer,35,35,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+486004,Flatbed Trailer,Flatbed Trailer,50,50,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+601011,Pickup,Pickup,29,29,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,0.0,geotab: 0 miles,0.0,631.55
+697037,12' Slide Flatbed,12' Slide Flatbed,98,98,store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,153.5,geotab,73.22,963.27
+486005,Flatbed Trailer,Flatbed Trailer,16,16,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+484008,Flatbed Trailer,Flatbed Trailer,50,50,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+755013,24' TA Flatbed,24' TA Flatbed & Slide,70,70,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1626.7,geotab,900.05,2843.54
+484011,Flatbed Trailer,Flatbed Trailer,109,109,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+484012,Flatbed Trailer,Flatbed Trailer,67,67,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+599028,Pickup,Pickup,32,32,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1194.3,geotab,167.2,798.75
+486006,Flatbed Trailer,Flatbed Trailer,119,119,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+245004,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,18,18,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,6.8,actual,168.66,886.44
+755015,24' TA Flatbed,24' TA Flatbed & Slide,70,70,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2617.2,geotab,1448.1,3391.59
+753035,Tractor TA,Tractor (TA & SA),18,18,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1797.6,geotab,1577.57,3025.58
+244022,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,38,38,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,34.8,actual,863.12,1580.9
+755018,24' TA Flatbed,24' TA Flatbed & Slide,20,20,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2525.3,geotab,1397.25,3340.74
+698014,24' Van Body,24' Van Body,17,17,store,Active,1364.37,63.32,26.0,36.0,1489.69,mile,0.4219,1332.2,geotab,562.06,2051.75
+244009,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,41,41,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,38.6,actual,957.37,1675.15
+244007,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,20,20,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,14.1,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),349.71,1067.49
+599020,Car,Car,900,900,store,Active,383.58,5.24,26.0,36.0,450.82,mile,0.09,569.8,geotab,51.28,502.1
+599022,Car,Car,900,900,store,Active,383.58,5.24,26.0,36.0,450.82,mile,0.09,720.8,geotab,64.87,515.69
+599003,Pickup,Pickup,52,52,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,2374.3,geotab,332.4,963.95
+210003,Open Air Trailer,Open Air Trailer,111,111,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+484003,Flatbed Trailer,Flatbed Trailer,39,39,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+698001,12' Slide Flatbed,12' Slide Flatbed,7,7,store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,1398.1,geotab,666.89,1556.94
+755024,24' TA Flatbed,24' TA Flatbed & Slide,11,11,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2335.7,geotab,1292.34,3235.83
+697036,12' Slide Flatbed,12' Slide Flatbed,117,117,store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,552.4,geotab,263.49,1153.54
+753040,24' TA Flatbed,24' TA Flatbed & Slide,13,13,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2120.1,geotab,1173.05,3116.54
+244019,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,10,10,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,14.2,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),352.19,1069.97
+245019,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,10,10,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,12.9,actual,319.95,1037.73
+753027,24' TA Flatbed,24' TA Flatbed & Slide,6,6,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,11.8,geotab,6.53,1950.02
+753029,Tractor TA,Tractor (TA & SA),17,17,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1768.4,geotab,1551.95,2999.96
+753033,Tractor TA,Tractor (TA & SA),47,47,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,636.3,geotab,558.42,2006.43
+753036,Tractor TA,Tractor (TA & SA),67,67,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1665.9,geotab,1461.99,2910.0
+753037,Tractor TA,Tractor (TA & SA),50,50,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1230.9,geotab,1080.24,2528.25
+210004,Open Air Trailer,Open Air Trailer,735,735,vendor,Loaner,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+696000,20' Slide Flatbed,20' Slide Flatbed,32,32,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2259.9,geotab,1289.05,2282.16
+697015,20' Slide Flatbed,20' Slide Flatbed,117,117,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1946.8,geotab,1110.45,2103.56
+482013,Flatbed Trailer,Flatbed Trailer,3,3,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+753026,24' TA Flatbed,24' TA Flatbed & Slide,61,61,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3057.1,geotab,1691.49,3634.98
+697007,20' Slide Flatbed,20' Slide Flatbed,29,29,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,3023.0,geotab,1724.32,2717.43
+599008,Pickup,Pickup,900,900,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,916.5,geotab,128.31,759.86
+753038,24' TA Flatbed,24' TA Flatbed & Slide,43,43,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,4242.1,geotab,2347.15,4290.64
+753041,24' TA Flatbed,24' TA Flatbed & Slide,69,69,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1621.2,geotab,897.01,2840.5
+599009,Pickup,Pickup,10,10,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,2671.9,geotab,374.07,1005.62
+599010,Pickup,Pickup,47,47,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1524.2,geotab,213.39,844.94
+599011,Pickup,Pickup,49,49,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1890.8,geotab,264.71,896.26
+599014,Pickup,Pickup,112,112,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1421.7,geotab,199.04,830.59
+599015,Pickup,Pickup,71,71,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1503.1,geotab,210.43,841.98
+599030,Pickup,Pickup,117,117,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1606.2,geotab,224.87,856.42
+244017,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,52,52,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,11.5,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),285.23,1003.01
+244044,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,28,28,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.8,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),441.48,1159.26
+486003,Flatbed Trailer,Flatbed Trailer,57,57,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+486007,Flatbed Trailer,Flatbed Trailer,67,67,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+211002,Millwork Trailer,Millwork Trailer,735,735,vendor,Active,222.7,4.25,0.0,0.0,226.95,,352.84,,flat monthly,352.84,579.79
+211004,Millwork Trailer,Millwork Trailer,67,67,store,Active,222.7,4.25,0.0,0.0,226.95,,352.84,,flat monthly,352.84,579.79
+756012,24' TA Flatbed,24' TA Flatbed & Slide,49,49,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2940.9,geotab,1627.2,3570.69
+211005,Millwork Trailer,Millwork Trailer,18,18,store,Active,222.7,4.25,0.0,0.0,226.95,,352.84,,flat monthly,352.84,579.79
+245021,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,25,25,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,29.8,actual,739.11,1456.89
+245025,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,117,117,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,21.5,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),533.25,1251.03
+245028,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,121,121,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,8.3,actual,205.86,923.64
+245032,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,74,74,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.5,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),434.04,1151.82
+245031,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,35,35,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,23.0,actual,570.45,1288.23
+246015,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,114,114,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.3,actual,379.48,1097.26
+245035,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,98,98,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,22.3,estimate (unit lifetime average (Consistent series)),553.09,1270.87
+245037,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,70,70,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,38.9,actual,964.81,1682.59
+751018,Tractor TA,Tractor (TA & SA),116,116,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1717.5,geotab,1507.28,2955.29
+245005,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,6,6,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.8,estimate (unit lifetime average (Consistent series)),416.68,1134.46
+245007,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,69,69,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,32.0,actual,793.67,1511.45
+245002,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,19,19,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.9,estimate (unit lifetime average (Consistent series)),419.16,1136.94
+245014,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,3,3,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.7,actual,439.0,1156.78
+245011,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,32,32,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,27.0,actual,669.66,1387.44
+245009,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,112,112,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.3,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),404.28,1122.06
+245013,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,57,57,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,20.1,estimate (unit lifetime average (Consistent series)),498.53,1216.31
+245017,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,74,74,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,14.2,estimate (unit lifetime average (Consistent series)),352.19,1069.97
+245015,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,12,12,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.1,estimate (unit lifetime average (Consistent series)),473.72,1191.5
+698017,20' Slide Flatbed,20' Slide Flatbed,90,90,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,917.8,geotab,523.51,1516.62
+754024,24' TA Flatbed,24' TA Flatbed & Slide,44,44,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,0.0,geotab: 0 miles,0.0,1943.49
+754016,24' TA Flatbed,24' TA Flatbed & Slide,74,74,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2393.5,geotab,1324.32,3267.81
+244024,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,40,40,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,9.7,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),240.58,958.36
+753050,Tractor TA,Tractor (TA & SA),17,17,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,668.6,geotab,586.76,2034.77
+754029,Tractor TA,Tractor (TA & SA),87,87,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2980.1,geotab,2615.34,4063.35
+211010,Open Air Trailer,Open Air Trailer,118,118,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211011,Open Air Trailer,Open Air Trailer,18,18,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+754026,24' TA Flatbed,24' TA Flatbed & Slide,32,32,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,41.0,geotab,22.69,1966.18
+754025,24' TA Flatbed,24' TA Flatbed & Slide,53,53,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1756.6,geotab,971.93,2915.42
+485011,Flatbed Trailer,Flatbed Trailer,118,118,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+754048,Tractor TA,Tractor (TA & SA),50,50,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1066.9,geotab,936.31,2384.32
+754049,Tractor TA,Tractor (TA & SA),19,19,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1488.2,geotab,1306.04,2754.05
+246004,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,109,109,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,20.5,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),508.45,1226.23
+245042,4-Way Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,69,69,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.4,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),406.76,1124.54
+245043,4-Way Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,1,1,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,27.4,estimate (unit lifetime average (Consistent series)),679.58,1397.36
+211019,Open Air Trailer,Open Air Trailer,42,42,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211012,Open Air Trailer,Open Air Trailer,10,10,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211022,Open Air Trailer,Open Air Trailer,18,7,store name,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211014,Open Air Trailer,Open Air Trailer,30,30,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211015,Open Air Trailer,Open Air Trailer,55,55,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211017,Open Air Trailer,Open Air Trailer,82,82,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211018,Open Air Trailer,Open Air Trailer,69,69,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211021,Open Air Trailer,Open Air Trailer,47,47,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211023,Open Air Trailer,Open Air Trailer,113,113,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211024,Open Air Trailer,Open Air Trailer,18,18,vendor,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211025,Open Air Trailer,Open Air Trailer,32,32,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211026,Open Air Trailer,Open Air Trailer,18,18,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211027,Open Air Trailer,Open Air Trailer,112,112,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+485012,Flatbed Trailer,Flatbed Trailer,63,63,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+600001,Pickup,Pickup,13,13,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,424.4,geotab,59.42,690.97
+600006,Pickup,Pickup,67,67,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,2443.2,geotab,342.05,973.6
+600008,Pickup,Pickup,34,34,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,245.4,geotab,34.36,665.91
+697021,20' Slide Flatbed,20' Slide Flatbed,53,53,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2414.6,geotab,1377.29,2370.4
+697022,20' Slide Flatbed,20' Slide Flatbed,11,11,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2942.8,geotab,1678.57,2671.68
+697023,20' Slide Flatbed,20' Slide Flatbed,63,63,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1693.9,geotab,966.2,1959.31
+246002,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,113,113,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.7,actual,463.8,1181.58
+697025,20' Slide Flatbed,20' Slide Flatbed,83,83,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2245.0,geotab,1280.55,2273.66
+697027,20' Slide Flatbed,20' Slide Flatbed,75,75,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1240.3,geotab,707.47,1700.58
+697026,20' Slide Flatbed,20' Slide Flatbed,27,27,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2045.6,geotab,1166.81,2159.92
+697028,20' Slide Flatbed,20' Slide Flatbed,91,91,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,589.1,geotab,336.02,1329.13
+697029,20' Slide Flatbed,20' Slide Flatbed,1,1,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,710.8,geotab,405.44,1398.55
+697030,20' Slide Flatbed,20' Slide Flatbed,112,112,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2930.4,geotab,1671.5,2664.61
+697031,20' Slide Flatbed,20' Slide Flatbed,18,18,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,803.4,geotab,458.26,1451.37
+697032,20' Slide Flatbed,20' Slide Flatbed,96,96,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,884.8,geotab,504.69,1497.8
+697034,20' Slide Flatbed,20' Slide Flatbed,37,37,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1137.1,geotab,648.6,1641.71
+244011,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,118,118,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.0,estimate (unit lifetime average (Consistent series)),396.84,1114.62
+600011,Pickup,Pickup,730,730,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,3883.6,geotab,543.7,1175.25
+600012,Pickup,Pickup,730,730,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,3112.4,geotab,435.74,1067.29
+244037,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,17,17,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,12.6,actual,312.51,1030.29
+600002,Pickup,Pickup,19,19,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1032.1,geotab,144.49,776.04
+600003,Pickup,Pickup,27,27,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,587.2,geotab,82.21,713.76
+600004,Pickup,Pickup,118,118,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1064.4,geotab,149.02,780.57
+600005,Pickup,Pickup,35,35,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,39.8,geotab,5.57,637.12
+244036,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,30,30,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,29.2,actual,724.23,1442.01
+600007,Pickup,Pickup,24,24,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,226.8,geotab,31.75,663.3
+242014,4-Way Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,62,62,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,26.1,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),647.34,1365.12
+600009,Pickup,Pickup,113,113,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,869.3,geotab,121.7,753.25
+600010,Pickup,Pickup,69,69,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,272.8,geotab,38.19,669.74
+246010,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,120,120,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,21.4,actual,530.77,1248.55
+755029,Tractor TA,Tractor (TA & SA),119,119,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1827.5,geotab,1603.81,3051.82
+246011,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,120,120,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,57.4,actual,1423.65,2141.43
+698004,12' Slide Flatbed,12' Slide Flatbed,36,36,store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,366.0,geotab,174.58,1064.63
+698007,12' Slide Flatbed,12' Slide Flatbed,115,115,store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,1209.2,geotab,576.79,1466.84
+698016,20' Slide Flatbed,20' Slide Flatbed,66,66,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1035.2,geotab,590.48,1583.59
+246014,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,115,120,store name,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,10.0,estimate (unit lifetime average (Consistent series)),248.02,965.8
+246026,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,18,18,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,21.0,estimate (unit lifetime average (Consistent series)),520.85,1238.63
+754004,24' TA Flatbed,24' TA Flatbed & Slide,113,113,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2448.2,geotab,1354.59,3298.08
+245023,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,32,32,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.9,actual,468.76,1186.54
+699017,20' Slide Flatbed,20' Slide Flatbed,69,69,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,203.2,geotab,115.91,1109.02
+755005,24' TA Flatbed,24' TA Flatbed & Slide,39,39,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2200.9,geotab,1217.76,3161.25
+754005,24' TA Flatbed,24' TA Flatbed & Slide,98,98,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,46.0,geotab,25.45,1968.94
+754008,24' TA Flatbed,24' TA Flatbed & Slide,19,19,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2251.8,geotab,1245.92,3189.41
+756018,24' TA Flatbed,24' TA Flatbed & Slide,1,1,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1644.8,geotab,910.07,2853.56
+754009,24' TA Flatbed,24' TA Flatbed & Slide,63,63,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2769.5,geotab,1532.36,3475.85
+244021,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,118,118,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.2,estimate (unit lifetime average (Consistent series)),451.4,1169.18
+245003,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,17,17,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.6,estimate (unit lifetime average (Consistent series)),486.13,1203.91
+600015,Car,Car,900,900,store,Active,383.58,5.24,26.0,36.0,450.82,mile,0.09,418.8,geotab,37.69,488.51
+601022,Pickup,Pickup,30,30,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1053.8,geotab,147.53,779.08
+244039,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,70,70,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.1,estimate (unit lifetime average (Consistent series)),399.32,1117.1
+245008,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,91,91,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.3,estimate (unit lifetime average (Consistent series)),379.48,1097.26
+245022,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,63,63,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,13.7,actual,339.79,1057.57
+601021,Pickup,Pickup,87,87,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,37.9,geotab,5.31,636.86
+244047,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,101,101,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.1,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),399.32,1117.1
+601020,Pickup,Pickup,44,44,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,0.0,geotab: 0 miles,0.0,631.55
+245006,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,63,63,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,14.1,actual,349.71,1067.49
+245026,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,74,74,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.6,estimate (unit lifetime average (Consistent series)),411.72,1129.5
+754054,Tractor TA,Tractor (TA & SA),63,63,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1175.6,geotab,1031.71,2479.72
+754050,Tractor TA,Tractor (TA & SA),39,39,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2567.5,geotab,2253.24,3701.25
+601049,Pickup,Pickup,116,116,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,708.4,geotab,99.18,730.73
+754051,Tractor TA,Tractor (TA & SA),119,119,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,2451.3,geotab,2151.26,3599.27
+755025,Tractor SA,Tractor (TA & SA),42,42,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,0.0,geotab: 0 miles,0.0,1448.01
+245038,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,50,767,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.5,estimate (unit lifetime average (Consistent series)),434.04,1151.82
+245036,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,113,113,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,25.9,actual,642.38,1360.16
+245034,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,101,101,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.3,actual,379.48,1097.26
+245024,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,6,6,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.4,actual,406.76,1124.54
+245020,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,16,16,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.8,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),391.88,1109.66
+753042,24' TA Flatbed,24' TA Flatbed & Slide,16,16,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2438.9,geotab,1349.44,3292.93
+245030,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,28,28,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,14.9,actual,369.55,1087.33
+245027,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,34,34,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,13.5,actual,334.83,1052.61
+245029,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,39,39,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.7,estimate (unit lifetime average (Consistent series)),488.61,1206.39
+245010,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,43,761,code,Loaner,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.3,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),379.48,1097.26
+245012,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,43,43,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.7,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),414.2,1131.98
+245016,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,69,69,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,14.3,estimate (unit lifetime average (Consistent series)),354.67,1072.45
+245018,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,117,117,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,13.0,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),322.43,1040.21
+698015,20' Slide Flatbed,20' Slide Flatbed,109,109,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1948.6,geotab,1111.48,2104.59
+698018,20' Slide Flatbed,20' Slide Flatbed,18,18,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2556.9,geotab,1458.46,2451.57
+698022,20' Slide Flatbed,20' Slide Flatbed,39,39,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1575.8,geotab,898.84,1891.95
+697038,12' Slide Flatbed,12' Slide Flatbed,8,8,store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,2425.2,geotab,1156.82,2046.87
+245001,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,86,86,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,11.2,actual,277.79,995.57
+245033,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,11,11,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,25.1,actual,622.54,1340.32
+754019,24' TA Flatbed,24' TA Flatbed & Slide,55,55,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2266.1,geotab,1253.83,3197.32
+752011,24' TA Flatbed,24' TA Flatbed & Slide,28,28,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2987.6,geotab,1653.04,3596.53
+212001,Millwork Trailer,Millwork Trailer,115,115,store,Active,222.7,4.25,0.0,0.0,226.95,,352.84,,flat monthly,352.84,579.79
+212011,Open Air Trailer,Open Air Trailer,57,57,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+755037,Tractor TA,Tractor (TA & SA),84,84,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,432.5,geotab,379.56,1827.57
+212013,Open Air Trailer,Open Air Trailer,117,117,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+754006,24' TA Flatbed,24' TA Flatbed & Slide,11,11,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1787.7,geotab,989.13,2932.62
+601002,Pickup,Pickup,1,1,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1200.5,geotab,168.07,799.62
+601003,Pickup,Pickup,6,6,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,671.7,geotab,94.04,725.59
+601004,Pickup,Pickup,7,7,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,593.4,geotab,83.08,714.63
+601005,Pickup,Pickup,11,11,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1595.1,geotab,223.31,854.86
+212015,Open Air Trailer,Open Air Trailer,63,63,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+246019,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,118,118,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,13.8,estimate (unit lifetime average (Consistent series)),342.27,1060.05
+212014,Open Air Trailer,Open Air Trailer,18,18,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+212016,Open Air Trailer,Open Air Trailer,52,52,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+212018,Open Air Trailer,Open Air Trailer,53,53,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+246018,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,96,96,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,24.6,estimate (unit lifetime average (Consistent series)),610.14,1327.92
+245039,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,70,70,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,35.7,estimate (unit lifetime average (Consistent series)),885.44,1603.22
+245045,4-Way Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,61,61,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,21.9,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),543.17,1260.95
+246007,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,47,47,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.3,estimate (unit lifetime average (Consistent series)),429.08,1146.86
+486001,Flatbed Trailer,Flatbed Trailer,35,35,store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+245040,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,16,16,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.9,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),493.57,1211.35
+246006,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,44,44,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,12.2,actual,302.59,1020.37
+755007,24' TA Flatbed,24' TA Flatbed & Slide,57,57,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2335.1,geotab,1292.01,3235.5
+755008,24' TA Flatbed,24' TA Flatbed & Slide,39,39,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2130.7,geotab,1178.92,3122.41
+755014,24' TA Flatbed,24' TA Flatbed & Slide,70,70,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1070.0,geotab,592.03,2535.52
+246001,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,7,7,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,10.5,estimate (unit lifetime average (Consistent series)),260.42,978.2
+246008,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,50,50,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.6,actual,436.52,1154.3
+246016,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,27,27,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.8,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),391.88,1109.66
+755020,24' TA Flatbed,24' TA Flatbed & Slide,66,66,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2767.0,geotab,1530.98,3474.47
+754013,24' TA Flatbed,24' TA Flatbed & Slide,28,28,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3658.0,geotab,2023.97,3967.46
+212009,Open Air Trailer,Open Air Trailer,43,43,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+754015,24' TA Flatbed,24' TA Flatbed & Slide,61,61,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,260.4,geotab,144.08,2087.57
+754022,24' TA Flatbed,24' TA Flatbed & Slide,69,69,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2107.7,geotab,1166.19,3109.68
+212007,Open Air Trailer,Open Air Trailer,28,28,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+699003,12' Slide Flatbed,12' Slide Flatbed,70,70,store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,480.9,geotab,229.39,1119.44
+699004,12' Slide Flatbed,12' Slide Flatbed,62,62,same store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,1048.9,geotab,500.33,1390.38
+212017,Open Air Trailer,Open Air Trailer,67,67,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+212019,Open Air Trailer,Open Air Trailer,16,16,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+601015,Pickup,Pickup,55,55,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,876.8,geotab,122.75,754.3
+212010,Open Air Trailer,Open Air Trailer,36,36,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+212006,Millwork Trailer,Millwork Trailer,8,8,store,Active,222.7,4.25,0.0,0.0,226.95,,352.84,,flat monthly,352.84,579.79
+601006,Pickup,Pickup,12,12,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,932.1,geotab,130.49,762.04
+601007,Pickup,Pickup,17,17,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1096.7,geotab,153.54,785.09
+601012,Pickup,Pickup,36,36,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,868.7,geotab,121.62,753.17
+601016,Pickup,Pickup,38,38,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,3155.9,geotab,441.83,1073.38
+601008,Pickup,Pickup,20,20,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,577.9,geotab,80.91,712.46
+601009,Pickup,Pickup,3,3,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,271.5,geotab,38.01,669.56
+601043,Pickup,Pickup,74,74,same store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1502.5,geotab,210.35,841.9
+601010,Pickup,Pickup,28,28,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,22.4,geotab,3.14,634.69
+601014,Pickup,Pickup,60,60,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,656.8,geotab,91.95,723.5
+246017,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,18,18,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.3,estimate (unit lifetime average (Consistent series)),453.88,1171.66
+246020,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,119,119,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,11.0,actual,272.83,990.61
+246021,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,119,119,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,22.8,estimate (unit lifetime average (Consistent series)),565.49,1283.27
+246022,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,98,98,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,22.0,actual,545.65,1263.43
+756003,24' TA Flatbed,24' TA Flatbed & Slide,44,44,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2900.6,geotab,1604.9,3548.39
+601047,Pickup,Pickup,900,900,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,966.9,geotab,135.37,766.92
+601024,Pickup,Pickup,75,75,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,500.2,geotab,70.03,701.58
+601025,Pickup,Pickup,57,57,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,0.0,geotab: 0 miles,0.0,631.55
+246003,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,119,119,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,20.4,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),505.97,1223.75
+246023,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,62,62,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.3,estimate (unit lifetime average (Consistent series)),478.68,1196.46
+755027,Tractor TA,Tractor (TA & SA),70,70,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1209.2,geotab,1061.19,2509.2
+246024,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,49,49,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.2,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),426.6,1144.38
+246025,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,98,98,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,14.8,actual,367.07,1084.85
+601023,Pickup,Pickup,119,119,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1048.9,geotab,146.85,778.4
+601036,Pickup,Pickup,96,96,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,125.5,geotab,17.57,649.12
+601037,Pickup,Pickup,97,97,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,0.0,geotab: 0 miles,0.0,631.55
+601048,Pickup,Pickup,88,88,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,405.1,geotab,56.71,688.26
+754001,24' TA Flatbed,24' TA Flatbed & Slide,62,62,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2456.3,geotab,1359.07,3302.56
+246005,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,57,57,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.8,actual,466.28,1184.06
+755028,Tractor TA,Tractor (TA & SA),109,109,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,962.5,geotab,844.69,2292.7
+755030,Tractor TA,Tractor (TA & SA),30,30,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1810.7,geotab,1589.07,3037.08
+755046,Tractor TA,Tractor (TA & SA),7,7,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1843.0,geotab,1617.42,3065.43
+212008,Open Air Trailer,Open Air Trailer,115,115,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+211006,Millwork Trailer,Millwork Trailer,98,98,store,Active,222.7,4.25,0.0,0.0,226.95,,352.84,,flat monthly,352.84,579.79
+212003,Millwork Trailer,Millwork Trailer,735,735,vendor,Loaner,222.7,4.25,0.0,0.0,226.95,,352.84,,flat monthly,352.84,579.79
+697006,20' Slide Flatbed,20' Slide Flatbed,17,17,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1143.3,geotab,652.14,1645.25
+697009,20' Slide Flatbed,20' Slide Flatbed,20,20,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,100.7,geotab,57.44,1050.55
+697014,20' Slide Flatbed,20' Slide Flatbed,67,67,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2691.2,geotab,1535.06,2528.17
+697003,20' Slide Flatbed,20' Slide Flatbed,19,19,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2431.4,geotab,1386.87,2379.98
+212012,Open Air Trailer,Open Air Trailer,6,6,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+601027,Pickup,Pickup,66,66,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,561.1,geotab,78.55,710.1
+754007,24' TA Flatbed,24' TA Flatbed & Slide,103,103,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2060.5,geotab,1140.07,3083.56
+754010,24' TA Flatbed,24' TA Flatbed & Slide,34,34,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,4049.5,geotab,2240.59,4184.08
+754028,24' TA Flatbed,24' TA Flatbed & Slide,4,4,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1769.7,geotab,979.18,2922.67
+755009,24' TA Flatbed,24' TA Flatbed & Slide,96,96,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2773.8,geotab,1534.74,3478.23
+699010,12' Slide Flatbed,12' Slide Flatbed,16,16,store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,912.8,geotab,435.41,1325.46
+699001,20' Slide Flatbed,20' Slide Flatbed,97,97,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,360.4,geotab,205.57,1198.68
+753043,24' TA Flatbed,24' TA Flatbed & Slide,16,16,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2240.0,geotab,1239.39,3182.88
+754017,24' TA Flatbed,24' TA Flatbed & Slide,74,74,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2043.7,geotab,1130.78,3074.27
+754035,Tractor SA,Tractor (TA & SA),75,75,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,981.1,geotab,861.01,2309.02
+601040,Pickup,Pickup,109,109,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,930.2,geotab,130.23,761.78
+755002,24' TA Slide Flatbed,24' TA Flatbed & Slide,18,18,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1342.2,geotab,742.64,2686.13
+699019,20' Slide Flatbed,20' Slide Flatbed,7,7,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,2128.8,geotab,1214.27,2207.38
+699013,20' Slide Flatbed,20' Slide Flatbed,4,4,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1743.6,geotab,994.55,1987.66
+601042,Pickup,Pickup,387,387,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,3431.2,geotab,480.37,1111.92
+601028,Pickup,Pickup,72,72,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,626.3,geotab,87.68,719.23
+601034,Pickup,Pickup,25,25,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,351.7,geotab,49.24,680.79
+699012,12' Slide Flatbed,12' Slide Flatbed,18,18,store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,1240.3,geotab,591.62,1481.67
+699014,20' Slide Flatbed,20' Slide Flatbed,30,30,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1244.6,geotab,709.92,1703.03
+754014,24' TA Flatbed,24' TA Flatbed & Slide,55,55,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1945.5,geotab,1076.45,3019.94
+699016,20' Slide Flatbed,20' Slide Flatbed,58,58,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1603.1,geotab,914.41,1907.52
+756015,24' TA Flatbed,24' TA Flatbed & Slide,98,98,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3287.1,geotab,1818.75,3762.24
+246028,4-Way Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,55,55,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,15.4,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),381.96,1099.74
+756016,24' TA Flatbed,24' TA Flatbed & Slide,117,117,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,605.8,geotab,335.19,2278.68
+696014,20' Slide Flatbed,20' Slide Flatbed,30,30,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,869.3,geotab,495.85,1488.96
+756005,24' TA Flatbed,24' TA Flatbed & Slide,121,121,vendor,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1774.6,geotab,981.89,2925.38
+755021,24' TA Flatbed,24' TA Flatbed & Slide,120,120,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2786.2,geotab,1541.6,3485.09
+241031,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,74,74,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,29.0,estimate (unit lifetime average (Consistent series)),719.27,1437.05
+601033,Pickup,Pickup,42,42,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1808.2,geotab,253.15,884.7
+601035,Pickup,Pickup,91,91,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,298.3,geotab,41.76,673.31
+601030,Pickup,Pickup,84,84,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,278.4,geotab,38.98,670.53
+699009,12' Slide Flatbed,12' Slide Flatbed,111,111,store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,545.6,geotab,260.25,1150.3
+699002,20' Slide Flatbed,20' Slide Flatbed,120,120,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,187.7,geotab,107.06,1100.17
+699018,20' Slide Flatbed,20' Slide Flatbed,6,6,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,544.3,geotab,310.47,1303.58
+755016,24' TA Flatbed,24' TA Flatbed & Slide,55,55,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2283.5,geotab,1263.46,3206.95
+699020,20' Slide Flatbed,20' Slide Flatbed,37,37,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,764.3,geotab,435.96,1429.07
+699011,12' Slide Flatbed,12' Slide Flatbed,67,67,store,Active,787.88,40.17,26.0,36.0,890.05,mile,0.477,2200.9,geotab,1049.83,1939.88
+755045,Tractor TA,Tractor (TA & SA),91,91,store,Active,1317.19,68.82,26.0,36.0,1448.01,mile,0.8776,1380.1,geotab,1211.18,2659.19
+601041,Pickup,Pickup,111,111,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,1488.8,geotab,208.43,839.98
+486008,Flatbed Trailer,Flatbed Trailer,17,17,same store,Active,277.55,5.3,0.0,0.0,282.85,,566.87,,flat monthly,566.87,849.72
+601031,Pickup,Pickup,85,85,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,294.5,geotab,41.23,672.78
+212021,Open Air Trailer,Open Air Trailer,70,70,store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+601044,Pickup,Pickup,120,120,store,Active,561.87,7.68,26.0,36.0,631.55,mile,0.14,402.6,geotab,56.36,687.91
+212022,Open Air Trailer,Open Air Trailer,62,62,same store,Active,103.62,1.98,0.0,0.0,105.6,,192.51,,flat monthly,192.51,298.11
+754020,24' TA Flatbed,24' TA Flatbed & Slide,100,100,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1693.9,geotab,937.23,2880.72
+756006,24' TA Flatbed,24' TA Flatbed & Slide,33,33,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1832.4,geotab,1013.87,2957.36
+754018,24' TA Flatbed,24' TA Flatbed & Slide,90,90,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1208.6,geotab,668.72,2612.21
+756013,24' TA Flatbed,24' TA Flatbed & Slide,62,62,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2086.6,geotab,1154.52,3098.01
+756008,24' TA Flatbed,24' TA Flatbed & Slide,27,27,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,0.6,geotab,0.33,1943.82
+756004,24' TA Flatbed,24' TA Flatbed & Slide,12,12,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2130.7,geotab,1178.92,3122.41
+756014,24' TA Flatbed,24' TA Flatbed & Slide,75,75,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1380.7,geotab,763.94,2707.43
+755019,24' TA Flatbed,24' TA Flatbed & Slide,113,113,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,814.6,geotab,450.72,2394.21
+756001,24' TA Flatbed,24' TA Flatbed & Slide,7,7,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1742.3,geotab,964.01,2907.5
+756011,24' TA Flatbed,24' TA Flatbed & Slide,83,83,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1802.0,geotab,997.05,2940.54
+755003,24' TA Flatbed,24' TA Flatbed & Slide,3,3,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3607.1,geotab,1995.81,3939.3
+756007,24' TA Flatbed,24' TA Flatbed & Slide,96,96,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2644.6,geotab,1463.26,3406.75
+756009,24' TA Flatbed,24' TA Flatbed & Slide,36,36,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3121.8,geotab,1727.29,3670.78
+754027,24' TA Flatbed,24' TA Flatbed & Slide,6,6,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2386.1,geotab,1320.23,3263.72
+756017,24' TA Flatbed,24' TA Flatbed & Slide,25,25,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2902.4,geotab,1605.9,3549.39
+756010,24' TA Flatbed,24' TA Flatbed & Slide,101,101,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1806.3,geotab,999.43,2942.92
+212002,Millwork Trailer,Millwork Trailer,30,30,store,Active,222.7,4.25,0.0,0.0,226.95,,352.84,,flat monthly,352.84,579.79
+757003,24' TA Flatbed,24' TA Flatbed & Slide,16,16,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2434.5,geotab,1347.01,3290.5
+247019,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,71,71,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.1,actual,399.32,1117.1
+247001,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,3,3,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,16.4,actual,406.76,1124.54
+247002,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,11,11,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.0,estimate (unit lifetime average (Consistent series)),446.44,1164.22
+247004,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,13,13,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.5,actual,483.64,1201.42
+247005,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,13,13,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,22.9,estimate (unit lifetime average (Consistent series)),567.97,1285.75
+247006,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,18,18,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,41.3,estimate (unit lifetime average (Consistent series)),1024.33,1742.11
+247007,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,24,24,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,25.5,actual,632.46,1350.24
+247010,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,34,34,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,12.8,actual,317.47,1035.25
+247008,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,28,28,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.2,estimate (unit lifetime average (Consistent series)),426.6,1144.38
+247011,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,34,34,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,24.3,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),602.7,1320.48
+247013,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,52,52,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.6,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),436.52,1154.3
+247014,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,53,53,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,10.4,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),257.94,975.72
+247023,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,98,98,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,11.3,actual,280.27,998.05
+247015,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,57,57,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,21.9,actual,543.17,1260.95
+247018,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,66,66,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.3,actual,478.68,1196.46
+247016,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,63,63,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,9.3,actual,230.66,948.44
+247022,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,88,88,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.4,estimate (unit lifetime average (Consistent series)),456.36,1174.14
+247021,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,84,84,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,11.8,actual,292.67,1010.45
+247024,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,100,100,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,6.8,actual,168.66,886.44
+247009,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,33,33,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,17.5,actual,434.04,1151.82
+247012,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,41,41,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,19.4,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),481.16,1198.94
+247020,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,83,83,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,9.1,estimate (unit lifetime average (Consistent series)),225.7,943.48
+247003,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,12,12,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,13.8,actual,342.27,1060.05
+247017,Truck Mounted Forklift,Truck Mounted Forklift & 4-Way,66,66,store,Active,717.78,0.0,0.0,0.0,717.78,hour,24.8023,18.8,actual,466.28,1184.06
+757006,24' TA Flatbed,24' TA Flatbed & Slide,29,29,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2541.4,geotab,1406.16,3349.65
+757010,24' TA Flatbed,24' TA Flatbed & Slide,25,25,same site,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3177.1,geotab,1757.89,3701.38
+757013,24' TA Flatbed,24' TA Flatbed & Slide,72,72,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1488.8,geotab,823.75,2767.24
+757001,24' TA Flatbed,24' TA Flatbed & Slide,24,24,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2781.3,geotab,1538.89,3482.38
+757008,24' TA Flatbed,24' TA Flatbed & Slide,49,49,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2905.5,geotab,1607.61,3551.1
+757011,24' TA Flatbed,24' TA Flatbed & Slide,71,71,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2376.7,geotab,1315.03,3258.52
+757016,24' TA Flatbed,24' TA Flatbed & Slide,98,98,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,554.3,geotab,306.69,2250.18
+699021,20' Slide Flatbed,20' Slide Flatbed,39,39,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,3502.7,geotab,1997.94,2991.05
+699022,20' Slide Flatbed,20' Slide Flatbed,113,113,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,3247.9,geotab,1852.6,2845.71
+696008,20' Slide Flatbed,20' Slide Flatbed,34,34,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,3135.4,geotab,1788.43,2781.54
+696009,20' Slide Flatbed,20' Slide Flatbed,34,34,store,Active,889.81,41.3,26.0,36.0,993.11,mile,0.5704,1580.1,geotab,901.29,1894.4
+758001,24' TA Flatbed,24' TA Flatbed & Slide,38,38,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,3265.9,geotab,1807.02,3750.51
+758007,24' TA Flatbed,24' TA Flatbed & Slide,34,34,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2919.8,geotab,1615.53,3559.02
+758008,24' TA Flatbed,24' TA Flatbed & Slide,10,10,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,1862.2,geotab,1030.36,2973.85
+758009,24' TA Flatbed,24' TA Flatbed & Slide,58,58,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2949.0,geotab,1631.68,3575.17
+758002,24' TA Flatbed,24' TA Flatbed & Slide,57,57,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2607.9,geotab,1442.95,3386.44
+758003,24' TA Flatbed,24' TA Flatbed & Slide,34,34,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2877.6,geotab,1592.18,3535.67
+758004,24' TA Flatbed,24' TA Flatbed & Slide,17,17,same store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2698.0,geotab,1492.8,3436.29
+751003,24' TA Flatbed,24' TA Flatbed & Slide,86,86,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2599.2,geotab,1438.14,3381.63
+758010,24' TA Flatbed,24' TA Flatbed & Slide,61,61,store,Active,1807.38,74.11,26.0,36.0,1943.49,mile,0.5533,2494.8,geotab,1380.37,3323.86
+380038,6K Yard Forklift,6K Yard Forklift,20,20,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,70.2,actual,492.46,946.32
+381079,8K Yard Forklift,8K Yard Forklift,61,61,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,16.2,estimate (unit lifetime average (DVIR (no accepted reading since 10/24))),143.42,750.57
+383104,6K Yard Forklift,6K Yard Forklift,74,74,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,78.0,actual,547.18,1001.04
+386010,6K Yard Forklift,6K Yard Forklift,35,35,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,89.3,actual,626.45,1080.31
+386006,6K Yard Forklift,6K Yard Forklift,18,18,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,132.7,actual,930.9,1384.76
+384071,8K Yard Forklift,8K Yard Forklift,28,28,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,60.0,actual,531.17,1138.32
+444001,Scissor Lift,Scissor Lift,730,730,store,Active,159.0,0.0,0.0,0.0,159.0,,493.51,,flat monthly,493.51,652.51
+384022,8K Yard Forklift,8K Yard Forklift,55,55,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,36.8,actual,325.78,932.93
+381033,6K Yard Forklift,6K Yard Forklift,103,103,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,67.0,actual,470.01,923.87
+383071,6K Yard Forklift,6K Yard Forklift,49,49,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,97.4,actual,683.27,1137.13
+384095,8K Yard Forklift,8K Yard Forklift,109,109,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,52.7,actual,466.54,1073.69
+383043,6K Yard Forklift,6K Yard Forklift,25,25,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,90.4,actual,634.17,1088.03
+382083,6K Yard Forklift,6K Yard Forklift,85,85,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,53.8,estimate (unit lifetime average (DVIR)),377.41,831.27
+380057,6K Yard Forklift,6K Yard Forklift,82,82,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,69.1,estimate (unit lifetime average (DVIR (no accepted reading since 10/24))),484.74,938.6
+378013,6K Yard Forklift,6K Yard Forklift,111,111,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,104.2,actual,730.97,1184.83
+485009,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+381014,6K Yard Forklift,6K Yard Forklift,111,111,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,115.9,actual,813.05,1266.91
+386026,6K Yard Forklift,6K Yard Forklift,67,67,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,76.2,actual,534.55,988.41
+384084,8K Yard Forklift,8K Yard Forklift,69,69,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,46.8,actual,414.31,1021.46
+380020,6K Yard Forklift,6K Yard Forklift,1,1,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,124.5,actual,873.38,1327.24
+380036,6K Yard Forklift,6K Yard Forklift,19,19,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,99.0,actual,694.49,1148.35
+386021,6K Yard Forklift,6K Yard Forklift,60,60,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,114.8,actual,805.33,1259.19
+377002,6K Yard Forklift,6K Yard Forklift,13,13,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,16.8,actual,117.85,571.71
+386023,6K Yard Forklift,6K Yard Forklift,63,63,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,66.6,actual,467.21,921.07
+384080,8K Yard Forklift,8K Yard Forklift,35,35,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,64.7,actual,572.78,1179.93
+384023,8K Yard Forklift,8K Yard Forklift,69,69,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,38.7,actual,342.6,949.75
+381015,6K Yard Forklift,6K Yard Forklift,114,114,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,69.0,actual,484.04,937.9
+381084,8K Yard Forklift,8K Yard Forklift,74,74,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,6.5,actual,57.54,664.69
+383088,6K Yard Forklift,6K Yard Forklift,57,57,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,60.2,actual,422.31,876.17
+382069,6K Yard Forklift,6K Yard Forklift,17,17,same store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,87.6,actual,614.52,1068.38
+383020,6K Yard Forklift,6K Yard Forklift,55,55,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,49.6,actual,347.95,801.81
+383069,6K Yard Forklift,6K Yard Forklift,47,47,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,96.0,estimate (unit lifetime average (DVIR (no accepted reading since 11/14))),673.45,1127.31
+384104,10K Yard Forklift,10K Yard Forklift,114,114,store,Active,664.08,0.0,0.0,0.0,664.08,hour,10.1546,63.8,actual,647.86,1311.94
+383055,6K Yard Forklift,6K Yard Forklift,34,34,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,138.9,actual,974.4,1428.26
+384039,8K Yard Forklift,8K Yard Forklift,83,83,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,42.7,estimate (unit lifetime average (DVIR)),378.01,985.16
+384038,8K Yard Forklift,8K Yard Forklift,101,101,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,55.6,actual,492.22,1099.37
+383062,6K Yard Forklift,6K Yard Forklift,39,39,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,106.0,actual,743.6,1197.46
+384072,8K Yard Forklift,8K Yard Forklift,97,97,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,29.7,actual,262.93,870.08
+383017,6K Yard Forklift,6K Yard Forklift,119,119,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,108.5,actual,761.14,1215.0
+386011,6K Yard Forklift,6K Yard Forklift,35,35,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,88.7,actual,622.24,1076.1
+384098,8K Yard Forklift,8K Yard Forklift,41,41,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,56.5,actual,500.18,1107.33
+380028,6K Yard Forklift,6K Yard Forklift,12,12,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,115.0,actual,806.74,1260.6
+384006,8K Yard Forklift,8K Yard Forklift,19,19,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,65.0,actual,575.43,1182.58
+380066,6K Yard Forklift,6K Yard Forklift,100,100,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,86.7,actual,608.21,1062.07
+384092,8K Yard Forklift,8K Yard Forklift,47,47,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,89.6,estimate (unit lifetime average (DVIR (no accepted reading since 11/14))),793.21,1400.36
+382051,6K Yard Forklift,6K Yard Forklift,86,86,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,68.5,actual,480.53,934.39
+383009,6K Yard Forklift,6K Yard Forklift,60,60,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,105.8,actual,742.2,1196.06
+383014,6K Yard Forklift,6K Yard Forklift,84,84,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,67.1,actual,470.71,924.57
+379001,6K Yard Forklift,6K Yard Forklift,75,75,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,86.1,actual,604.0,1057.86
+381027,6K Yard Forklift,6K Yard Forklift,118,118,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,27.9,actual,195.72,649.58
+386007,6K Yard Forklift,6K Yard Forklift,25,25,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,108.2,actual,759.03,1212.89
+384076,8K Yard Forklift,8K Yard Forklift,67,67,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,81.8,actual,724.16,1331.31
+384014,8K Yard Forklift,8K Yard Forklift,44,44,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,64.9,actual,574.55,1181.7
+382073,6K Yard Forklift,6K Yard Forklift,37,37,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,83.7,actual,587.16,1041.02
+381047,8K Yard Forklift,8K Yard Forklift,38,38,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,48.8,actual,432.02,1039.17
+380068,6K Yard Forklift,6K Yard Forklift,103,103,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,69.0,actual,484.04,937.9
+383021,Reach Truck,Reach Truck,17,17,store,Active,816.31,0.0,0.0,0.0,816.31,,223.32,,flat monthly,223.32,1039.63
+380016,8K Yard Forklift,8K Yard Forklift,103,103,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,11.0,actual,97.38,704.53
+381017,6K Yard Forklift,6K Yard Forklift,1,1,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,68.7,actual,481.94,935.8
+380062,6K Yard Forklift,6K Yard Forklift,96,96,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,57.8,actual,405.47,859.33
+384015,8K Yard Forklift,8K Yard Forklift,50,50,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,46.8,actual,414.31,1021.46
+482003,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+381040,8K Yard Forklift,8K Yard Forklift,8,8,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,65.7,actual,581.63,1188.78
+384032,8K Yard Forklift,8K Yard Forklift,91,91,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,54.6,actual,483.36,1090.51
+482026,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+382043,6K Yard Forklift,6K Yard Forklift,40,40,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,54.8,actual,384.43,838.29
+382049,6K Yard Forklift,6K Yard Forklift,83,83,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,90.7,estimate (unit lifetime average (DVIR)),636.27,1090.13
+386037,6K Yard Forklift,6K Yard Forklift,115,115,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,85.5,actual,599.79,1053.65
+383070,6K Yard Forklift,6K Yard Forklift,47,47,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,97.0,estimate (unit lifetime average (DVIR (no accepted reading since 11/14))),680.46,1134.32
+381051,8K Yard Forklift,8K Yard Forklift,121,121,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,15.7,actual,138.99,746.14
+383115,6K Yard Forklift,6K Yard Forklift,111,111,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,117.1,actual,821.47,1275.33
+380042,6K Yard Forklift,6K Yard Forklift,33,33,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,96.0,actual,673.45,1127.31
+382060,8K Yard Forklift,8K Yard Forklift,36,36,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,18.1,actual,160.24,767.39
+384043,8K Yard Forklift,8K Yard Forklift,70,70,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,64.7,actual,572.78,1179.93
+378016,6K Yard Forklift,6K Yard Forklift,61,61,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,31.1,estimate (unit lifetime average (DVIR (no accepted reading since 10/24))),218.17,672.03
+381016,8K Yard Forklift,8K Yard Forklift,117,117,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,93.7,actual,829.51,1436.66
+380025,6K Yard Forklift,6K Yard Forklift,8,8,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,75.2,actual,527.54,981.4
+386020,6K Yard Forklift,6K Yard Forklift,60,60,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,117.6,actual,824.98,1278.84
+384088,8K Yard Forklift,8K Yard Forklift,32,32,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,51.1,actual,452.38,1059.53
+381036,6K Yard Forklift,6K Yard Forklift,117,117,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,7.0,actual,49.11,502.97
+383013,6K Yard Forklift,6K Yard Forklift,117,117,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,107.2,actual,752.02,1205.88
+380010,8K Yard Forklift,8K Yard Forklift,43,43,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,72.7,actual,643.6,1250.75
+381021,6K Yard Forklift,6K Yard Forklift,10,10,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,66.5,actual,466.5,920.36
+485003,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+384063,8K Yard Forklift,8K Yard Forklift,112,112,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,74.6,actual,660.42,1267.57
+386032,6K Yard Forklift,6K Yard Forklift,97,97,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,105.0,actual,736.59,1190.45
+386012,6K Yard Forklift,6K Yard Forklift,38,38,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,81.9,actual,574.54,1028.4
+382071,6K Yard Forklift,6K Yard Forklift,44,44,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,97.2,actual,681.87,1135.73
+384099,8K Yard Forklift,8K Yard Forklift,41,41,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,56.8,actual,502.84,1109.99
+383113,6K Yard Forklift,6K Yard Forklift,101,101,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,89.7,actual,629.25,1083.11
+380015,8K Yard Forklift,8K Yard Forklift,12,12,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,73.4,actual,649.8,1256.95
+380037,6K Yard Forklift,6K Yard Forklift,19,19,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,61.0,actual,427.92,881.78
+382048,6K Yard Forklift,6K Yard Forklift,82,82,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,34.0,estimate (unit lifetime average (DVIR (no accepted reading since 10/31))),238.51,692.37
+382052,6K Yard Forklift,6K Yard Forklift,97,97,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,77.4,actual,542.97,996.83
+443133,Scissor Lift,Scissor Lift,730,730,store,Active,159.0,0.0,0.0,0.0,159.0,,493.51,,flat monthly,493.51,652.51
+381074,8K Yard Forklift,8K Yard Forklift,114,114,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,18.4,actual,162.89,770.04
+380054,6K Yard Forklift,6K Yard Forklift,57,57,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,48.7,actual,341.64,795.5
+381003,6K Yard Forklift,6K Yard Forklift,117,117,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,73.7,actual,517.01,970.87
+381038,8K Yard Forklift,8K Yard Forklift,36,36,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,10.3,actual,91.18,698.33
+384097,8K Yard Forklift,8K Yard Forklift,111,111,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,106.5,actual,942.82,1549.97
+383016,6K Yard Forklift,6K Yard Forklift,119,119,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,74.1,actual,519.82,973.68
+383090,6K Yard Forklift,6K Yard Forklift,62,62,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,109.1,actual,765.35,1219.21
+382080,6K Yard Forklift,6K Yard Forklift,10,10,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,85.8,actual,601.9,1055.76
+384030,8K Yard Forklift,8K Yard Forklift,88,88,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,90.8,actual,803.83,1410.98
+381078,8K Yard Forklift,8K Yard Forklift,58,58,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,12.7,actual,112.43,719.58
+380050,6K Yard Forklift,6K Yard Forklift,47,47,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,85.7,estimate (unit lifetime average (DVIR (no accepted reading since 11/05))),601.19,1055.05
+386015,6K Yard Forklift,6K Yard Forklift,41,41,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,77.0,actual,540.16,994.02
+381076,8K Yard Forklift,8K Yard Forklift,96,96,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,7.7,actual,68.17,675.32
+386016,6K Yard Forklift,6K Yard Forklift,53,53,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,68.7,actual,481.94,935.8
+384029,8K Yard Forklift,8K Yard Forklift,88,88,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,93.5,actual,827.74,1434.89
+383056,6K Yard Forklift,6K Yard Forklift,34,34,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,133.3,actual,935.11,1388.97
+382015,8K Yard Forklift,8K Yard Forklift,16,16,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,134.0,actual,1186.28,1793.43
+384049,8K Yard Forklift,8K Yard Forklift,43,43,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,82.7,actual,732.13,1339.28
+382039,6K Yard Forklift,6K Yard Forklift,28,28,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,137.0,actual,961.07,1414.93
+384017,8K Yard Forklift,8K Yard Forklift,70,70,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,50.1,actual,443.53,1050.68
+382045,6K Yard Forklift,6K Yard Forklift,19,19,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,71.0,actual,498.07,951.93
+380071,6K Yard Forklift,6K Yard Forklift,112,112,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,90.5,actual,634.87,1088.73
+383092,6K Yard Forklift,6K Yard Forklift,62,62,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,73.8,actual,517.71,971.57
+383085,6K Yard Forklift,6K Yard Forklift,55,55,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,75.6,actual,530.34,984.2
+380017,8K Yard Forklift,8K Yard Forklift,33,33,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,26.6,actual,235.48,842.63
+383081,6K Yard Forklift,6K Yard Forklift,120,120,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,102.1,actual,716.24,1170.1
+384021,8K Yard Forklift,8K Yard Forklift,40,40,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,23.8,actual,210.7,817.85
+382068,6K Yard Forklift,6K Yard Forklift,20,20,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,65.0,actual,455.98,909.84
+382074,6K Yard Forklift,6K Yard Forklift,58,58,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,79.3,actual,556.3,1010.16
+384094,8K Yard Forklift,8K Yard Forklift,109,109,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,58.7,actual,519.66,1126.81
+380009,8K Yard Forklift,8K Yard Forklift,67,67,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,105.5,actual,933.97,1541.12
+382075,6K Yard Forklift,6K Yard Forklift,61,61,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,82.5,estimate (unit lifetime average (DVIR (no accepted reading since 10/24))),578.75,1032.61
+383041,6K Yard Forklift,6K Yard Forklift,19,19,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,80.0,actual,561.21,1015.07
+381004,6K Yard Forklift,6K Yard Forklift,11,11,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,83.0,actual,582.25,1036.11
+384053,8K Yard Forklift,8K Yard Forklift,13,13,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,70.5,actual,624.12,1231.27
+382050,6K Yard Forklift,6K Yard Forklift,29,29,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,94.7,actual,664.33,1118.19
+378007,6K Yard Forklift,6K Yard Forklift,52,52,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,100.2,estimate (unit lifetime average (New meter + estimated old-meter hours)),702.91,1156.77
+386017,6K Yard Forklift,6K Yard Forklift,55,55,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,85.6,actual,600.49,1054.35
+386004,6K Yard Forklift,6K Yard Forklift,121,121,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,83.0,actual,582.25,1036.11
+380022,6K Yard Forklift,6K Yard Forklift,1,1,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,103.5,actual,726.06,1179.92
+382040,6K Yard Forklift,6K Yard Forklift,30,30,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,86.5,actual,606.81,1060.67
+379011,6K Yard Forklift,6K Yard Forklift,116,116,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,93.4,actual,655.21,1109.07
+384005,8K Yard Forklift,8K Yard Forklift,35,35,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,76.7,actual,679.01,1286.16
+381048,8K Yard Forklift,8K Yard Forklift,1,1,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,74.8,actual,662.19,1269.34
+381071,8K Yard Forklift,8K Yard Forklift,39,39,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,116.2,"estimate (Still active (user, 11/30/2026) but not in the hours workbook; DVIR readings 11/10-11/21 (3,792.7 -> 3,835.3) prorated to 30 days. Prorated forklift hours ran ~12% above validated hours in November.)",1028.7,1635.85
+380046,6K Yard Forklift,6K Yard Forklift,34,34,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,64.5,actual,452.47,906.33
+383093,6K Yard Forklift,6K Yard Forklift,62,62,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,73.4,actual,514.91,968.77
+384093,8K Yard Forklift,8K Yard Forklift,113,113,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,70.3,actual,622.35,1229.5
+482021,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+383117,6K Yard Forklift,6K Yard Forklift,114,114,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,90.9,actual,637.67,1091.53
+382016,10K Yard Forklift,10K Yard Forklift,1,1,store,Active,664.08,0.0,0.0,0.0,664.08,hour,10.1546,36.9,actual,374.7,1038.78
+382082,6K Yard Forklift,6K Yard Forklift,3,3,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,83.9,actual,588.57,1042.43
+382012,6K Yard Forklift,6K Yard Forklift,111,111,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,144.2,actual,1011.58,1465.44
+383029,6K Yard Forklift,6K Yard Forklift,6,6,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,77.3,actual,542.27,996.13
+381085,8K Yard Forklift,8K Yard Forklift,115,115,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,3.5,actual,30.98,638.13
+384061,8K Yard Forklift,8K Yard Forklift,74,74,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,64.0,actual,566.58,1173.73
+386029,6K Yard Forklift,6K Yard Forklift,89,89,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,141.4,actual,991.94,1445.8
+383037,6K Yard Forklift,6K Yard Forklift,16,16,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,97.0,actual,680.46,1134.32
+382070,6K Yard Forklift,6K Yard Forklift,38,38,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,96.3,actual,675.55,1129.41
+384082,8K Yard Forklift,8K Yard Forklift,60,60,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,33.3,actual,294.8,901.95
+383012,6K Yard Forklift,6K Yard Forklift,91,91,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,114.1,actual,800.42,1254.28
+383027,6K Yard Forklift,6K Yard Forklift,4,4,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,121.0,actual,848.83,1302.69
+381011,6K Yard Forklift,6K Yard Forklift,98,98,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,62.5,actual,438.44,892.3
+386034,6K Yard Forklift,6K Yard Forklift,98,98,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,85.9,actual,602.6,1056.46
+384083,8K Yard Forklift,8K Yard Forklift,18,18,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,107.0,actual,947.25,1554.4
+381041,8K Yard Forklift,8K Yard Forklift,10,10,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,32.6,actual,288.6,895.75
+382100,6K Yard Forklift,6K Yard Forklift,118,118,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,45.5,actual,319.19,773.05
+384060,8K Yard Forklift,8K Yard Forklift,66,66,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,58.1,actual,514.35,1121.5
+381019,6K Yard Forklift,6K Yard Forklift,27,27,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,76.5,actual,536.66,990.52
+384077,8K Yard Forklift,8K Yard Forklift,29,29,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,78.4,actual,694.06,1301.21
+381031,6K Yard Forklift,6K Yard Forklift,98,98,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,48.4,actual,339.53,793.39
+384091,8K Yard Forklift,8K Yard Forklift,113,113,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,69.1,actual,611.73,1218.88
+382078,6K Yard Forklift,6K Yard Forklift,35,35,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,83.8,actual,587.87,1041.73
+384085,8K Yard Forklift,8K Yard Forklift,16,16,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,92.0,actual,814.46,1421.61
+383032,6K Yard Forklift,6K Yard Forklift,7,7,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,107.4,actual,753.42,1207.28
+384089,8K Yard Forklift,8K Yard Forklift,52,52,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,73.1,estimate (unit lifetime average (DVIR (no accepted reading since 10/08))),647.14,1254.29
+380070,6K Yard Forklift,6K Yard Forklift,108,108,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,97.5,actual,683.97,1137.83
+386002,6K Yard Forklift,6K Yard Forklift,121,121,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,66.0,actual,463.0,916.86
+235010,6K Yard Forklift,6K Yard Forklift,900,900,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,0.0,"no usage expected (Tractor that sits at the airport (900 Corporate); no hour billing (user, 11/30/2026))",0.0,453.86
+384102,10K Yard Forklift,10K Yard Forklift,17,17,store,Active,664.08,0.0,0.0,0.0,664.08,hour,10.1546,78.8,estimate (unit lifetime average (DVIR)),800.18,1464.26
+482027,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+382067,6K Yard Forklift,6K Yard Forklift,17,17,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,96.9,actual,679.76,1133.62
+381094,6K Yard Forklift,6K Yard Forklift,116,116,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,101.5,estimate (unit lifetime average (DVIR)),712.03,1165.89
+383110,6K Yard Forklift,6K Yard Forklift,91,91,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,116.1,actual,814.45,1268.31
+379002,6K Yard Forklift,6K Yard Forklift,36,36,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,112.8,actual,791.3,1245.16
+378001,6K Yard Forklift,6K Yard Forklift,6,6,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,61.6,actual,432.13,885.99
+384001,8K Yard Forklift,8K Yard Forklift,70,70,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,66.9,actual,592.25,1199.4
+383011,6K Yard Forklift,6K Yard Forklift,6,6,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,55.6,actual,390.04,843.9
+384036,8K Yard Forklift,8K Yard Forklift,29,29,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,77.0,actual,681.67,1288.82
+383063,6K Yard Forklift,6K Yard Forklift,39,39,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,137.3,actual,963.17,1417.03
+381087,8K Yard Forklift,8K Yard Forklift,113,113,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,11.7,actual,103.58,710.73
+383098,6K Yard Forklift,6K Yard Forklift,69,69,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,68.9,actual,483.34,937.2
+379006,6K Yard Forklift,6K Yard Forklift,87,87,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,65.9,estimate (unit lifetime average (DVIR)),462.3,916.16
+382011,6K Yard Forklift,6K Yard Forklift,112,112,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,102.0,estimate (unit lifetime average (DVIR)),715.54,1169.4
+383077,6K Yard Forklift,6K Yard Forklift,50,50,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,119.8,actual,840.41,1294.27
+384020,8K Yard Forklift,8K Yard Forklift,66,66,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,48.4,actual,428.48,1035.63
+383094,6K Yard Forklift,6K Yard Forklift,66,66,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,82.5,actual,578.75,1032.61
+383034,6K Yard Forklift,6K Yard Forklift,10,10,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,109.9,actual,770.96,1224.82
+379012,6K Yard Forklift,6K Yard Forklift,116,116,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,94.7,actual,664.33,1118.19
+485002,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+386008,6K Yard Forklift,6K Yard Forklift,32,32,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,111.4,actual,781.48,1235.34
+383042,6K Yard Forklift,6K Yard Forklift,24,24,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,112.0,actual,785.69,1239.55
+384037,8K Yard Forklift,8K Yard Forklift,100,100,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,50.1,actual,443.53,1050.68
+384070,8K Yard Forklift,8K Yard Forklift,27,27,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,45.6,actual,403.69,1010.84
+380067,6K Yard Forklift,6K Yard Forklift,100,100,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,86.6,actual,607.51,1061.37
+380059,6K Yard Forklift,6K Yard Forklift,84,84,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,54.7,actual,383.73,837.59
+379004,6K Yard Forklift,6K Yard Forklift,115,115,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,33.3,actual,233.6,687.46
+382057,6K Yard Forklift,6K Yard Forklift,15,15,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,70.1,actual,491.76,945.62
+382061,8K Yard Forklift,8K Yard Forklift,18,18,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,42.7,actual,378.01,985.16
+379005,6K Yard Forklift,6K Yard Forklift,83,83,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,77.4,estimate (unit lifetime average (DVIR)),542.97,996.83
+386001,6K Yard Forklift,6K Yard Forklift,121,121,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,70.9,actual,497.37,951.23
+383010,6K Yard Forklift,6K Yard Forklift,75,75,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,87.9,estimate (unit lifetime average (Pre-DVIR reading (no usable DVIR hours))),616.63,1070.49
+384040,8K Yard Forklift,8K Yard Forklift,109,109,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,58.0,actual,513.46,1120.61
+380027,6K Yard Forklift,6K Yard Forklift,12,12,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,111.1,actual,779.38,1233.24
+384064,8K Yard Forklift,8K Yard Forklift,7,7,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,56.6,actual,501.07,1108.22
+454730,Pup Trailer,Pup Trailer,42,42,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+380060,6K Yard Forklift,6K Yard Forklift,88,88,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,48.4,actual,339.53,793.39
+380030,6K Yard Forklift,6K Yard Forklift,15,15,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,69.0,actual,484.04,937.9
+383073,6K Yard Forklift,6K Yard Forklift,49,49,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,69.7,actual,488.95,942.81
+383068,6K Yard Forklift,6K Yard Forklift,44,44,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,89.0,actual,624.34,1078.2
+382014,6K Yard Forklift,6K Yard Forklift,25,25,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,77.1,estimate (unit lifetime average (Confirmed maintenance-invoice reading)),540.86,994.72
+384056,8K Yard Forklift,8K Yard Forklift,3,3,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,83.2,actual,736.55,1343.7
+383087,6K Yard Forklift,6K Yard Forklift,57,57,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,59.4,actual,416.7,870.56
+383057,6K Yard Forklift,6K Yard Forklift,34,34,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,144.1,actual,1010.88,1464.74
+383015,6K Yard Forklift,6K Yard Forklift,119,119,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,81.5,actual,571.73,1025.59
+383078,6K Yard Forklift,6K Yard Forklift,52,52,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,109.5,estimate (unit lifetime average (DVIR (no accepted reading since 10/08))),768.15,1222.01
+384046,8K Yard Forklift,8K Yard Forklift,49,49,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,57.6,actual,509.92,1117.07
+381081,8K Yard Forklift,8K Yard Forklift,71,71,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,23.2,estimate (unit lifetime average (DVIR (no accepted reading since 10/02))),205.38,812.53
+383048,6K Yard Forklift,6K Yard Forklift,30,30,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,87.6,actual,614.52,1068.38
+383030,6K Yard Forklift,6K Yard Forklift,120,120,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,95.9,actual,672.75,1126.61
+380072,6K Yard Forklift,6K Yard Forklift,112,112,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,95.3,actual,668.54,1122.4
+383061,6K Yard Forklift,6K Yard Forklift,39,39,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,163.5,actual,1146.97,1600.83
+380061,6K Yard Forklift,6K Yard Forklift,91,91,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,98.1,actual,688.18,1142.04
+383112,6K Yard Forklift,6K Yard Forklift,98,98,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,80.1,actual,561.91,1015.77
+383109,6K Yard Forklift,6K Yard Forklift,87,87,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,51.2,actual,359.17,813.03
+383046,6K Yard Forklift,6K Yard Forklift,27,27,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,64.7,actual,453.88,907.74
+381061,8K Yard Forklift,8K Yard Forklift,4,4,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,18.2,actual,161.12,768.27
+383051,6K Yard Forklift,6K Yard Forklift,32,32,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,74.8,actual,524.73,978.59
+382047,6K Yard Forklift,6K Yard Forklift,72,72,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,64.4,estimate (unit lifetime average (DVIR)),451.77,905.63
+383008,6K Yard Forklift,6K Yard Forklift,44,44,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,76.8,actual,538.76,992.62
+383036,6K Yard Forklift,6K Yard Forklift,13,13,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,60.9,actual,427.22,881.08
+378032,6K Yard Forklift,6K Yard Forklift,115,115,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,55.4,actual,388.64,842.5
+386005,6K Yard Forklift,6K Yard Forklift,11,11,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,97.7,actual,685.38,1139.24
+382084,6K Yard Forklift,6K Yard Forklift,24,24,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,100.6,actual,705.72,1159.58
+380040,6K Yard Forklift,6K Yard Forklift,32,32,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,70.1,actual,491.76,945.62
+379013,8K Yard Forklift,8K Yard Forklift,116,116,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,79.8,actual,706.45,1313.6
+381018,6K Yard Forklift,6K Yard Forklift,19,19,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,63.1,actual,442.65,896.51
+386014,6K Yard Forklift,6K Yard Forklift,41,41,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,89.6,estimate (unit lifetime average (DVIR)),628.55,1082.41
+383047,6K Yard Forklift,6K Yard Forklift,28,28,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,93.5,actual,655.91,1109.77
+382019,6K Yard Forklift,6K Yard Forklift,34,34,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,42.9,actual,300.95,754.81
+380048,6K Yard Forklift,6K Yard Forklift,39,39,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,119.3,actual,836.9,1290.76
+380073,6K Yard Forklift,6K Yard Forklift,112,112,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,78.3,actual,549.28,1003.14
+383053,6K Yard Forklift,6K Yard Forklift,34,34,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,148.2,actual,1039.64,1493.5
+383065,6K Yard Forklift,6K Yard Forklift,42,42,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,50.0,actual,350.75,804.61
+384027,8K Yard Forklift,8K Yard Forklift,85,85,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,11.1,actual,98.27,705.42
+386022,6K Yard Forklift,6K Yard Forklift,63,63,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,89.3,actual,626.45,1080.31
+381028,6K Yard Forklift,6K Yard Forklift,24,24,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,78.8,actual,552.79,1006.65
+383058,6K Yard Forklift,6K Yard Forklift,35,35,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,67.2,actual,471.41,925.27
+380013,8K Yard Forklift,8K Yard Forklift,17,17,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,66.8,actual,591.37,1198.52
+382081,6K Yard Forklift,6K Yard Forklift,40,40,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,31.0,actual,217.47,671.33
+384051,8K Yard Forklift,8K Yard Forklift,13,13,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,88.2,actual,780.82,1387.97
+381039,8K Yard Forklift,8K Yard Forklift,6,6,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,2.6,actual,23.02,630.17
+382102,6K Yard Forklift,6K Yard Forklift,117,117,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,87.0,actual,610.31,1064.17
+485001,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+382044,6K Yard Forklift,6K Yard Forklift,44,44,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,92.6,actual,649.6,1103.46
+383101,6K Yard Forklift,6K Yard Forklift,70,70,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,108.1,actual,758.33,1212.19
+384058,8K Yard Forklift,8K Yard Forklift,69,69,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,35.5,actual,314.27,921.42
+381034,6K Yard Forklift,6K Yard Forklift,116,116,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,73.1,actual,512.8,966.66
+378011,6K Yard Forklift,6K Yard Forklift,71,71,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,81.9,actual,574.54,1028.4
+378034,6K Yard Forklift,6K Yard Forklift,55,55,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,5.8,actual,40.69,494.55
+383107,6K Yard Forklift,6K Yard Forklift,83,83,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,109.8,estimate (unit lifetime average (DVIR)),770.26,1224.12
+383096,6K Yard Forklift,6K Yard Forklift,19,19,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,74.0,actual,519.12,972.98
+383038,6K Yard Forklift,6K Yard Forklift,16,16,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,143.3,actual,1005.26,1459.12
+383099,6K Yard Forklift,6K Yard Forklift,69,69,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,72.8,actual,510.7,964.56
+383039,6K Yard Forklift,6K Yard Forklift,18,18,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,140.3,actual,984.22,1438.08
+384067,8K Yard Forklift,8K Yard Forklift,1,1,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,90.1,estimate (unit lifetime average (DVIR)),797.64,1404.79
+382018,6K Yard Forklift,6K Yard Forklift,18,18,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,64.0,actual,448.97,902.83
+384050,8K Yard Forklift,8K Yard Forklift,89,89,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,47.3,actual,418.74,1025.89
+383106,6K Yard Forklift,6K Yard Forklift,74,74,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,83.3,actual,584.36,1038.22
+384062,8K Yard Forklift,8K Yard Forklift,57,57,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,28.3,actual,250.53,857.68
+384028,8K Yard Forklift,8K Yard Forklift,62,62,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,32.2,actual,285.06,892.21
+383075,6K Yard Forklift,6K Yard Forklift,50,50,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,130.3,estimate (unit lifetime average (DVIR)),914.07,1367.93
+378014,6K Yard Forklift,6K Yard Forklift,8,8,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,88.1,actual,618.03,1071.89
+380024,6K Yard Forklift,6K Yard Forklift,8,8,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,98.1,actual,688.18,1142.04
+381072,8K Yard Forklift,8K Yard Forklift,35,35,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,40.4,estimate (unit lifetime average (DVIR (no accepted reading since 11/06))),357.65,964.8
+383060,6K Yard Forklift,6K Yard Forklift,39,39,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,109.2,actual,766.05,1219.91
+381009,6K Yard Forklift,6K Yard Forklift,42,42,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,44.0,actual,308.66,762.52
+383103,6K Yard Forklift,6K Yard Forklift,74,74,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,91.2,actual,639.78,1093.64
+383054,6K Yard Forklift,6K Yard Forklift,34,34,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,103.4,actual,725.36,1179.22
+383108,6K Yard Forklift,6K Yard Forklift,86,86,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,74.6,actual,523.33,977.19
+386018,6K Yard Forklift,6K Yard Forklift,57,57,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,67.5,actual,473.52,927.38
+383028,6K Yard Forklift,6K Yard Forklift,4,4,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,113.7,actual,797.62,1251.48
+381012,6K Yard Forklift,6K Yard Forklift,93,93,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,99.6,actual,698.7,1152.56
+384055,8K Yard Forklift,8K Yard Forklift,96,96,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,56.9,actual,503.72,1110.87
+384065,8K Yard Forklift,8K Yard Forklift,10,10,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,66.8,actual,591.37,1198.52
+382072,6K Yard Forklift,6K Yard Forklift,101,101,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,72.1,actual,505.79,959.65
+378015,6K Yard Forklift,6K Yard Forklift,52,52,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,106.5,estimate (unit lifetime average (DVIR (no accepted reading since 10/08))),747.11,1200.97
+384018,8K Yard Forklift,8K Yard Forklift,63,63,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,3.5,actual,30.98,638.13
+384081,8K Yard Forklift,8K Yard Forklift,118,118,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,33.7,actual,298.34,905.49
+482018,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+386039,8K Yard Forklift,8K Yard Forklift,24,24,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,92.9,actual,822.43,1429.58
+384106,3K Yard Forklift,3K Yard Forklift,113,113,store,Active,290.37,0.0,0.0,0.0,290.37,hour,7.7387,2.3,actual,17.8,308.17
+383080,6K Yard Forklift,6K Yard Forklift,53,53,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,72.3,actual,507.19,961.05
+381065,8K Yard Forklift,8K Yard Forklift,13,13,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,26.6,actual,235.48,842.63
+384019,8K Yard Forklift,8K Yard Forklift,20,20,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,97.1,actual,859.61,1466.76
+382038,6K Yard Forklift,6K Yard Forklift,28,28,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,93.0,actual,652.4,1106.26
+382036,6K Yard Forklift,6K Yard Forklift,3,3,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,34.7,actual,243.42,697.28
+383067,6K Yard Forklift,6K Yard Forklift,50,50,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,96.7,estimate (unit lifetime average (DVIR)),678.36,1132.22
+381082,8K Yard Forklift,8K Yard Forklift,72,72,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,69.6,estimate (unit lifetime average (DVIR)),616.15,1223.3
+383059,6K Yard Forklift,6K Yard Forklift,38,38,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,122.7,actual,860.75,1314.61
+384025,8K Yard Forklift,8K Yard Forklift,47,47,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,43.0,estimate (unit lifetime average (DVIR (no accepted reading since 11/14))),380.67,987.82
+383102,6K Yard Forklift,6K Yard Forklift,70,70,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,125.1,actual,877.59,1331.45
+380032,6K Yard Forklift,6K Yard Forklift,18,18,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,115.3,actual,808.84,1262.7
+382099,6K Yard Forklift,6K Yard Forklift,118,118,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,72.7,actual,510.0,963.86
+384075,8K Yard Forklift,8K Yard Forklift,38,38,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,106.9,actual,946.36,1553.51
+383050,6K Yard Forklift,6K Yard Forklift,30,30,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,84.9,actual,595.58,1049.44
+383114,6K Yard Forklift,6K Yard Forklift,11,11,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,91.3,actual,640.48,1094.34
+383031,6K Yard Forklift,6K Yard Forklift,6,6,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,75.3,actual,528.24,982.1
+382056,6K Yard Forklift,6K Yard Forklift,89,89,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,82.6,actual,579.45,1033.31
+386035,6K Yard Forklift,6K Yard Forklift,109,109,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,62.6,actual,439.15,893.01
+383079,6K Yard Forklift,6K Yard Forklift,120,120,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,111.9,actual,784.99,1238.85
+485007,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+384086,8K Yard Forklift,8K Yard Forklift,53,53,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,71.1,actual,629.43,1236.58
+382013,6K Yard Forklift,6K Yard Forklift,16,16,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,82.0,actual,575.24,1029.1
+383019,6K Yard Forklift,6K Yard Forklift,53,53,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,63.5,actual,445.46,899.32
+386027,6K Yard Forklift,6K Yard Forklift,71,71,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,72.7,actual,510.0,963.86
+383045,6K Yard Forklift,6K Yard Forklift,27,27,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,74.2,actual,520.52,974.38
+386036,6K Yard Forklift,6K Yard Forklift,113,113,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,56.6,actual,397.05,850.91
+384034,8K Yard Forklift,8K Yard Forklift,93,93,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,99.2,actual,878.2,1485.35
+384074,8K Yard Forklift,8K Yard Forklift,37,37,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,54.6,actual,483.36,1090.51
+383076,6K Yard Forklift,6K Yard Forklift,50,50,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,134.1,estimate (unit lifetime average (DVIR)),940.72,1394.58
+383066,6K Yard Forklift,6K Yard Forklift,43,43,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,79.7,actual,559.1,1012.96
+386025,6K Yard Forklift,6K Yard Forklift,67,67,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,79.3,actual,556.3,1010.16
+386019,6K Yard Forklift,6K Yard Forklift,57,57,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,75.1,actual,526.83,980.69
+383074,6K Yard Forklift,6K Yard Forklift,49,49,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,86.3,actual,605.4,1059.26
+381013,6K Yard Forklift,6K Yard Forklift,97,97,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,32.7,actual,229.39,683.25
+384048,8K Yard Forklift,8K Yard Forklift,86,86,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,49.6,actual,439.1,1046.25
+380045,6K Yard Forklift,6K Yard Forklift,34,34,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,142.1,actual,996.85,1450.71
+381008,6K Yard Forklift,6K Yard Forklift,43,43,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,131.6,actual,923.19,1377.05
+380051,6K Yard Forklift,6K Yard Forklift,39,39,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,97.8,actual,686.08,1139.94
+381032,6K Yard Forklift,6K Yard Forklift,101,101,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,67.7,actual,474.92,928.78
+384073,8K Yard Forklift,8K Yard Forklift,4,4,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,62.6,actual,554.19,1161.34
+382042,6K Yard Forklift,6K Yard Forklift,37,37,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,81.4,actual,571.03,1024.89
+384044,8K Yard Forklift,8K Yard Forklift,84,84,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,36.5,actual,323.13,930.28
+380064,6K Yard Forklift,6K Yard Forklift,98,98,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,60.1,actual,421.61,875.47
+381057,8K Yard Forklift,8K Yard Forklift,18,18,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,57.7,actual,510.81,1117.96
+383018,6K Yard Forklift,6K Yard Forklift,6,6,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,91.5,actual,641.88,1095.74
+384057,8K Yard Forklift,8K Yard Forklift,3,3,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,97.0,actual,858.72,1465.87
+383091,6K Yard Forklift,6K Yard Forklift,62,62,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,66.4,actual,465.8,919.66
+383118,6K Yard Forklift,6K Yard Forklift,115,115,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,74.5,actual,522.62,976.48
+383097,6K Yard Forklift,6K Yard Forklift,69,69,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,71.2,actual,499.48,953.34
+378008,6K Yard Forklift,6K Yard Forklift,57,57,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,44.5,actual,312.17,766.03
+381062,8K Yard Forklift,8K Yard Forklift,117,117,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,5.3,actual,46.92,654.07
+384024,8K Yard Forklift,8K Yard Forklift,49,49,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,51.3,actual,454.15,1061.3
+384090,8K Yard Forklift,8K Yard Forklift,41,41,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,53.4,actual,472.74,1079.89
+380026,6K Yard Forklift,6K Yard Forklift,11,11,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,104.2,actual,730.97,1184.83
+384031,8K Yard Forklift,8K Yard Forklift,90,90,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,33.8,actual,299.22,906.37
+383072,6K Yard Forklift,6K Yard Forklift,49,49,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,55.1,actual,386.53,840.39
+386009,6K Yard Forklift,6K Yard Forklift,33,33,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,87.0,actual,610.31,1064.17
+382059,8K Yard Forklift,8K Yard Forklift,15,15,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,34.9,actual,308.96,916.11
+378002,6K Yard Forklift,6K Yard Forklift,7,7,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,100.9,actual,707.82,1161.68
+378031,6K Yard Forklift,6K Yard Forklift,115,115,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,65.1,actual,456.68,910.54
+382079,6K Yard Forklift,6K Yard Forklift,62,62,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,59.8,actual,419.5,873.36
+383100,6K Yard Forklift,6K Yard Forklift,70,70,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,111.2,actual,780.08,1233.94
+384042,8K Yard Forklift,8K Yard Forklift,42,42,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,50.6,actual,447.95,1055.1
+382077,6K Yard Forklift,6K Yard Forklift,72,72,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,77.9,actual,546.48,1000.34
+386013,6K Yard Forklift,6K Yard Forklift,40,40,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,47.9,actual,336.02,789.88
+378006,6K Yard Forklift,6K Yard Forklift,43,43,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,91.8,actual,643.99,1097.85
+378018,6K Yard Forklift,6K Yard Forklift,63,63,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,55.0,actual,385.83,839.69
+383044,6K Yard Forklift,6K Yard Forklift,25,25,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,105.5,actual,740.09,1193.95
+384054,8K Yard Forklift,8K Yard Forklift,39,39,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,43.6,actual,385.98,993.13
+383040,6K Yard Forklift,6K Yard Forklift,19,19,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,99.0,actual,694.49,1148.35
+383033,6K Yard Forklift,6K Yard Forklift,8,8,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,109.1,actual,765.35,1219.21
+379010,6K Yard Forklift,6K Yard Forklift,61,61,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,80.8,estimate (unit lifetime average (DVIR (no accepted reading since 10/24))),566.82,1020.68
+383049,6K Yard Forklift,6K Yard Forklift,30,30,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,106.5,estimate (unit lifetime average (DVIR (no accepted reading since 11/03))),747.11,1200.97
+381035,6K Yard Forklift,6K Yard Forklift,30,30,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,122.9,actual,862.16,1316.02
+383082,6K Yard Forklift,6K Yard Forklift,55,55,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,79.4,actual,557.0,1010.86
+384026,8K Yard Forklift,8K Yard Forklift,17,17,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,78.6,actual,695.83,1302.98
+384047,8K Yard Forklift,8K Yard Forklift,34,34,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,17.9,actual,158.47,765.62
+383116,6K Yard Forklift,6K Yard Forklift,114,114,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,92.7,actual,650.3,1104.16
+382076,6K Yard Forklift,6K Yard Forklift,62,62,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,66.5,actual,466.5,920.36
+482001,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+382037,6K Yard Forklift,6K Yard Forklift,66,66,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,78.3,actual,549.28,1003.14
+386003,6K Yard Forklift,6K Yard Forklift,121,121,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,67.2,actual,471.41,925.27
+382046,6K Yard Forklift,6K Yard Forklift,70,70,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,92.1,actual,646.09,1099.95
+386033,6K Yard Forklift,6K Yard Forklift,97,97,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,76.7,actual,538.06,991.92
+381010,6K Yard Forklift,6K Yard Forklift,11,11,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,99.3,actual,696.6,1150.46
+386028,6K Yard Forklift,6K Yard Forklift,85,85,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,76.7,actual,538.06,991.92
+380014,8K Yard Forklift,8K Yard Forklift,112,112,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,33.8,actual,299.22,906.37
+382063,8K Yard Forklift,8K Yard Forklift,87,87,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,21.0,estimate (unit lifetime average (DVIR)),185.91,793.06
+383035,6K Yard Forklift,6K Yard Forklift,12,12,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,113.8,actual,798.32,1252.18
+384003,8K Yard Forklift,8K Yard Forklift,119,119,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,97.5,actual,863.15,1470.3
+383105,6K Yard Forklift,6K Yard Forklift,74,74,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,87.8,actual,615.93,1069.79
+382041,6K Yard Forklift,6K Yard Forklift,36,36,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,120.9,actual,848.13,1301.99
+382054,6K Yard Forklift,6K Yard Forklift,111,111,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,100.2,actual,702.91,1156.77
+386024,6K Yard Forklift,6K Yard Forklift,63,63,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,73.8,actual,517.71,971.57
+383083,6K Yard Forklift,6K Yard Forklift,55,55,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,91.6,actual,642.58,1096.44
+384002,8K Yard Forklift,8K Yard Forklift,113,113,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,67.9,actual,601.11,1208.26
+382053,6K Yard Forklift,6K Yard Forklift,70,70,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,42.4,actual,297.44,751.3
+381006,6K Yard Forklift,6K Yard Forklift,117,117,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,86.3,actual,605.4,1059.26
+383005,4K Yard Forklift,4K Yard Forklift,119,119,store,Active,321.31,0.0,0.0,0.0,321.31,hour,4.631,52.7,actual,244.05,565.36
+384066,8K Yard Forklift,8K Yard Forklift,16,16,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,66.0,actual,584.28,1191.43
+485010,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+379007,6K Yard Forklift,6K Yard Forklift,108,108,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,165.0,actual,1157.49,1611.35
+386031,6K Yard Forklift,6K Yard Forklift,93,93,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,128.0,actual,897.93,1351.79
+384079,8K Yard Forklift,8K Yard Forklift,11,11,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,71.0,actual,628.55,1235.7
+384068,8K Yard Forklift,8K Yard Forklift,25,25,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,85.5,actual,756.91,1364.06
+384007,8K Yard Forklift,8K Yard Forklift,120,120,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,97.3,actual,861.38,1468.53
+383064,6K Yard Forklift,6K Yard Forklift,39,39,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,141.4,actual,991.94,1445.8
+384045,8K Yard Forklift,8K Yard Forklift,82,82,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,65.1,estimate (unit lifetime average (DVIR)),576.32,1183.47
+384087,8K Yard Forklift,8K Yard Forklift,30,30,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,87.9,actual,778.16,1385.31
+383111,6K Yard Forklift,6K Yard Forklift,96,96,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,61.3,actual,430.03,883.89
+378004,6K Yard Forklift,6K Yard Forklift,20,20,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,43.8,actual,307.26,761.12
+384101,8K Yard Forklift,8K Yard Forklift,75,75,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,59.7,estimate (unit lifetime average (Pre-DVIR reading (no usable DVIR hours))),528.51,1135.66
+384016,8K Yard Forklift,8K Yard Forklift,30,30,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,81.6,actual,722.39,1329.54
+378019,6K Yard Forklift,6K Yard Forklift,53,53,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,48.1,actual,337.43,791.29
+382101,6K Yard Forklift,6K Yard Forklift,118,118,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,49.2,actual,345.14,799.0
+482024,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+380011,8K Yard Forklift,8K Yard Forklift,34,34,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,46.6,actual,412.54,1019.69
+383084,6K Yard Forklift,6K Yard Forklift,55,55,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,104.8,estimate (unit lifetime average (DVIR (no accepted reading since 11/13))),735.18,1189.04
+386030,6K Yard Forklift,6K Yard Forklift,90,90,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,78.8,actual,552.79,1006.65
+384035,8K Yard Forklift,8K Yard Forklift,98,98,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,43.6,actual,385.98,993.13
+384004,8K Yard Forklift,8K Yard Forklift,119,119,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,61.0,actual,540.02,1147.17
+383086,6K Yard Forklift,6K Yard Forklift,55,55,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,98.2,actual,688.88,1142.74
+383089,6K Yard Forklift,6K Yard Forklift,58,58,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,74.8,actual,524.73,978.59
+381059,8K Yard Forklift,8K Yard Forklift,108,108,store,Active,607.15,0.0,0.0,0.0,607.15,hour,8.8528,21.3,actual,188.56,795.71
+379008,6K Yard Forklift,6K Yard Forklift,113,113,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,65.4,actual,458.79,912.65
+383095,6K Yard Forklift,6K Yard Forklift,67,67,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,78.3,actual,549.28,1003.14
+215577,Pup Trailer,Pup Trailer,42,42,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44
+382098,6K Yard Forklift,6K Yard Forklift,118,118,store,Active,453.86,0.0,0.0,0.0,453.86,hour,7.0151,36.1,actual,253.25,707.11
+482002,Pup Trailer,Pup Trailer,75,75,store,Active,66.45,1.27,0.0,0.0,67.72,,118.72,,flat monthly,118.72,186.44

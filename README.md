@@ -80,3 +80,55 @@ When a newer Fexa Asset Spend export arrives before the CPM report is rebuilt, `
 ## Rolling 12-month maintenance
 
 Maintenance is set on a rolling 12 months (decided 11/18/2026); the annual rate is adjusted up or down on it instead of a quarterly review. `scripts/prior_spend.py` loads the prior Nov–Dec Fexa spend into `data/prior_spend.json`, and `build_data.py` adds it to the unit-month rates (forklifts, TMFLs, trailers, other equipment). Per-mile truck rates use `data/prior_miles.json` (`scripts/prior_miles.py`, Geotab Nov–Dec 2025); a prior month counts for a unit only when Geotab has its miles that month.
+
+## Monthly hours from HedronMX DVIR (forklifts, TMFLs)
+
+`scripts/dvir_hours.py` turns the daily HedronMX "DVIR Report - YYYY-MM-DD" emails (attachment `DVIR-REPORT-MASTER-YYYY-MM-DD.csv`, sent ~6:30 AM CT the next day to mccoysfleet@gmail.com) into monthly hours for hour-rated units.
+
+- `engineHours` is the hour-meter reading keyed at that day's inspection (0 = no inspection), so hours are a difference of readings.
+- **ingest** keeps every non-zero reading for hour-rated units in `data/dvir_readings.json` (unit → date → readings); nothing is dropped, so history is never lost.
+- **clean**: per unit, the longest chain of readings that never falls by more than 0.5 h and rises no faster than 20 h a day. This removes keying errors (extra digit, odometer or another unit's meter).
+- **month**: hours = last clean reading in the month − last clean reading before it. With no baseline (November 2026, the feed's first month) the in-month change is scaled to the full month (status `prorated`, needs ≥ 7 days between readings). Otherwise `no reading`.
+- Flags: meter did not move; hours above 3× the type's median (TMFLs with a meter above 8,000 h are probably the truck's engine hours).
+- Units match on unit number in `vehicleName`, then serial number. Rentals and units not on the roster are kept under `unmatched`.
+
+```
+python3 scripts/dvir_hours.py ingest DVIR-REPORT-MASTER-2026-11-*.csv
+python3 scripts/dvir_hours.py month 2026-11 --csv hours_2026-11.csv   # writes data/hours/2026-11.json
+```
+
+### Hours of record: the monthly hours workbook
+When the user supplies `mccoys_monthly_hours_2026_*.xlsx` (Store Forklifts / Distribution Forklifts / TMFLs; bold = DVIR actual, gray italic = lifetime-average estimate; TMFLs re-validated with a 4 h/day cap and invoice readings), it is the hours of record for the month:
+```
+python3 scripts/load_monthly_hours.py mccoys_monthly_hours_2026_1.xlsx 2026-11   # -> data/hours/2026-11.json (dvir_hours.py result kept as 2026-11.dvir.json)
+```
+November 2026: the workbook's forklift hours run ~12% below the parser's prorated figures (median ratio 0.88), because the workbook has a real October baseline and covers Thanksgiving week. The parser had to scale 11/2–11/21 to a full month.
+
+### Validated starting readings (anchors)
+`mccoys_avg_monthly_hours_by_asset_*.xlsx` (same three sheets) gives each unit's last validated meter reading ("Hours (last validated)", "Reading Date") and lifetime "Avg Hrs / Month":
+```
+python3 scripts/dvir_hours.py anchor mccoys_avg_monthly_hours_by_asset_nov2026.xlsx
+```
+Validated readings are stored under `anchors` in `data/dvir_readings.json`. The cleaning chain is forced through them, and on their date they replace that day's raw readings, so each month starts from the user's validated reading (December = last clean December reading − validated November reading). Lifetime averages are stored under `unit_avg` and given as the `estimate` for units with no reading in a month (TMFLs with no average: fleet average 18.3 h). `month` never overwrites a workbook-sourced `data/hours/YYYY-MM.json`; it writes `YYYY-MM.dvir.json` instead.
+
+## Billing roster from the Daily Fleet Asset Report
+`scripts/roster.py` reads Fexa's "Daily Fleet Asset Report" and decides who each unit bills to. Rule (user, 11/30/2026): when Asset Location differs from Store Name, the unit bills to the Asset Location, which is resolved as a code ("764 Region 4" → 764), "Region N" (→ 76N), another store's name, or a known spelling variant. Units out at a vendor or job site (EA Construction, Superior Trailers, JRS Road Service, etc.) stay on their Store Number. Confirmed exceptions are in `KEEP`. Unknown locations are flagged `unresolved`.
+```
+python3 scripts/roster.py Daily_Fleet_Asset_Report.xlsx --csv roster_changes.csv   # -> data/roster.json
+```
+
+## Monthly miles from Geotab
+`scripts/geotab_miles.py` reads the Geotab "Asset Utilization Report" (sheet Report, header row 12; Distance driven = miles, Odometer). Rows with no VIN are dropped. Units match on VIN = Asset Serial Number on `data/roster.json`, then on the unit number in Asset. Rows not on the roster (rentals, For Sale, OOS Risk units off the asset list) are ignored and listed. Road units on the roster with no row or 0 miles are recorded at 0 (fixed charge only). A report that doesn't cover the whole month (To must be the 1st of the next month) is flagged `partial`; miles are not scaled.
+```
+python3 scripts/geotab_miles.py Default_Asset_Utilization_Report_*.xlsx 2026-11   # -> data/miles/2026-11.json
+```
+
+## Monthly run (Phase 3)
+`scripts/monthly_run.py` bills the month just ended (run on the 1st). Fixed charges are locked for 2027 (`data/rates_2027_locked.json`, from the Rates by Type sheet). Maintenance rates are recomputed on the rolling 12 that ends with the billed month, using the build's rules: spend ÷ usage for units at flat-rate locations, months without usage left out, flat monthly maintenance for trailers etc., pickups/cars locked, the 24' Conveyor held, and the 16' Van Body borrowing the 24' Van Body rate. History in `data/history/YYYY-MM/` is never overwritten (sample months can be re-run with `--replace-sample`). 2026 Jan–Oct old-program billing is seeded by `seed`.
+```
+python3 scripts/monthly_run.py seed                                   # once
+python3 scripts/rolling12_spend.py "Rolling 12 Asset Spend Data.xls" 2026-12-01
+python3 scripts/geotab_miles.py Default_Asset_Utilization_Report_*.xlsx 2026-11
+python3 scripts/monthly_run.py 2026-11 --sample --xlsx Fleet_Flat_Rate_2026-11_Sample.xlsx
+```
+The run stops if the Geotab report doesn't cover the whole month (`--allow-partial` overrides) and lists hour units billed on estimates.

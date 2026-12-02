@@ -58,6 +58,27 @@ th.nosort{cursor:default}
 td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace}
 th.num{font-family:inherit}
 tr.total td{font-weight:600;background:#faf9f6;border-top:2px solid var(--line)}
+th.caretcol,td.caretcell{width:22px;padding-left:4px!important;padding-right:0!important}
+button.caret{border:0;background:none;cursor:pointer;font-size:11px;line-height:1;padding:2px 4px;color:var(--muted,#777);transition:transform .15s}
+button.caret.open{transform:rotate(90deg);color:inherit}
+tr.detail>td{background:#fbfaf7;padding:8px 10px 12px!important}
+tr.child td{background:#fbfaf7;font-size:12px;padding-top:3px!important;padding-bottom:3px!important;color:#444}
+tr.child td:nth-child(2){padding-left:22px!important}
+tr.child:hover td{background:#f5f2ea}
+tr.child.ctype td{background:#f1efe8;font-weight:600;color:#222;border-top:1px solid var(--line)}
+tr.child.casset td:nth-child(2){padding-left:34px!important}
+tr.child.cdmg td{color:var(--bad)}
+tr.detail:hover td{background:#fbfaf7}
+.dwrap{display:flex;gap:32px;align-items:flex-start;position:sticky;left:12px;width:max-content;max-width:calc(100vw - 120px)}
+.dfacts{font-size:12px;line-height:1.7;min-width:220px}
+.dfacts b{font-weight:600}
+table.dtab{border-collapse:collapse;font-size:12px;width:auto!important;min-width:0!important;background:#fff;border:1px solid var(--line)}
+table.dtab th,table.dtab td{padding:4px 14px!important;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;position:static!important;color:inherit;opacity:1}
+table.dtab th{background:#f4f2ec!important;font-weight:600}
+table.dtab th:first-child,table.dtab td:first-child{text-align:left}
+table.dtab tr.dsub td{font-weight:600;border-top:1px solid var(--line);background:#faf9f6}
+table.dtab tr.dgrand td{font-weight:700;border-top:2px solid var(--line);background:#f4f2ec}
+.dnote{position:sticky;left:12px;width:max-content;max-width:calc(100vw - 120px);margin-top:8px}
 tr.excl td{color:var(--ex)}
 tr.flagged td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 tbody tr:hover td{background:#fbfaf7}
@@ -121,8 +142,10 @@ textarea.in{font:12px/1.4 "IBM Plex Mono",monospace;width:100%;min-height:90px;p
   <section class="view" id="v-summary">
     <div class="kpis" id="kpis"></div>
     <div class="toolbar">
+      <label class="small">View <select class="in" id="sumView" style="min-width:250px"></select></label>
       <input type="search" id="sumSearch" placeholder="Search store…">
-      <label><input type="checkbox" id="sumShowEx"> Show excluded locations (indicative only)</label>
+      <label id="sumShowExWrap"><input type="checkbox" id="sumShowEx"> Show excluded locations (indicative only)</label>
+      <span class="muted small" id="sumNote"></span>
     </div>
     <div class="tablewrap"><table id="sumTable"></table></div>
   </section>
@@ -157,17 +180,17 @@ textarea.in{font:12px/1.4 "IBM Plex Mono",monospace;width:100%;min-height:90px;p
   <!-- BACKTEST -->
   <section class="view" id="v-backtest">
     <div class="panel" style="margin-bottom:12px">
-      <h2>Back-test: the 2027 rates applied to Jan–Oct 2026 usage vs. what 2026 billed</h2>
-      <p class="help" style="margin:0">Each unit is billed for the months it was in service at its current store: the asset-type fixed charge (base + buffer + registration + GPS + Lytx) plus maintenance at the type's $/mile or $/hour × that month's actual miles or hours (pickups $0.14, cars $0.09). Months with no telematics or hour reading use the unit's own average month. Trailers, carts, sweeper, reach truck and scissor lifts pay the flat monthly maintenance. Jan–Aug forklift/TMFL hours are estimates. Old = what the 2026 monthly flat-rate files billed (Jan–Oct). Accounting's allocation JEs and actual expense (through September) are at the bottom. Fuel is outside both.</p>
+      <h2>Back-test: the 2027 rates applied to <span class="btRange">Jan–Oct</span> 2026 usage vs. what 2026 billed</h2>
+      <p class="help" style="margin:0">Each unit is billed for the months it was in service at its current store: the asset-type fixed charge (base + registration + GPS + Lytx) plus maintenance at the type's $/mile or $/hour × that month's actual miles or hours (pickups $0.14, cars $0.09). Months with no telematics or hour reading use the unit's own average month. Trailers, carts, sweeper, reach truck and scissor lifts pay the flat monthly maintenance. Jan–Aug forklift/TMFL hours are estimates. Old = what the 2026 monthly flat-rate files billed (Jan–Oct). Accounting's allocation JEs and actual expense (through September) are at the bottom. Fuel is outside both.</p>
     </div>
     <div class="kpis" id="btKpis"></div>
     <div class="panel"><h2>By month: new rates vs. what 2026 billed</h2><p class="help">Old = the monthly flat-rate files sent to accounting: base flat rate by asset class, $0.42 per store mile, and $36 per Lytx camera. Damages and the excluded sites (450 Millworks was billed Jan–Aug) are shown but left out of the comparison. New rates cover every flat-rate location, including regions and offices.</p><div class="tablewrap" style="max-height:none"><table id="btMonth"></table></div></div>
-    <div class="panel"><h2>By asset type, Jan–Oct</h2><p class="help">Old base is billed by asset. The $0.42/mile and camera fees were billed by store, so they are estimated for each unit here: $0.42 × the unit's Geotab miles, and $36 for each month a road unit was billed. Totals tie to the billed amounts within a few percent (see the miles check).</p><div class="tablewrap"><table id="btType"></table></div></div>
+    <div class="panel"><h2>By asset type, <span class="btRange">Jan–Oct</span></h2><p class="help">Old base is billed by asset. The $0.42/mile and camera fees were billed by store, so they are estimated for each unit here: $0.42 × the unit's Geotab miles, and $36 for each month a road unit was billed. Totals tie to the billed amounts within a few percent (see the miles check).</p><div class="tablewrap"><table id="btType"></table></div></div>
     <div class="panel"><h2>Miles check: billed vs. Geotab</h2><p class="help">Miles billed at $0.42 against Geotab miles for mile-rated units at the same locations. Geotab miles follow each unit's current store, so a unit that moved during the year shifts miles between stores, but totals are comparable.</p><div class="tablewrap" style="max-height:none"><table id="btMiles"></table></div></div>
     <div class="panel"><h2>By store</h2><p class="help">"New, 2026 billing location" puts each unit's new charge where 2026 billed it. Units billed to a region department (761–768) are charged to that region even when the asset file shows them at a store, because their expense goes to the region. The accounting columns are the Jan–Sep allocation JEs and actual expense.</p>
       <div class="toolbar"><input type="search" id="btSearch" placeholder="Search store or asset…"><span class="muted small" id="btNote"></span></div>
       <div class="tablewrap"><table id="btStore"></table></div></div>
-    <div class="panel"><h2>By asset, Jan–Oct</h2><p class="help muted small" id="btAssetNote"></p><div class="tablewrap"><table id="btAsset"></table></div></div>
+    <div class="panel"><h2>By asset, <span class="btRange">Jan–Oct</span></h2><p class="help muted small" id="btAssetNote"></p><div class="tablewrap"><table id="btAsset"></table></div></div>
     <div class="panel"><h2>Against accounting, Jan–Sep</h2><p class="help">The 84 stores in accounting's allocation: new rates vs. the allocation JEs and actual expense (depreciation + supplier invoices).</p><div class="kpis" id="btKpis2" style="margin:0"></div></div>
   </section>
 
@@ -223,14 +246,14 @@ textarea.in{font:12px/1.4 "IBM Plex Mono",monospace;width:100%;min-height:90px;p
       <h2>How the rate is calculated</h2>
       <div class="formula">Delivered cost   = equipment cost with tax (Asset Original Value, or override) + aftermarket
 Residual value   = delivered cost × residual %
-Base rate        = PMT(funding rate ÷ 12, life months, −delivered cost, residual value, 1)   ← payment in advance, paid down to residual
-Buffer           = buffer % × delivered cost ÷ 12   (0.40% for 2027, covers discrepancies; replaces ad valorem, which is not a vehicle expense)
+Payment          = PMT(funding rate ÷ 12, life months, −delivered cost, residual value, 1)   ← payment in advance, paid down to residual
+Base             = PMT + buffer % × delivered cost ÷ 12   (0.40% for 2027, covers discrepancies; shown as part of base)
 Registration     = class registration % × delivered cost ÷ 12
 GPS / Lytx       = flat monthly fee where the class is a road unit
 Maintenance      = type maint. $/mile or $/hour × type avg monthly miles or hours per unit  (Fexa, rolling 12 months Nov 2025–Oct 2026)
                    types with no miles/hours (trailers, carts, sweeper, reach truck): Fexa maintenance ÷ active unit-months
                    fixed class amount only where a type has no Fexa history
-Individual rate  = base + buffer + registration + GPS + Lytx + fixed maint.
+Individual rate  = base + registration + GPS + Lytx + fixed maint.   (base includes the buffer)
 Asset-type rate  = simple average of the individual rates of that type's priced units at charge locations
 Monthly charge   = asset-type rate · Annual = monthly × 12</div>
     </div>
@@ -309,7 +332,7 @@ Monthly charge   = asset-type rate · Annual = monthly × 12</div>
 <script>
 const RAW = __ASSETS__;
 const MAINT = __MAINT__;
-const USAGE = __USAGE__;        // Jan–Oct 2026 miles/hours by unit (CPM analysis)
+const USAGE = __USAGE__;        // 2026 miles/hours by unit: Jan–Oct from the CPM analysis, later months from the monthly run's Geotab miles and hours of record
 const ACCT = __ACCT__;          // accounting: old flat-rate allocation by store/month + actual expense YTD
 const OLD = __OLD__;            // 2026 monthly flat-rate files: base / $0.42 mileage / camera / damages by store, base by asset
 const COST_EST = __COSTEST__;   // placeholder costs for assets missing Asset Original Value
@@ -537,7 +560,9 @@ function compute(){
     const age = monthsBetween(a.orig);
     if(a.physStore) flags.push(["Billed elsewhere","info",`Located at store ${a.physStore} ${a.physName||""} (${a.location||"asset location"}); charged to ${a.store} ${a.storeName}, where its expense goes.`]);
     if(age!=null && life && age>life) flags.push(["Past life","info",`In service ${age} months vs ${life}-month life; full rate still applies.`]);
-    return {...a, costEstimated: !!est, replaced, planned:!!a.planned, rtype, cls, cost, costOverridden: ov!=null, am, delivered, resid, residPct, life, base, adval, reg, gps, lytx, maint, variable:0, age, flags, loaner, counted,
+    // the buffer is folded into base everywhere it is shown (user, 12/2/2026): base = PMT + buffer, adval kept at 0
+    const baseIncl = base==null ? null : base + (adval||0);
+    return {...a, costEstimated: !!est, replaced, planned:!!a.planned, rtype, cls, cost, costOverridden: ov!=null, am, delivered, resid, residPct, life, base: baseIncl, pmt: base, bufferAmt: adval, adval: 0, reg, gps, lytx, maint, variable:0, age, flags, loaner, counted,
             excluded:isExcluded(a.store), isVar:false};
   });
   // store variable
@@ -562,6 +587,7 @@ function compute(){
       unpriced: all.filter(r=>r.indMonthly==null).length,
       delivered: avg("delivered"), min: pop.length?Math.min(...pop.map(r=>r.indMonthly)):null, max: pop.length?Math.max(...pop.map(r=>r.indMonthly)):null};
     COMP.forEach(k=>{ o[k] = pop.length ? avg(k) : (k==="gps"||k==="lytx"||k==="maint" ? (all[0]?all[0][k]:0) : null); });
+    if(pop.length) o.base = Math.round((avg("pmt") + avg("bufferAmt"))*100)/100;   // payment and buffer rounded as before, so locked type rates hold to the cent
     o.rate = COMP.reduce((x,k)=>x+(o[k]||0),0);
     o.isVar = false; o.um = UM[t];
     TYPE[t]=o;
@@ -676,17 +702,34 @@ async function initDb(){
 
 /* ---------- table helper ---------- */
 const sortState = {};
+const openRows = {};   // tableId -> Set of expanded row keys (kept across re-renders)
 function renderTable(tableId, cols, rows, opts={}){
   const st = sortState[tableId] || (sortState[tableId]={k:opts.sortKey||null, d:opts.sortDir||1});
   let data = rows.slice();
   if(st.k){ const c=cols.find(c=>c.k===st.k); const get=c&&c.sv?c.sv:(r=>r[st.k]);
     data.sort((a,b)=>{const x=get(a),y=get(b); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1;
       return (typeof x==="number"&&typeof y==="number"? x-y : (st.k==="store"?storeSort(x,y):String(x).localeCompare(String(y))))*st.d;}); }
-  const head = "<thead><tr>"+cols.map(c=>`<th class="${c.num?"num":""} ${c.nosort?"nosort":""}" data-k="${c.k}">${c.h}${st.k===c.k?(st.d>0?" ▲":" ▼"):""}</th>`).join("")+"</tr></thead>";
+  const det = opts.detail, kids = opts.children, keyOf = opts.key || (r=>r.asset);
+  const openSet = (det||kids) ? (openRows[tableId] || (openRows[tableId] = new Set())) : null;
+  const head = "<thead><tr>"+((det||kids)?'<th class="nosort caretcol"></th>':"")+cols.map(c=>`<th class="${c.num?"num":""} ${c.nosort?"nosort":""}" data-k="${c.k}">${c.h}${st.k===c.k?(st.d>0?" ▲":" ▼"):""}</th>`).join("")+"</tr></thead>";
   const limit = opts.limit||100000;
-  const body = data.slice(0,limit).map(r=>`<tr class="${opts.rowClass?opts.rowClass(r):""}">`+cols.map(c=>`<td class="${c.num?"num":""}">${c.f?c.f(r):esc(r[c.k])}</td>`).join("")+"</tr>").join("");
-  const foot = opts.total ? `<tr class="total">${cols.map(c=>`<td class="${c.num?"num":""}">${opts.total[c.k]??""}</td>`).join("")}</tr>` : "";
+  const shown = data.slice(0,limit), byKey = {};
+  const cell = (c, r, child) => { const f = child ? (c.cf!==undefined ? c.cf : c.f) : c.f; return f ? (f? f(r):"") : esc(r[c.k]); };
+  const body = shown.map(r=>{ const k = (det||kids) ? String(keyOf(r)) : null; if(det||kids) byKey[k]=r; const open = (det||kids) && openSet.has(k);
+    const ch = kids ? kids(r) : null;
+    return `<tr class="${opts.rowClass?opts.rowClass(r):""}">`
+      +((det||kids)?`<td class="caretcell">${(det||(ch&&ch.length))?`<button class="caret${open?" open":""}" data-key="${esc(k)}" aria-expanded="${open}" title="${kids?"Show assets":"Show charges"}">▶</button>`:""}</td>`:"")
+      +cols.map(c=>`<td class="${c.num?"num":""}">${cell(c,r,false)}</td>`).join("")+"</tr>"
+      +(det?`<tr class="detail"${open?"":" hidden"}><td></td><td colspan="${cols.length}">${open?det(r):""}</td></tr>`:"")
+      +(ch?ch.map(x=>`<tr class="child ${opts.childClass?opts.childClass(x):""}" data-parent="${esc(k)}"${open?"":" hidden"}><td></td>${cols.map(c=>`<td class="${c.num?"num":""}">${cell(c,x,true)}</td>`).join("")}</tr>`).join(""):""); }).join("");
+  const foot = opts.total ? `<tr class="total">${(det||kids)?"<td></td>":""}${cols.map(c=>`<td class="${c.num?"num":""}">${opts.total[c.k]??""}</td>`).join("")}</tr>` : "";
   const t=$(tableId); t.innerHTML = head+"<tbody>"+body+foot+"</tbody>";
+  if(det||kids) t.querySelectorAll("button.caret").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.key, open=!openSet.has(k);
+    if(open) openSet.add(k); else openSet.delete(k);
+    if(det){ const tr=b.closest("tr").nextElementSibling; if(open) tr.lastElementChild.innerHTML = det(byKey[k]); tr.hidden=!open; }
+    if(kids){ let tr=b.closest("tr").nextElementSibling; while(tr && tr.classList.contains("child")){ tr.hidden=!open; tr=tr.nextElementSibling; } }
+    b.classList.toggle("open", open); b.setAttribute("aria-expanded", open); });
   t.querySelectorAll("th:not(.nosort)").forEach(th=>th.onclick=()=>{ const k=th.dataset.k; if(st.k===k) st.d*=-1; else {st.k=k; st.d=1;} opts.rerender?opts.rerender():renderAll(); });
   return data.length;
 }
@@ -699,7 +742,73 @@ function renderBanner(){
   if(false) b.push(`<div class="banner warn"><b>${noMiles} charge store(s) have trucks or tractors but no miles.</b> Variable R&amp;M is $0 for them until miles are entered on <a href="#miles">Miles</a>.</div>`);
   $("globalBanner").innerHTML=b.join("");
 }
+const BILLING = __BILLING__;
+const curMonth = () => { if($("sumView") && !$("sumView").options.length) fillSumView(); const v = $("sumView") && $("sumView").value; return v && v!=="rate" ? BILLING.months.find(m=>m.ym===v) : null; };
+function fillSumView(){
+  const sel=$("sumView"); if(sel.options.length) return;
+  sel.innerHTML = BILLING.months.slice().reverse().map(m=>`<option value="${m.ym}">${m.label}${m.status==="sample"?" – test run (not billed)":""}</option>`).join("")
+    + `<option value="rate">${S.year} rate card (budget at average use)</option>`;
+  const latest = BILLING.months.map(m=>m.ym).sort().pop();       // always open on the most current month
+  sel.value = latest || "rate";
+}
+const useTxt = (u, per) => u==null ? "" : per==="mile" ? `${fmt(u,0)} mi` : `${fmt(u,1)} hrs`;
+const rateTxt = (r, per) => per ? `$${fmt(r, per==="mile"?4:2)}/${per==="mile"?"mi":"hr"}` : "flat";
+function monthStores(M){
+  const st = {};
+  const get = k => st[k] || (st[k] = {store:k, name:BILLING.names[k]||STORE_NAMES[k]||"", units:0, base:0, reg:0, gps:0, lytx:0, maint:0, damages:0, total:0, usage:0, assets:[], dmg:[]});
+  M.units.forEach(u=>{ const [unit,template,rtype,loc,per,rate,usage,basis,base,reg,gps,lytx,maint,total]=u; const o=get(loc);
+    o.units++; o.base+=base; o.reg+=reg; o.gps+=gps; o.lytx+=lytx; o.maint+=maint; o.total+=total;
+    o.assets.push({kind:"asset", unit, template, rtype, per, rate, usage, basis, base, reg, gps, lytx, maint, total}); });
+  M.damages.forEach(([loc,unit,desc,amt])=>{ const o=get(loc); o.damages+=amt; o.total+=amt; o.dmg.push({kind:"dmg", unit, desc, damages:amt, total:amt}); });
+  return Object.values(st);
+}
+function monthChildren(o){
+  const out=[], by={};
+  o.assets.forEach(a=>(by[a.rtype]=by[a.rtype]||[]).push(a));
+  Object.keys(by).sort().forEach(t=>{ const as=by[t].sort((a,b)=>String(a.unit).localeCompare(String(b.unit)));
+    const sum=k=>as.reduce((x,a)=>x+(a[k]||0),0), per=as[0].per;
+    out.push({kind:"type", rtype:t, count:as.length, per, rate:as[0].rate, usage:per?sum("usage"):null,
+      base:sum("base"), reg:sum("reg"), gps:sum("gps"), lytx:sum("lytx"), maint:sum("maint"), total:sum("total")});
+    as.forEach(a=>out.push(a)); });
+  o.dmg.forEach(d=>out.push(d));
+  return out;
+}
+const MSUMCOLS = [
+  {k:"store",h:"Store",cf:r=>r.kind==="type"?"":esc(r.unit)},
+  {k:"name",h:"Name",cf:r=>r.kind==="type"?esc(r.rtype):r.kind==="dmg"?`Damage: ${esc(r.desc)}`:esc(r.template)},
+  {k:"units",h:"Units",num:1,f:r=>fmt(r.units,0),cf:r=>r.kind==="type"?fmt(r.count,0):""},
+  {k:"usage",h:"Miles / Hours",num:1,f:r=>"",sv:r=>null,cf:r=>r.kind==="dmg"?"":(r.per?useTxt(r.usage,r.per)+(r.kind==="asset"&&r.per==="mile"&&!r.usage?' <span class="pill" title="No Geotab miles this month: fixed charge only">0 mi</span>':""):'<span class="muted">—</span>')},
+  {k:"rate",h:"Maint. rate",num:1,f:r=>"",sv:r=>null,cf:r=>r.kind==="dmg"?"":(r.per?rateTxt(r.rate,r.per):`${money(r.kind==="type"?r.maint/r.count:r.maint)}/mo`)},
+  {k:"base",h:"Base",num:1,f:r=>money(r.base),cf:r=>r.kind==="dmg"?"":money(r.base)},
+  {k:"reg",h:"Registration",num:1,f:r=>money(r.reg),cf:r=>r.kind==="dmg"?"":money(r.reg)},
+  {k:"gps",h:"GPS",num:1,f:r=>money(r.gps),cf:r=>r.kind==="dmg"?"":money(r.gps)},
+  {k:"lytx",h:"Lytx",num:1,f:r=>money(r.lytx),cf:r=>r.kind==="dmg"?"":money(r.lytx)},
+  {k:"maint",h:"Maintenance",num:1,f:r=>money(r.maint),cf:r=>r.kind==="dmg"?"":money(r.maint)},
+  {k:"damages",h:"Damages",num:1,f:r=>r.damages?money(r.damages):'<span class="muted">—</span>',cf:r=>r.kind==="dmg"?money(r.damages):""},
+  {k:"total",h:"Total charge",num:1,f:r=>`<b>${money(r.total)}</b>`,cf:r=>money(r.total)}
+];
+function renderMonthSummary(M){
+  const q=$("sumSearch").value.trim().toLowerCase();
+  let rows = monthStores(M).filter(s=>!q || s.store.toLowerCase().includes(q) || (s.name||"").toLowerCase().includes(q));
+  const tot={store:"Total", name: q?"filtered stores":""};
+  ["units","base","reg","gps","lytx","maint","damages","total"].forEach(k=>{const v=rows.reduce((t,r)=>t+(r[k]||0),0); tot[k]= k==="units"?fmt(v,0):money(v);});
+  renderTable("sumTable", MSUMCOLS, rows, {sortKey:"store", total:tot, rerender:renderSummary, key:r=>r.store, children:monthChildren,
+    childClass:x=>x.kind==="type"?"ctype":x.kind==="dmg"?"cdmg":"casset"});
+  $("sumNote").textContent = `Maintenance at ${M.window?M.window[0]+" to "+M.window[1]:""} rates × each unit's own miles/hours for the month; trailers, reach truck and scissor lifts pay a flat monthly amount. Fuel is billed separately.`;
+}
 function renderKpis(){
+  const M = curMonth();
+  if(M){
+    const st = monthStores(M), tot = k=>st.reduce((t,s)=>t+s[k],0), fl = tot("total")-tot("damages");
+    $("kpis").innerHTML = [
+      [`Total charge, ${M.label}`, money(tot("total"),0), M.status==="sample"?"Test run – not billed":"Billed"],
+      ["Flat rate", money(fl,0), `${fmt(M.units.length,0)} assets · ${st.length} locations`],
+      ["Damages", money(tot("damages"),0), `${M.damages.length} event${M.damages.length===1?"":"s"} over $2,500`],
+      ["Miles", fmt(M.units.reduce((t,u)=>t+(u[4]==="mile"?u[6]||0:0),0),0), "Geotab, mile-rated units"],
+      ["Hours", fmt(M.units.reduce((t,u)=>t+(u[4]==="hour"?u[6]||0:0),0),0), "Forklifts and TMFLs"]
+    ].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join("");
+    return;
+  }
   const ch = CALC.stores.filter(s=>!s.excluded);
   const rows = CALC.rows.filter(r=>!r.excluded && r.counted);
   const m = ch.reduce((t,s)=>t+s.monthly,0);
@@ -714,25 +823,35 @@ function renderKpis(){
   ].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join("");
 }
 const SUMCOLS = [
-  {k:"store",h:"Store"},{k:"name",h:"Name"},
-  {k:"units",h:"Units",num:1,f:r=>fmt(r.units,0)},
+  {k:"store",h:"Store",cf:r=>esc(r.asset)},{k:"name",h:"Name",cf:r=>esc(r.template)},
+  {k:"units",h:"Units",num:1,f:r=>fmt(r.units,0),cf:null},
   {k:"base",h:"Base rate",num:1,f:r=>money(r.base)},
-  {k:"adval",h:"Buffer",num:1,f:r=>money(r.adval)},
   {k:"reg",h:"Registration",num:1,f:r=>money(r.reg)},
   {k:"gps",h:"GPS",num:1,f:r=>money(r.gps)},
   {k:"lytx",h:"Lytx",num:1,f:r=>money(r.lytx)},
   {k:"maint",h:"Maintenance",num:1,f:r=>money(r.maint)},
-  {k:"monthly",h:"Monthly rate",num:1,f:r=>`<b>${money(r.monthly)}</b>`},
+  {k:"monthly",h:"Monthly rate",num:1,f:r=>`<b>${money(r.monthly)}</b>`,cf:r=>money(r.monthly)},
   {k:"annual",h:"Annual",num:1,f:r=>money(r.annual,0)},
-  {k:"flagged",h:"Flags",f:r=>(r.excluded?'<span class="pill ex">Excluded</span> ':"")+(r.flagged?`<span class="pill bad">${r.flagged}</span>`:"")}
+  {k:"flagged",h:"Flags",f:r=>(r.excluded?'<span class="pill ex">Excluded</span> ':"")+(r.flagged?`<span class="pill bad">${r.flagged}</span>`:""),cf:flagPills}
 ];
+function storeAssets(st){
+  return CALC.rows.filter(r=>r.store===st.store && r.counted)
+    .sort((a,b)=>String(a.rtype).localeCompare(String(b.rtype)) || String(a.asset).localeCompare(String(b.asset)))
+    .map(r=>({...r, annual:r.monthly*12}));
+}
 function renderSummary(){
+  fillSumView();
+  const M = curMonth();
+  $("sumShowExWrap").style.display = M ? "none" : "";
+  if(M){ renderMonthSummary(M); return; }
+  $("sumNote").textContent = "Budget view: every unit of a type pays the type rate, with maintenance at the type's average monthly miles/hours.";
   const q=$("sumSearch").value.trim().toLowerCase(), showEx=$("sumShowEx").checked;
   let rows = CALC.stores.filter(s=>s.units>0 && (showEx||!s.excluded) && (!q || s.store.toLowerCase().includes(q) || (s.name||"").toLowerCase().includes(q)));
   const ch = rows.filter(r=>!r.excluded);
-  const tot={}; ["units","base","adval","reg","gps","lytx","maint","monthly","annual"].forEach(k=>{const v=ch.reduce((t,r)=>t+(r[k]||0),0); tot[k]= k==="units"?fmt(v,0):money(v,k==="annual"?0:2);});
+  const tot={}; ["units","base","reg","gps","lytx","maint","monthly","annual"].forEach(k=>{const v=ch.reduce((t,r)=>t+(r[k]||0),0); tot[k]= k==="units"?fmt(v,0):money(v,k==="annual"?0:2);});
   tot.store="Total"; tot.name = showEx?"charge stores only":"";
-  renderTable("sumTable", SUMCOLS, rows, {sortKey:"store", total:tot, rowClass:r=>r.excluded?"excl":"", rerender:renderSummary});
+  renderTable("sumTable", SUMCOLS, rows, {sortKey:"store", total:tot, rowClass:r=>r.excluded?"excl":"", rerender:renderSummary,
+    key:r=>r.store, children:storeAssets});
 }
 const ACOLS = [
   {k:"store",h:"Store"},{k:"asset",h:"Asset"},{k:"template",h:"Template"},{k:"rtype",h:"Rate type"},{k:"cls",h:"Class"},
@@ -761,7 +880,6 @@ function renderTypes(){
     {k:"n",h:"Units in avg.",num:1,f:t=>fmt(t.n,0)+(t.basis==="all"?' <span class="pill ex" title="No charge units; averaged over all locations">all locs</span>':"")+(t.unpriced?` <span class="pill warn" title="Units with no cost, charged the average">${t.unpriced} no cost</span>`:"")},
     {k:"delivered",h:"Avg delivered",num:1,f:t=>money(t.delivered,0)},
     {k:"base",h:"Base",num:1,f:t=>money(t.base)},
-    {k:"adval",h:"Buffer",num:1,f:t=>money(t.adval)},
     {k:"reg",h:"Reg.",num:1,f:t=>money(t.reg)},
     {k:"gps",h:"GPS",num:1,f:t=>money(t.gps)},
     {k:"lytx",h:"Lytx",num:1,f:t=>money(t.lytx)},
@@ -894,6 +1012,7 @@ function computeOld(M, byStore, byAsset, geo, stores){
 }
 const r2x = v=> v==null?null:Math.round(v*100)/100;
 function renderBacktest(){
+  document.querySelectorAll(".btRange").forEach(e=>e.textContent=`${USAGE.months[0]}–${USAGE.months[USAGE.months.length-1]}`);
   const B = computeBacktest(); CALC.BT = B;
   const th = B.thru, O = B.old, inAcct = B.stores.filter(s=>s.oldT!=null), L=B.M[B.M.length-1];
   const sum=(arr,k)=>arr.reduce((x,s)=>x+(s[k]||0),0), sa=a=>a.reduce((x,y)=>x+(y||0),0);
@@ -1014,11 +1133,34 @@ function filterAssets(){
   return CALC.rows.filter(r=>(sc==="all"||(sc==="charge"?!r.excluded:r.excluded)) && (!st||r.store===st) && (!cl||r.cls===cl) && (!fo||r.flagged)
     && (!q || [r.store,r.asset,r.template,r.cls,r.serial,r.mfr,r.storeName].join(" ").toLowerCase().includes(q)));
 }
+function assetDetail(r){
+  const T = CALC.TYPE[r.rtype] || {}, um = T.um, I = r.ind || {};
+  const m = v => v==null ? '<span class="muted">—</span>' : money(v);
+  const basis = um ? (um.meas==="unit-month" ? "Fexa average per unit-month"
+      : `$${um.meas==="mile"?um.rate.toFixed(3)+"/mi":um.rate.toFixed(2)+"/hr"} × ${fmt(um.mo,1)} ${um.meas==="mile"?"mi":"hr"}/mo (type average)`
+        +(um.locked?" · locked":"")+(um.borrowedFrom?` · ${esc(um.borrowedFrom)} rate`:"")) : "fixed class amount";
+  const line = (label, ind, chg) => `<tr><td>${label}</td><td>${m(ind)}</td><td>${m(chg)}</td></tr>`;
+  const facts = [
+    ["Cost w/ tax", r.cost==null?'<span class="pill bad">#N/A</span>':money(r.cost)+(r.costEstimated?' <span class="pill warn">est</span>':"")],
+    ["Aftermarket", r.am?money(r.am):"—"], ["Delivered cost", money(r.delivered)],
+    ["Life", r.life?`${fmt(r.life,0)} months`:"—"], ["Residual", r.resid==null?"—":`${fmt(r.residPct,0)}% · ${money(r.resid)}`],
+    ["Age", r.age==null?"—":`${fmt(r.age,0)} months`], ["Maintenance basis", basis],
+    ["Rate type", `${esc(r.rtype)}${T.units?` · ${fmt(T.units,0)} charge units`:""}`]];
+  return `<div class="dwrap"><div class="dfacts">${facts.map(f=>`<div><span class="muted">${f[0]}:</span> <b>${f[1]}</b></div>`).join("")}</div>
+  <table class="dtab"><thead><tr><th>Monthly charge</th><th>This unit</th><th>Charged (type rate)</th></tr></thead><tbody>
+    ${line("Base", I.base, r.base)}${line("Registration", I.reg, r.reg)}
+    ${line("GPS", I.gps, r.gps)}${line("Lytx", I.lytx, r.lytx)}${line("Maintenance", I.maint, r.maint)}
+    <tr class="dsub"><td>Rate</td><td>${m(r.indMonthly)}</td><td>${m(r.typeRate)}</td></tr>
+    ${r.variable?`<tr><td>Store variable (miles)</td><td></td><td>${money(r.variable)}</td></tr>`:""}
+    <tr class="dgrand"><td>Monthly charge</td><td></td><td>${money(r.monthly)}</td></tr>
+  </tbody></table></div>
+  <div class="muted small dnote">Every unit of a rate type pays the type rate (the simple average of its units' own rates at charge locations). "This unit" is the asset's own calculation, for reference.</div>`;
+}
 function renderAssets(){
   const rows = filterAssets();
   const tot={store:"Total",asset:fmt(rows.filter(r=>r.counted).length,0)+" units"};
   ["cost","am","delivered","typeRate","maint","monthly"].forEach(k=>tot[k]=money(rows.filter(r=>r.counted).reduce((t,r)=>t+(r[k]||0),0)));
-  const n = renderTable("aTable", ACOLS, rows, {sortKey:"store", total:tot, limit:2000,
+  const n = renderTable("aTable", ACOLS, rows, {sortKey:"store", total:tot, limit:2000, detail:assetDetail,
     rowClass:r=>(r.excluded?"excl ":"")+(r.flagged?"flagged":"")+(!r.counted?" excl":""), rerender:renderAssets});
   $("aCount").textContent = `${fmt(n,0)} assets`;
 }
@@ -1031,7 +1173,7 @@ function renderAssumptions(){
   const fields = [
     ["year","Rate year","",1],
     ["fundingRate","Funding rate (annual %)","e.g. 6.25 for 6.25%",0.01],
-    ["adValPct","Buffer (% of delivered cost, annual)","Covers discrepancies; applied to all assets",0.01],
+    ["adValPct","Buffer in base (% of delivered cost, annual)","Covers discrepancies; included in the base rate, not shown separately",0.01],
     ["gps","GPS ($/month)","Road units only",0.01],
     ["lytx","Lytx ($/month)","Road units only",0.01],
   ].filter(Boolean);
@@ -1193,6 +1335,7 @@ $("btSearch").addEventListener("input",renderBacktest);
 ["mMeas","mShowAll"].forEach(id=>$(id).addEventListener("input",renderMaint));
 ["tSearch","tClass","tShowEx"].forEach(id=>$(id).addEventListener("input",renderTypes));
 ["sumSearch","sumShowEx"].forEach(id=>$(id).addEventListener("input",renderSummary));
+$("sumView").addEventListener("change",()=>{ delete openRows.sumTable; delete sortState.sumTable; renderKpis(); renderSummary(); });
 ["aSearch","aStore","aClass","aScope","aFlagOnly"].forEach(id=>$(id).addEventListener("input",renderAssets));
 ["fType","fScope"].forEach(id=>$(id).addEventListener("input",renderFlags));
 $("adjSearch").addEventListener("input",renderAdjust);
@@ -1204,7 +1347,7 @@ $("btnExport").onclick = async ()=>{
   const wb = XLSX.utils.book_new();
   const r2=v=>v==null?null:Math.round(v*100)/100;
   const ch = CALC.stores.filter(s=>!s.excluded && s.units);
-  const sumRows = ch.map(s=>({"Store":s.store,"Store Name":s.name,"Units":s.units,"Base Rate":r2(s.base),"Buffer":r2(s.adval),"Registration":r2(s.reg),"GPS":r2(s.gps),"Lytx":r2(s.lytx),"Maintenance":r2(s.maint),"Monthly Rate":r2(s.monthly),"Annual Rate":r2(s.annual),"Flagged Assets":s.flagged}));
+  const sumRows = ch.map(s=>({"Store":s.store,"Store Name":s.name,"Units":s.units,"Base Rate":r2(s.base),"Registration":r2(s.reg),"GPS":r2(s.gps),"Lytx":r2(s.lytx),"Maintenance":r2(s.maint),"Monthly Rate":r2(s.monthly),"Annual Rate":r2(s.annual),"Flagged Assets":s.flagged}));
   const ws1 = XLSX.utils.json_to_sheet(sumRows);
   const n=sumRows.length, L=["D","E","F","G","H","I","K","L","M"];
   XLSX.utils.sheet_add_aoa(ws1,[["TOTAL","",...["C","D","E","F","G","H","I","J","K"].map(c=>({f:`SUM(${c}2:${c}${n+1})`}))]],{origin:`A${n+2}`});
@@ -1212,12 +1355,12 @@ $("btnExport").onclick = async ()=>{
   XLSX.utils.book_append_sheet(wb, ws1, "Store Summary");
   const assetRow = r=>({"Store":r.store,"Store Name":r.storeName,"Asset":r.asset,"Template":r.template,"Rate Type":r.rtype,"Rate Class":r.cls,"Manufacturer":r.mfr,"Serial":r.serial,"Ownership":r.own,"Status":r.status,"Origination":r.orig,"Age (mo)":r.age,
     "Cost w/ Tax":r2(r.cost),"Cost Estimated":r.costEstimated?"Y":"","Aftermarket":r2(r.am),"Delivered Cost":r2(r.delivered),"Life (mo)":r.life,"Residual %":r.residPct/100,"Residual Value":r2(r.resid),
-    "Indiv. Base Rate":r2(r.ind.base),"Indiv. Buffer":r2(r.ind.adval),"Indiv. Registration":r2(r.ind.reg),"Indiv. Monthly Rate":r2(r.indMonthly),
+    "Indiv. Base Rate":r2(r.ind.base),"Indiv. Registration":r2(r.ind.reg),"Indiv. Monthly Rate":r2(r.indMonthly),
     "Maint in Rate":r2(r.maint),"Type Rate":r2(r.typeRate),"Monthly Charge":r2(r.monthly),
     "Charged":r.counted?"Y":"N","Flags":r.flags.map(f=>f[0]).join("; ")});
   const typeRows = Object.values(CALC.TYPE).filter(t=>t.units>0).sort((a,b)=>CLASS_ORDER.indexOf(a.cls)-CLASS_ORDER.indexOf(b.cls)||a.template.localeCompare(b.template))
     .map(t=>({"Asset Type":t.template,"Includes Templates":t.templates.join(" + "),"Rate Class":t.cls,"Charge Units":t.units,"Units in Average":t.n,"Units w/o Cost":t.unpriced,"Avg Delivered Cost":r2(t.delivered),
-      "Base Rate":t.base,"Buffer":t.adval,"Registration":t.reg,"GPS":t.gps,"Lytx":t.lytx,"Maintenance":t.maint,"Maint Basis":t.um?(t.um.meas==="unit-month"?"Fexa avg per unit-month":`$${t.um.meas==="mile"?t.um.rate.toFixed(3)+"/mi":t.um.rate.toFixed(2)+"/hr"} × ${t.um.mo} ${t.um.meas==="mile"?"mi":"hr"}/mo`+(t.um.locked?" (locked)":"")+(t.um.borrowedFrom?` (${t.um.borrowedFrom} rate)`:"")):"Fixed class amount","Monthly Rate":r2(t.rate),"Annual Rate":r2(t.rate*12),
+      "Base Rate":t.base,"Registration":t.reg,"GPS":t.gps,"Lytx":t.lytx,"Maintenance":t.maint,"Maint Basis":t.um?(t.um.meas==="unit-month"?"Fexa avg per unit-month":`$${t.um.meas==="mile"?t.um.rate.toFixed(3)+"/mi":t.um.rate.toFixed(2)+"/hr"} × ${t.um.mo} ${t.um.meas==="mile"?"mi":"hr"}/mo`+(t.um.locked?" (locked)":"")+(t.um.borrowedFrom?` (${t.um.borrowedFrom} rate)`:"")):"Fixed class amount","Monthly Rate":r2(t.rate),"Annual Rate":r2(t.rate*12),
       "Indiv. Low":r2(t.min),"Indiv. High":r2(t.max),"Monthly × Units":r2(t.rate*t.units)}));
   const wsT=XLSX.utils.json_to_sheet(typeRows); wsT["!cols"]=[{wch:28},{wch:18},...Array(16).fill({wch:13})];
   XLSX.utils.book_append_sheet(wb, wsT, "Rate by Asset Type");
