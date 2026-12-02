@@ -58,6 +58,21 @@ th.nosort{cursor:default}
 td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace}
 th.num{font-family:inherit}
 tr.total td{font-weight:600;background:#faf9f6;border-top:2px solid var(--line)}
+th.caretcol,td.caretcell{width:22px;padding-left:4px!important;padding-right:0!important}
+button.caret{border:0;background:none;cursor:pointer;font-size:11px;line-height:1;padding:2px 4px;color:var(--muted,#777);transition:transform .15s}
+button.caret.open{transform:rotate(90deg);color:inherit}
+tr.detail>td{background:#fbfaf7;padding:8px 10px 12px!important}
+tr.detail:hover td{background:#fbfaf7}
+.dwrap{display:flex;gap:32px;align-items:flex-start;position:sticky;left:12px;width:max-content;max-width:calc(100vw - 120px)}
+.dfacts{font-size:12px;line-height:1.7;min-width:220px}
+.dfacts b{font-weight:600}
+table.dtab{border-collapse:collapse;font-size:12px;width:auto!important;min-width:0!important;background:#fff;border:1px solid var(--line)}
+table.dtab th,table.dtab td{padding:4px 14px!important;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;position:static!important;color:inherit;opacity:1}
+table.dtab th{background:#f4f2ec!important;font-weight:600}
+table.dtab th:first-child,table.dtab td:first-child{text-align:left}
+table.dtab tr.dsub td{font-weight:600;border-top:1px solid var(--line);background:#faf9f6}
+table.dtab tr.dgrand td{font-weight:700;border-top:2px solid var(--line);background:#f4f2ec}
+.dnote{position:sticky;left:12px;width:max-content;max-width:calc(100vw - 120px);margin-top:8px}
 tr.excl td{color:var(--ex)}
 tr.flagged td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 tbody tr:hover td{background:#fbfaf7}
@@ -676,17 +691,29 @@ async function initDb(){
 
 /* ---------- table helper ---------- */
 const sortState = {};
+const openRows = {};   // tableId -> Set of expanded row keys (kept across re-renders)
 function renderTable(tableId, cols, rows, opts={}){
   const st = sortState[tableId] || (sortState[tableId]={k:opts.sortKey||null, d:opts.sortDir||1});
   let data = rows.slice();
   if(st.k){ const c=cols.find(c=>c.k===st.k); const get=c&&c.sv?c.sv:(r=>r[st.k]);
     data.sort((a,b)=>{const x=get(a),y=get(b); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1;
       return (typeof x==="number"&&typeof y==="number"? x-y : (st.k==="store"?storeSort(x,y):String(x).localeCompare(String(y))))*st.d;}); }
-  const head = "<thead><tr>"+cols.map(c=>`<th class="${c.num?"num":""} ${c.nosort?"nosort":""}" data-k="${c.k}">${c.h}${st.k===c.k?(st.d>0?" ▲":" ▼"):""}</th>`).join("")+"</tr></thead>";
+  const det = opts.detail, keyOf = opts.key || (r=>r.asset);
+  const openSet = det ? (openRows[tableId] || (openRows[tableId] = new Set())) : null;
+  const head = "<thead><tr>"+(det?'<th class="nosort caretcol"></th>':"")+cols.map(c=>`<th class="${c.num?"num":""} ${c.nosort?"nosort":""}" data-k="${c.k}">${c.h}${st.k===c.k?(st.d>0?" ▲":" ▼"):""}</th>`).join("")+"</tr></thead>";
   const limit = opts.limit||100000;
-  const body = data.slice(0,limit).map(r=>`<tr class="${opts.rowClass?opts.rowClass(r):""}">`+cols.map(c=>`<td class="${c.num?"num":""}">${c.f?c.f(r):esc(r[c.k])}</td>`).join("")+"</tr>").join("");
-  const foot = opts.total ? `<tr class="total">${cols.map(c=>`<td class="${c.num?"num":""}">${opts.total[c.k]??""}</td>`).join("")}</tr>` : "";
+  const shown = data.slice(0,limit), byKey = {};
+  const body = shown.map(r=>{ const k = det ? String(keyOf(r)) : null; if(det) byKey[k]=r; const open = det && openSet.has(k);
+    return `<tr class="${opts.rowClass?opts.rowClass(r):""}">`+(det?`<td class="caretcell"><button class="caret${open?" open":""}" data-key="${esc(k)}" aria-expanded="${open}" title="Show charges">▶</button></td>`:"")
+      +cols.map(c=>`<td class="${c.num?"num":""}">${c.f?c.f(r):esc(r[c.k])}</td>`).join("")+"</tr>"
+      +(det?`<tr class="detail"${open?"":" hidden"}><td></td><td colspan="${cols.length}">${open?det(r):""}</td></tr>`:""); }).join("");
+  const foot = opts.total ? `<tr class="total">${det?"<td></td>":""}${cols.map(c=>`<td class="${c.num?"num":""}">${opts.total[c.k]??""}</td>`).join("")}</tr>` : "";
   const t=$(tableId); t.innerHTML = head+"<tbody>"+body+foot+"</tbody>";
+  if(det) t.querySelectorAll("button.caret").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.key, tr=b.closest("tr").nextElementSibling, open=!openSet.has(k);
+    if(open){ openSet.add(k); tr.lastElementChild.innerHTML = det(byKey[k]); tr.hidden=false; }
+    else { openSet.delete(k); tr.hidden=true; }
+    b.classList.toggle("open", open); b.setAttribute("aria-expanded", open); });
   t.querySelectorAll("th:not(.nosort)").forEach(th=>th.onclick=()=>{ const k=th.dataset.k; if(st.k===k) st.d*=-1; else {st.k=k; st.d=1;} opts.rerender?opts.rerender():renderAll(); });
   return data.length;
 }
@@ -1014,11 +1041,34 @@ function filterAssets(){
   return CALC.rows.filter(r=>(sc==="all"||(sc==="charge"?!r.excluded:r.excluded)) && (!st||r.store===st) && (!cl||r.cls===cl) && (!fo||r.flagged)
     && (!q || [r.store,r.asset,r.template,r.cls,r.serial,r.mfr,r.storeName].join(" ").toLowerCase().includes(q)));
 }
+function assetDetail(r){
+  const T = CALC.TYPE[r.rtype] || {}, um = T.um, I = r.ind || {};
+  const m = v => v==null ? '<span class="muted">—</span>' : money(v);
+  const basis = um ? (um.meas==="unit-month" ? "Fexa average per unit-month"
+      : `$${um.meas==="mile"?um.rate.toFixed(3)+"/mi":um.rate.toFixed(2)+"/hr"} × ${fmt(um.mo,1)} ${um.meas==="mile"?"mi":"hr"}/mo (type average)`
+        +(um.locked?" · locked":"")+(um.borrowedFrom?` · ${esc(um.borrowedFrom)} rate`:"")) : "fixed class amount";
+  const line = (label, ind, chg) => `<tr><td>${label}</td><td>${m(ind)}</td><td>${m(chg)}</td></tr>`;
+  const facts = [
+    ["Cost w/ tax", r.cost==null?'<span class="pill bad">#N/A</span>':money(r.cost)+(r.costEstimated?' <span class="pill warn">est</span>':"")],
+    ["Aftermarket", r.am?money(r.am):"—"], ["Delivered cost", money(r.delivered)],
+    ["Life", r.life?`${fmt(r.life,0)} months`:"—"], ["Residual", r.resid==null?"—":`${fmt(r.residPct,0)}% · ${money(r.resid)}`],
+    ["Age", r.age==null?"—":`${fmt(r.age,0)} months`], ["Maintenance basis", basis],
+    ["Rate type", `${esc(r.rtype)}${T.units?` · ${fmt(T.units,0)} charge units`:""}`]];
+  return `<div class="dwrap"><div class="dfacts">${facts.map(f=>`<div><span class="muted">${f[0]}:</span> <b>${f[1]}</b></div>`).join("")}</div>
+  <table class="dtab"><thead><tr><th>Monthly charge</th><th>This unit</th><th>Charged (type rate)</th></tr></thead><tbody>
+    ${line("Base (PMT)", I.base, r.base)}${line(`Buffer (${fmt(S.adValPct,2)}%)`, I.adval, r.adval)}${line("Registration", I.reg, r.reg)}
+    ${line("GPS", I.gps, r.gps)}${line("Lytx", I.lytx, r.lytx)}${line("Maintenance", I.maint, r.maint)}
+    <tr class="dsub"><td>Rate</td><td>${m(r.indMonthly)}</td><td>${m(r.typeRate)}</td></tr>
+    ${r.variable?`<tr><td>Store variable (miles)</td><td></td><td>${money(r.variable)}</td></tr>`:""}
+    <tr class="dgrand"><td>Monthly charge</td><td></td><td>${money(r.monthly)}</td></tr>
+  </tbody></table></div>
+  <div class="muted small dnote">Every unit of a rate type pays the type rate (the simple average of its units' own rates at charge locations). "This unit" is the asset's own calculation, for reference.</div>`;
+}
 function renderAssets(){
   const rows = filterAssets();
   const tot={store:"Total",asset:fmt(rows.filter(r=>r.counted).length,0)+" units"};
   ["cost","am","delivered","typeRate","maint","monthly"].forEach(k=>tot[k]=money(rows.filter(r=>r.counted).reduce((t,r)=>t+(r[k]||0),0)));
-  const n = renderTable("aTable", ACOLS, rows, {sortKey:"store", total:tot, limit:2000,
+  const n = renderTable("aTable", ACOLS, rows, {sortKey:"store", total:tot, limit:2000, detail:assetDetail,
     rowClass:r=>(r.excluded?"excl ":"")+(r.flagged?"flagged":"")+(!r.counted?" excl":""), rerender:renderAssets});
   $("aCount").textContent = `${fmt(n,0)} assets`;
 }

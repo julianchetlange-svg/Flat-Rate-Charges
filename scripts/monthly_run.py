@@ -24,7 +24,8 @@ Variable rates (same rules as the 2027 build):
                         16' Van Body borrows the 24' Van Body rate; unit 694028 is left out of the 24' Van Body rate.
   A type whose rolling 12 cannot be computed keeps its last rate (2027 build value on the first run), flagged.
 
-Bill per unit (Active or Loaner, billed to a flat-rate location): locked fixed + variable rate x the month's miles/hours
+Bill per unit (Active or Loaner, billed to a flat-rate location): locked fixed, shown as Base (the 0.40% buffer folded
+in, user 12/2/2026) + Registration + GPS + Lytx, + variable rate x the month's miles/hours
 (0 miles = fixed only), or + flat monthly maintenance. Totals by billed-to location.
 
 History (never overwritten): data/history/YYYY-MM/ rates.json, billing_units.csv, billing_locations.csv, meta.json.
@@ -182,7 +183,7 @@ def compute_rates(ym, locked, roster, spend, hist, prev, skip_latest=False):
         p = (prev or {}).get(t, {})
         last_var = p.get('variable_rate', L['variable_rate'])
         last_flat = p.get('flat_maint', L['flat_maint'])
-        r = dict(rate_class=L['rate_class'], fixed=L['fixed'], per=L['per'], build_variable=L['variable_rate'],
+        r = dict(rate_class=L['rate_class'], fixed=L['fixed'], components=L.get('components'), per=L['per'], build_variable=L['variable_rate'],
                  build_flat=L['flat_maint'], units=len(a['units']) if a else 0,
                  spend_12=round(a['spend'], 2) if a else 0, use_12=round(a['use'], 1) if a else 0,
                  unit_months=a['unit_months'] if a else 0, dropped_months=a['dropped_months'] if a else 0, note=None)
@@ -237,8 +238,10 @@ def bill(ym, rates, roster, miles, hours):
             var = round(R['variable_rate'] * use, 2)
         else:
             var, basis = R['flat_maint'], 'flat monthly'
+        C = R.get('components') or dict(base_incl_buffer=R['fixed'], registration=0, gps=0, lytx=0)
         rows.append(dict(unit=uid, template=r['template'], rate_type=t, store=r['store'], billed_to=r['billed_to'],
-                         rule=r['rule'], status=r['status'], fixed=R['fixed'], per=R['per'],
+                         rule=r['rule'], status=r['status'], base=C['base_incl_buffer'], registration=C['registration'],
+                         gps=C['gps'], lytx=C['lytx'], fixed=R['fixed'], per=R['per'],
                          rate=R['variable_rate'] if R['per'] else R['flat_maint'], usage=use, usage_basis=basis,
                          variable=var, total=round(R['fixed'] + var, 2)))
     return rows
@@ -255,17 +258,22 @@ def write_history(ym, rates, rows, meta, replace_sample, damages=()):
     (d / 'rates.json').write_text(json.dumps(rates, indent=1))
     with open(d / 'billing_units.csv', 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator='\n'); w.writeheader(); w.writerows(rows)
-    loc = collections.defaultdict(lambda: [0, 0.0, 0.0, 0.0, 0.0])      # units, fixed, variable, flat-rate total, damages
+    loc = collections.defaultdict(lambda: [0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+    # units, fixed, variable, flat-rate total, damages, base (incl. buffer), registration, GPS, Lytx
     for r in rows:
         x = loc[r['billed_to']]; x[0] += 1; x[1] += r['fixed']; x[2] += r['variable']; x[3] += r['total']
+        x[5] += r['base']; x[6] += r['registration']; x[7] += r['gps']; x[8] += r['lytx']
     for e in damages:
         if e['billed']:
             loc[e['location']][4] += e['amount']
     with open(d / 'billing_locations.csv', 'w', newline='') as fh:
-        w = csv.writer(fh, lineterminator='\n'); w.writerow(['location', 'units', 'fixed', 'variable', 'flat_rate_total', 'damages', 'total'])
+        w = csv.writer(fh, lineterminator='\n')
+        w.writerow(['location', 'units', 'base', 'registration', 'gps', 'lytx', 'fixed', 'maintenance', 'flat_rate_total',
+                    'damages', 'total'])
         for k in sorted(loc, key=lambda s: (len(s), s)):
             v = loc[k]
-            w.writerow([k, v[0], round(v[1], 2), round(v[2], 2), round(v[3], 2), round(v[4], 2), round(v[3] + v[4], 2)])
+            w.writerow([k, v[0], round(v[5], 2), round(v[6], 2), round(v[7], 2), round(v[8], 2), round(v[1], 2), round(v[2], 2),
+                        round(v[3], 2), round(v[4], 2), round(v[3] + v[4], 2)])
     with open(d / 'damages.csv', 'w', newline='') as fh:
         w = csv.writer(fh, lineterminator='\n'); w.writerow(['location', 'store', 'unit', 'description', 'amount', 'billed', 'note'])
         for e in damages:
@@ -380,37 +388,42 @@ def xlsx_report(path, ym, rates, rows, loc, meta, damages=()):
     ws.append([f"Maintenance rates: {meta['window'][0]} to {meta['window'][1]} ({meta['rate_basis']}); fixed charges locked at 2027 build values"])
     for w in meta.get('warnings', []): ws.append([f'Warning: {w}'])
     ws.append([])
-    ws.append(['Units billed', len(rows)]); ws.append(['Fixed', sum(r['fixed'] for r in rows)])
-    ws.append(['Variable', sum(r['variable'] for r in rows)]); ws.append(['Flat rate total', sum(r['total'] for r in rows)])
+    ws.append(['Units billed', len(rows)])
+    ws.append(['Base', sum(r['base'] for r in rows)]); ws.append(['Registration', sum(r['registration'] for r in rows)])
+    ws.append(['GPS', sum(r['gps'] for r in rows)]); ws.append(['Lytx', sum(r['lytx'] for r in rows)])
+    ws.append(['Maintenance', sum(r['variable'] for r in rows)]); ws.append(['Flat rate total', sum(r['total'] for r in rows)])
     ws.append([f'Damages (events over ${DAMAGE_MIN:,.0f})', sum(e['amount'] for e in damages if e['billed'])])
     ws.append(['Total billed', sum(r['total'] for r in rows) + sum(e['amount'] for e in damages if e['billed'])])
     ws.cell(ws.max_row, 1).font = Font(bold=True)
-    for r in ws.iter_rows(min_row=ws.max_row - 4, max_row=ws.max_row):
+    for r in ws.iter_rows(min_row=ws.max_row - 7, max_row=ws.max_row):
         r[1].number_format = '$#,##0.00'
     ws.column_dimensions['A'].width = 28; ws.column_dimensions['B'].width = 16
-    sheet(wb.create_sheet('By Location'), ['Location', 'Units', 'Fixed', 'Variable', 'Flat Rate Total', 'Damages', 'Total Billed'],
-          [[k, v[0], round(v[1], 2), round(v[2], 2), round(v[3], 2), round(v[4], 2) or None, round(v[3] + v[4], 2)]
-           for k, v in sorted(loc.items(), key=lambda x: (len(x[0]), x[0]))],
-          money=('C', 'D', 'E', 'F', 'G'))
+    sheet(wb.create_sheet('By Location'), ['Location', 'Units', 'Base', 'Registration', 'GPS', 'Lytx', 'Maintenance',
+          'Flat Rate Total', 'Damages', 'Total Billed'],
+          [[k, v[0], round(v[5], 2), round(v[6], 2), round(v[7], 2), round(v[8], 2), round(v[2], 2), round(v[3], 2),
+            round(v[4], 2) or None, round(v[3] + v[4], 2)] for k, v in sorted(loc.items(), key=lambda x: (len(x[0]), x[0]))],
+          money=('C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'))
     if damages:
         sheet(wb.create_sheet('Damages'), ['Location', 'Unit', 'Description', 'Amount', 'Billed to Store', 'Note'],
               [[e['location'], e['unit'], e['description'], e['amount'], 'Yes' if e['billed'] else 'No', e['note']]
                for e in damages], money=('D',))
         wb['Damages'].column_dimensions['C'].width = 55
-    sheet(wb.create_sheet('Rates'), ['Rate Type', 'Class', 'Fixed / Mo (locked)', 'Per', 'Variable Rate (this month)',
+    sheet(wb.create_sheet('Rates'), ['Rate Type', 'Class', 'Base / Mo', 'Registration / Mo', 'GPS / Mo', 'Lytx / Mo',
+          'Fixed / Mo (locked)', 'Per', 'Variable Rate (this month)',
           'Variable Rate (2027 build)', 'Flat Maint / Mo (this month)', 'Flat Maint / Mo (2027 build)', 'Units in Rate',
           '12-mo Spend', '12-mo Miles / Hours', 'Unit-Months', 'Note'],
-          [[t, r['rate_class'], r['fixed'], r['per'], r['variable_rate'], r['build_variable'], r['flat_maint'] if not r['per'] else None,
+          [[t, r['rate_class'], *((r.get('components') or {}).get(k) for k in ('base_incl_buffer', 'registration', 'gps', 'lytx')),
+            r['fixed'], r['per'], r['variable_rate'], r['build_variable'], r['flat_maint'] if not r['per'] else None,
             r['build_flat'] if not r['per'] else None, r['units'], r['spend_12'], r['use_12'] or None, r['unit_months'], r['note']]
-           for t, r in sorted(rates.items())], money=('C', 'G', 'H', 'J'))
-    for col in ('E', 'F'):
+           for t, r in sorted(rates.items())], money=('C', 'D', 'E', 'F', 'G', 'K', 'L', 'N'))
+    for col in ('I', 'J'):
         for c in wb['Rates'][col][1:]: c.number_format = '$0.0000'
     sheet(wb.create_sheet('By Unit'), ['Unit', 'Template', 'Rate Type', 'Store', 'Billed To', 'Billing Rule', 'Status',
-          'Fixed', 'Per', 'Rate', 'Miles / Hours', 'Usage Basis', 'Variable', 'Total'],
-          [[r['unit'], r['template'], r['rate_type'], r['store'], r['billed_to'], r['rule'], r['status'], r['fixed'], r['per'],
-            r['rate'], r['usage'], r['usage_basis'], r['variable'], r['total']]
+          'Base', 'Registration', 'GPS', 'Lytx', 'Per', 'Rate', 'Miles / Hours', 'Usage Basis', 'Maintenance', 'Total'],
+          [[r['unit'], r['template'], r['rate_type'], r['store'], r['billed_to'], r['rule'], r['status'], r['base'],
+            r['registration'], r['gps'], r['lytx'], r['per'], r['rate'], r['usage'], r['usage_basis'], r['variable'], r['total']]
            for r in sorted(rows, key=lambda r: ((len(r['billed_to']), r['billed_to']), r['rate_type'], r['unit']))],
-          money=('H', 'M', 'N'))
+          money=('H', 'I', 'J', 'K', 'P', 'Q'))
     wb.save(path)
 
 

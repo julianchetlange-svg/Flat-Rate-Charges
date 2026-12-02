@@ -1,7 +1,8 @@
 {
  "meta": {
   "source": "2027 Fleet Flat Rate \u2013 Fixed and Variable Rate by Asset, Rates by Type (rev 23), read 11/30/2026",
-  "note": "Fixed / Mo (Base + Fees) = base + 0.40% buffer + registration + GPS + Lytx; locked for 2027 (user, 11/23/2026). flat_maint / variable_rate are the 2027 build values (reference; the monthly run updates them)."
+  "note": "Fixed / Mo (Base + Fees) = base + 0.40% buffer + registration + GPS + Lytx; locked for 2027 (user, 11/23/2026). flat_maint / variable_rate are the 2027 build values (reference; the monthly run updates them).",
+  "components": "base_incl_buffer = fixed - registration - GPS - Lytx (type averages from Rates by Asset N:R, read 12/2/2026); the 0.40% buffer is folded into base on the monthly report (user, 12/2/2026)"
  },
  "types": {
   "10K Yard Forklift": {
@@ -10,7 +11,14 @@
    "flat_maint": 0,
    "variable_rate": 10.1546,
    "per": "hour",
-   "avg_use": 74.4
+   "avg_use": 74.4,
+   "components": {
+    "base_incl_buffer": 664.08,
+    "registration": 0.0,
+    "gps": 0.0,
+    "lytx": 0.0,
+    "buffer_in_base": 20.55
+   }
   },
   "12' Slide Flatbed": {
    "rate_class": "Truck",
@@ -18,7 +26,14 @@
    "flat_maint": 0,
    "variable_rate": 0.447,
    "per": "mile",
-   "avg_use": 1372.7
+   "avg_use": 1372.7,
+   "components": {
+    "base_incl_buffer": 787.88,
+    "registration": 40.17,
+    "gps": 26.0,
+    "lytx": 36.0,
+    "buffer_in_base": 26.78
+   }
   },
   "16' Conveyor": {
    "rate_class": "Truck",
@@ -26,7 +41,14 @@
    "flat_maint": 0,
    "variable_rate": 3.6016,
    "per": "mile",
-   "avg_use": 335.9
+   "avg_use": 335.9,
+   "components": {
+    "base_incl_buffer": 696.93,
+    "registration": 36.41,
+    "gps": 26.0,
+    "lytx": 36.0,
+    "buffer_in_base": 24.28
+   }
   },
   "16' Van Body": {
    "rate_class": "Truck",
@@ -34,7 +56,14 @@
    "flat_maint": 0,
    "variable_rate": 0.4219,
    "per": "mile",
-   "avg_use": 1136.8
+   "avg_use": 1136.8,
+   "components": {
+    "base_incl_buffer": 972.63,
+    "registration": 45.14,
+    "gps": 26.0,
+    "lytx": 36.0,
+    "buffer_in_base": 30.09
+   }
   },
   "20' Slide Flatbed": {
    "rate_class": "Truck",
@@ -42,7 +71,14 @@
    "flat_maint": 0,
    "variable_rate": 0.5626,
    "per": "mile",
-   "avg_use": 1676.3
+   "avg_use": 1676.3,
+   "components": {
+    "base_incl_buffer": 889.81,
+    "registration": 41.3,
+    "gps": 26.0,
+    "lytx": 36.0,
+    "buffer_in_base": 27.53
+   }
   },
   "24' Conveyor": {
    "rate_class": "Truck",
@@ -50,7 +86,14 @@
    "flat_maint": 0,
    "variable_rate": 0.765,
    "per": "mile",
-   "avg_use": 814.5
+   "avg_use": 814.5,
+   "components": {
+    "base_incl_buffer": 1583.76,
+    "registration": 82.75,
+    "gps": 26.0,
+    "lytx": 36.0,
+    "buffer_in_base": 55.17
+   }
   },
   "24' TA Flatbed & Slide": {
    "rate_class": "Truck",
@@ -58,7 +101,14 @@
    "flat_maint": 0,
    "variable_rate": 0.5179,
    "per": "mile",
-   "avg_use": 2372.8
+   "avg_use": 2372.8,
+   "components": {
+    "base_incl_buffer": 1807.38,
+    "registration": 74.11,
+    "gps": 26.0,
+    "lytx": 36.0,
+    "buffer_in_base": 49.41
+   }
   },
   "24' Van Body": {
    "rate_class": "Truck",
@@ -66,7 +116,14 @@
    "flat_maint": 0,
    "variable_rate": 0.4219,
    "per": "mile",
-   "avg_use": 1826.9
+   "avg_use": 1826.9,
+   "components": {
+    "base_incl_buffer": 1364.37,
+    "registration": 63.32,
+    "gps": 26.0,
+    "lytx": 36.0,
+    "buffer_in_base": 42.22
+   }
   },
   "3K Yard Forklift": {
    "rate_class": "Forklift",
@@ -74,7 +131,14 @@
    "flat_maint": 0,
    "variable_rate": 7.7387,
    "per": "hour",
-   "avg_use": 13.2
+   "avg_use": 13.2,
+   "components": {
+    "base_incl_buffer": 290.37,
+    "registration": 0.0,
+    "gps": 0.0,
+    "lytx": 0.0,
+    "buffer_in_base": 8.98
+   }
   },
   "4K Yard Forklift": {
    "rate_class": "Forklift",
@@ -82,7 +146,14 @@
    "flat_maint": 0,
    "variable_rate": 4.631,
    "per": "hour",
-   "avg_use": 39.5
+   "avg_use": 39.5,
+   "components": {
+    "base_incl_buffer": 321.31,
+    "registration": 0.0,
+    "gps": 0.0,
+    "lytx": 0.0,
+    "buffer_in_base": 9.94
+   }
   },
   "6K Yard Forklift": {
    "rate_class": "Forklift",
@@ -90,7 +161,14 @@
    "flat_maint": 0,
    "variable_rate": 7.1594,
    "per": "hour",
-   "avg_use": 94.9
+   "avg_use": 94.9,
+   "components": {
+    "base_incl_buffer": 453.86,
+    "registration": 0.0,
+    "gps": 0.0,
+    "lytx": 0.0,
+    "buffer_in_base": 12.41
+   }
   },
   "8K Yard Forklift": {
    "rate_class": "Forklift",
@@ -98,7 +176,14 @@
    "flat_maint": 0,
    "variable_rate": 8.8688,
    "per": "hour",
-   "avg_use": 64.1
+   "avg_use": 64.1,
+   "components": {
+    "base_incl_buffer": 607.15,
+    "registration": 0.0,
+    "gps": 0.0,
+    "lytx": 0.0,
+    "buffer_in_base": 18.79
+   }
   },
   "Car": {
    "rate_class": "Light-Duty Vehicle",
@@ -106,7 +191,14 @@
    "flat_maint": 0,
    "variable_rate": 0.09,
    "per": "mile",
-   "avg_use": 815.6
+   "avg_use": 815.6,
+   "components": {
+    "base_incl_buffer": 383.58,
+    "registration": 5.24,
+    "gps": 26.0,
+    "lytx": 36.0,
+    "buffer_in_base": 10.49
+   }
   },
   "Flatbed Trailer": {
    "rate_class": "Trailer",
@@ -114,7 +206,14 @@
    "flat_maint": 582.17,
    "variable_rate": null,
    "per": null,
-   "avg_use": null
+   "avg_use": null,
+   "components": {
+    "base_incl_buffer": 277.55,
+    "registration": 5.3,
+    "gps": 0.0,
+    "lytx": 0.0,
+    "buffer_in_base": 10.6
+   }
   },
   "Millwork Trailer": {
    "rate_class": "Specialty Trailer",
@@ -122,7 +221,14 @@
    "flat_maint": 248.64,
    "variable_rate": null,
    "per": null,
-   "avg_use": null
+   "avg_use": null,
+   "components": {
+    "base_incl_buffer": 222.7,
+    "registration": 4.25,
+    "gps": 0.0,
+    "lytx": 0.0,
+    "buffer_in_base": 8.5
+   }
   },
   "Open Air Trailer": {
    "rate_class": "Specialty Trailer",
@@ -130,7 +236,14 @@
    "flat_maint": 186.3,
    "variable_rate": null,
    "per": null,
-   "avg_use": null
+   "avg_use": null,
+   "components": {
+    "base_incl_buffer": 103.62,
+    "registration": 1.98,
+    "gps": 0.0,
+    "lytx": 0.0,
+    "buffer_in_base": 3.96
+   }
   },
   "Pickup": {
    "rate_class": "Light-Duty Vehicle",
@@ -138,7 +251,14 @@
    "flat_maint": 0,
    "variable_rate": 0.14,
    "per": "mile",
-   "avg_use": 1136.1
+   "avg_use": 1136.1,
+   "components": {
+    "base_incl_buffer": 561.87,
+    "registration": 7.68,
+    "gps": 26.0,
+    "lytx": 36.0,
+    "buffer_in_base": 15.36
+   }
   },
   "Pup Trailer": {
    "rate_class": "Specialty Trailer",
@@ -146,7 +266,14 @@
    "flat_maint": 113.64,
    "variable_rate": null,
    "per": null,
-   "avg_use": null
+   "avg_use": null,
+   "components": {
+    "base_incl_buffer": 66.45,
+    "registration": 1.27,
+    "gps": 0.0,
+    "lytx": 0.0,
+    "buffer_in_base": 2.54
+   }
   },
   "Reach Truck": {
    "rate_class": "Forklift",
@@ -154,7 +281,14 @@
    "flat_maint": 223.32,
    "variable_rate": null,
    "per": null,
-   "avg_use": null
+   "avg_use": null,
+   "components": {
+    "base_incl_buffer": 816.31,
+    "registration": 0.0,
+    "gps": 0.0,
+    "lytx": 0.0,
+    "buffer_in_base": 22.31
+   }
   },
   "Scissor Lift": {
    "rate_class": "Forklift",
@@ -162,7 +296,14 @@
    "flat_maint": 493.51,
    "variable_rate": null,
    "per": null,
-   "avg_use": null
+   "avg_use": null,
+   "components": {
+    "base_incl_buffer": 159.0,
+    "registration": 0.0,
+    "gps": 0.0,
+    "lytx": 0.0,
+    "buffer_in_base": 4.35
+   }
   },
   "Tractor (TA & SA)": {
    "rate_class": "Tractor",
@@ -170,7 +311,14 @@
    "flat_maint": 0,
    "variable_rate": 0.7534,
    "per": "mile",
-   "avg_use": 1693.7
+   "avg_use": 1693.7,
+   "components": {
+    "base_incl_buffer": 1317.19,
+    "registration": 68.82,
+    "gps": 26.0,
+    "lytx": 36.0,
+    "buffer_in_base": 45.88
+   }
   },
   "Truck Mounted Forklift & 4-Way": {
    "rate_class": "TMFL",
@@ -178,7 +326,14 @@
    "flat_maint": 0,
    "variable_rate": 24.8572,
    "per": "hour",
-   "avg_use": 21.67
+   "avg_use": 21.67,
+   "components": {
+    "base_incl_buffer": 717.78,
+    "registration": 0.0,
+    "gps": 0.0,
+    "lytx": 0.0,
+    "buffer_in_base": 20.66
+   }
   },
   "Van Trailer": {
    "rate_class": "Specialty Trailer",
@@ -186,7 +341,14 @@
    "flat_maint": 286.93,
    "variable_rate": null,
    "per": null,
-   "avg_use": null
+   "avg_use": null,
+   "components": {
+    "base_incl_buffer": 130.95,
+    "registration": 2.5,
+    "gps": 0.0,
+    "lytx": 0.0,
+    "buffer_in_base": 5.0
+   }
   }
  }
 }

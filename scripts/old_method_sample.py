@@ -67,7 +67,7 @@ def run(ym, xlsx):
         L = loc.get(k, dict(units=0, base=0, miles=0, mileage=0, cameras=0))
         n = new_l.get(k, {})
         old_t = L['base'] + L['mileage'] + L['cameras']
-        new_f, new_v = (float(n.get(x, 0) or 0) for x in ('fixed', 'variable'))
+        new_f = float(n.get('fixed', 0) or 0); new_v = float(n.get('maintenance', n.get('variable', 0)) or 0)
         new_t = float(n.get('flat_rate_total', n.get('total', 0)) or 0)
         rows.append([k, L['units'], round(L['base'], 2), round(L['miles']), round(L['mileage'], 2), round(L['cameras'], 2),
                      round(old_t, 2), round(new_f, 2), round(new_v, 2), round(new_t, 2), round(new_t - old_t, 2),
@@ -171,7 +171,7 @@ def run_actual(ym, xlsx):
         v = O['stores'].get(k)
         b, va, c, dm, mi = ((v[x][i] if v else 0) for x in ('base', 'variable', 'camera', 'damages', 'miles'))
         n = new_l.get(k, {})
-        nf, nv = (float(n.get(x, 0) or 0) for x in ('fixed', 'variable'))
+        nf = float(n.get('fixed', 0) or 0); nv = float(n.get('maintenance', n.get('variable', 0)) or 0)
         nt = float(n.get('flat_rate_total', n.get('total', 0)) or 0)
         nd = float(n.get('damages', 0) or 0)
         old_t = b + va + c

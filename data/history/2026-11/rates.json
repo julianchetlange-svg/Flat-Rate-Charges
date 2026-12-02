@@ -2,6 +2,13 @@
  "10K Yard Forklift": {
   "rate_class": "Forklift",
   "fixed": 664.08,
+  "components": {
+   "base_incl_buffer": 664.08,
+   "registration": 0.0,
+   "gps": 0.0,
+   "lytx": 0.0,
+   "buffer_in_base": 20.55
+  },
   "per": "hour",
   "build_variable": 10.1546,
   "build_flat": 0,
@@ -17,6 +24,13 @@
  "12' Slide Flatbed": {
   "rate_class": "Truck",
   "fixed": 890.05,
+  "components": {
+   "base_incl_buffer": 787.88,
+   "registration": 40.17,
+   "gps": 26.0,
+   "lytx": 36.0,
+   "buffer_in_base": 26.78
+  },
   "per": "mile",
   "build_variable": 0.447,
   "build_flat": 0,
@@ -32,6 +46,13 @@
  "16' Conveyor": {
   "rate_class": "Truck",
   "fixed": 795.34,
+  "components": {
+   "base_incl_buffer": 696.93,
+   "registration": 36.41,
+   "gps": 26.0,
+   "lytx": 36.0,
+   "buffer_in_base": 24.28
+  },
   "per": "mile",
   "build_variable": 3.6016,
   "build_flat": 0,
@@ -47,6 +68,13 @@
  "16' Van Body": {
   "rate_class": "Truck",
   "fixed": 1079.77,
+  "components": {
+   "base_incl_buffer": 972.63,
+   "registration": 45.14,
+   "gps": 26.0,
+   "lytx": 36.0,
+   "buffer_in_base": 30.09
+  },
   "per": "mile",
   "build_variable": 0.4219,
   "build_flat": 0,
@@ -62,6 +90,13 @@
  "20' Slide Flatbed": {
   "rate_class": "Truck",
   "fixed": 993.11,
+  "components": {
+   "base_incl_buffer": 889.81,
+   "registration": 41.3,
+   "gps": 26.0,
+   "lytx": 36.0,
+   "buffer_in_base": 27.53
+  },
   "per": "mile",
   "build_variable": 0.5626,
   "build_flat": 0,
@@ -77,6 +112,13 @@
  "24' Conveyor": {
   "rate_class": "Truck",
   "fixed": 1728.51,
+  "components": {
+   "base_incl_buffer": 1583.76,
+   "registration": 82.75,
+   "gps": 26.0,
+   "lytx": 36.0,
+   "buffer_in_base": 55.17
+  },
   "per": "mile",
   "build_variable": 0.765,
   "build_flat": 0,
@@ -92,6 +134,13 @@
  "24' TA Flatbed & Slide": {
   "rate_class": "Truck",
   "fixed": 1943.49,
+  "components": {
+   "base_incl_buffer": 1807.38,
+   "registration": 74.11,
+   "gps": 26.0,
+   "lytx": 36.0,
+   "buffer_in_base": 49.41
+  },
   "per": "mile",
   "build_variable": 0.5179,
   "build_flat": 0,
@@ -107,6 +156,13 @@
  "24' Van Body": {
   "rate_class": "Truck",
   "fixed": 1489.69,
+  "components": {
+   "base_incl_buffer": 1364.37,
+   "registration": 63.32,
+   "gps": 26.0,
+   "lytx": 36.0,
+   "buffer_in_base": 42.22
+  },
   "per": "mile",
   "build_variable": 0.4219,
   "build_flat": 0,
@@ -122,6 +178,13 @@
  "3K Yard Forklift": {
   "rate_class": "Forklift",
   "fixed": 290.37,
+  "components": {
+   "base_incl_buffer": 290.37,
+   "registration": 0.0,
+   "gps": 0.0,
+   "lytx": 0.0,
+   "buffer_in_base": 8.98
+  },
   "per": "hour",
   "build_variable": 7.7387,
   "build_flat": 0,
@@ -137,6 +200,13 @@
  "4K Yard Forklift": {
   "rate_class": "Forklift",
   "fixed": 321.31,
+  "components": {
+   "base_incl_buffer": 321.31,
+   "registration": 0.0,
+   "gps": 0.0,
+   "lytx": 0.0,
+   "buffer_in_base": 9.94
+  },
   "per": "hour",
   "build_variable": 4.631,
   "build_flat": 0,
@@ -152,6 +222,13 @@
  "6K Yard Forklift": {
   "rate_class": "Forklift",
   "fixed": 453.86,
+  "components": {
+   "base_incl_buffer": 453.86,
+   "registration": 0.0,
+   "gps": 0.0,
+   "lytx": 0.0,
+   "buffer_in_base": 12.41
+  },
   "per": "hour",
   "build_variable": 7.1594,
   "build_flat": 0,
@@ -167,6 +244,13 @@
  "8K Yard Forklift": {
   "rate_class": "Forklift",
   "fixed": 607.15,
+  "components": {
+   "base_incl_buffer": 607.15,
+   "registration": 0.0,
+   "gps": 0.0,
+   "lytx": 0.0,
+   "buffer_in_base": 18.79
+  },
   "per": "hour",
   "build_variable": 8.8688,
   "build_flat": 0,
@@ -182,6 +266,13 @@
  "Car": {
   "rate_class": "Light-Duty Vehicle",
   "fixed": 450.82,
+  "components": {
+   "base_incl_buffer": 383.58,
+   "registration": 5.24,
+   "gps": 26.0,
+   "lytx": 36.0,
+   "buffer_in_base": 10.49
+  },
   "per": "mile",
   "build_variable": 0.09,
   "build_flat": 0,
@@ -197,6 +288,13 @@
  "Flatbed Trailer": {
   "rate_class": "Trailer",
   "fixed": 282.85,
+  "components": {
+   "base_incl_buffer": 277.55,
+   "registration": 5.3,
+   "gps": 0.0,
+   "lytx": 0.0,
+   "buffer_in_base": 10.6
+  },
   "per": null,
   "build_variable": null,
   "build_flat": 582.17,
@@ -212,6 +310,13 @@
  "Millwork Trailer": {
   "rate_class": "Specialty Trailer",
   "fixed": 226.95,
+  "components": {
+   "base_incl_buffer": 222.7,
+   "registration": 4.25,
+   "gps": 0.0,
+   "lytx": 0.0,
+   "buffer_in_base": 8.5
+  },
   "per": null,
   "build_variable": null,
   "build_flat": 248.64,
@@ -227,6 +332,13 @@
  "Open Air Trailer": {
   "rate_class": "Specialty Trailer",
   "fixed": 105.6,
+  "components": {
+   "base_incl_buffer": 103.62,
+   "registration": 1.98,
+   "gps": 0.0,
+   "lytx": 0.0,
+   "buffer_in_base": 3.96
+  },
   "per": null,
   "build_variable": null,
   "build_flat": 186.3,
@@ -242,6 +354,13 @@
  "Pickup": {
   "rate_class": "Light-Duty Vehicle",
   "fixed": 631.55,
+  "components": {
+   "base_incl_buffer": 561.87,
+   "registration": 7.68,
+   "gps": 26.0,
+   "lytx": 36.0,
+   "buffer_in_base": 15.36
+  },
   "per": "mile",
   "build_variable": 0.14,
   "build_flat": 0,
@@ -257,6 +376,13 @@
  "Pup Trailer": {
   "rate_class": "Specialty Trailer",
   "fixed": 67.72,
+  "components": {
+   "base_incl_buffer": 66.45,
+   "registration": 1.27,
+   "gps": 0.0,
+   "lytx": 0.0,
+   "buffer_in_base": 2.54
+  },
   "per": null,
   "build_variable": null,
   "build_flat": 113.64,
@@ -272,6 +398,13 @@
  "Reach Truck": {
   "rate_class": "Forklift",
   "fixed": 816.31,
+  "components": {
+   "base_incl_buffer": 816.31,
+   "registration": 0.0,
+   "gps": 0.0,
+   "lytx": 0.0,
+   "buffer_in_base": 22.31
+  },
   "per": null,
   "build_variable": null,
   "build_flat": 223.32,
@@ -287,6 +420,13 @@
  "Scissor Lift": {
   "rate_class": "Forklift",
   "fixed": 159.0,
+  "components": {
+   "base_incl_buffer": 159.0,
+   "registration": 0.0,
+   "gps": 0.0,
+   "lytx": 0.0,
+   "buffer_in_base": 4.35
+  },
   "per": null,
   "build_variable": null,
   "build_flat": 493.51,
@@ -302,6 +442,13 @@
  "Tractor (TA & SA)": {
   "rate_class": "Tractor",
   "fixed": 1448.01,
+  "components": {
+   "base_incl_buffer": 1317.19,
+   "registration": 68.82,
+   "gps": 26.0,
+   "lytx": 36.0,
+   "buffer_in_base": 45.88
+  },
   "per": "mile",
   "build_variable": 0.7534,
   "build_flat": 0,
@@ -317,6 +464,13 @@
  "Truck Mounted Forklift & 4-Way": {
   "rate_class": "TMFL",
   "fixed": 717.78,
+  "components": {
+   "base_incl_buffer": 717.78,
+   "registration": 0.0,
+   "gps": 0.0,
+   "lytx": 0.0,
+   "buffer_in_base": 20.66
+  },
   "per": "hour",
   "build_variable": 24.8572,
   "build_flat": 0,
@@ -332,6 +486,13 @@
  "Van Trailer": {
   "rate_class": "Specialty Trailer",
   "fixed": 133.45,
+  "components": {
+   "base_incl_buffer": 130.95,
+   "registration": 2.5,
+   "gps": 0.0,
+   "lytx": 0.0,
+   "buffer_in_base": 5.0
+  },
   "per": null,
   "build_variable": null,
   "build_flat": 286.93,
