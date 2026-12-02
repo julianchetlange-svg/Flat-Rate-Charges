@@ -65,6 +65,9 @@ tr.detail>td{background:#fbfaf7;padding:8px 10px 12px!important}
 tr.child td{background:#fbfaf7;font-size:12px;padding-top:3px!important;padding-bottom:3px!important;color:#444}
 tr.child td:nth-child(2){padding-left:22px!important}
 tr.child:hover td{background:#f5f2ea}
+tr.child.ctype td{background:#f1efe8;font-weight:600;color:#222;border-top:1px solid var(--line)}
+tr.child.casset td:nth-child(2){padding-left:34px!important}
+tr.child.cdmg td{color:var(--bad)}
 tr.detail:hover td{background:#fbfaf7}
 .dwrap{display:flex;gap:32px;align-items:flex-start;position:sticky;left:12px;width:max-content;max-width:calc(100vw - 120px)}
 .dfacts{font-size:12px;line-height:1.7;min-width:220px}
@@ -139,8 +142,10 @@ textarea.in{font:12px/1.4 "IBM Plex Mono",monospace;width:100%;min-height:90px;p
   <section class="view" id="v-summary">
     <div class="kpis" id="kpis"></div>
     <div class="toolbar">
+      <label class="small">View <select class="in" id="sumView" style="min-width:250px"></select></label>
       <input type="search" id="sumSearch" placeholder="Search store…">
-      <label><input type="checkbox" id="sumShowEx"> Show excluded locations (indicative only)</label>
+      <label id="sumShowExWrap"><input type="checkbox" id="sumShowEx"> Show excluded locations (indicative only)</label>
+      <span class="muted small" id="sumNote"></span>
     </div>
     <div class="tablewrap"><table id="sumTable"></table></div>
   </section>
@@ -716,7 +721,7 @@ function renderTable(tableId, cols, rows, opts={}){
       +((det||kids)?`<td class="caretcell">${(det||(ch&&ch.length))?`<button class="caret${open?" open":""}" data-key="${esc(k)}" aria-expanded="${open}" title="${kids?"Show assets":"Show charges"}">▶</button>`:""}</td>`:"")
       +cols.map(c=>`<td class="${c.num?"num":""}">${cell(c,r,false)}</td>`).join("")+"</tr>"
       +(det?`<tr class="detail"${open?"":" hidden"}><td></td><td colspan="${cols.length}">${open?det(r):""}</td></tr>`:"")
-      +(ch?ch.map(x=>`<tr class="child" data-parent="${esc(k)}"${open?"":" hidden"}><td></td>${cols.map(c=>`<td class="${c.num?"num":""}">${cell(c,x,true)}</td>`).join("")}</tr>`).join(""):""); }).join("");
+      +(ch?ch.map(x=>`<tr class="child ${opts.childClass?opts.childClass(x):""}" data-parent="${esc(k)}"${open?"":" hidden"}><td></td>${cols.map(c=>`<td class="${c.num?"num":""}">${cell(c,x,true)}</td>`).join("")}</tr>`).join(""):""); }).join("");
   const foot = opts.total ? `<tr class="total">${(det||kids)?"<td></td>":""}${cols.map(c=>`<td class="${c.num?"num":""}">${opts.total[c.k]??""}</td>`).join("")}</tr>` : "";
   const t=$(tableId); t.innerHTML = head+"<tbody>"+body+foot+"</tbody>";
   if(det||kids) t.querySelectorAll("button.caret").forEach(b=>b.onclick=()=>{
@@ -737,7 +742,72 @@ function renderBanner(){
   if(false) b.push(`<div class="banner warn"><b>${noMiles} charge store(s) have trucks or tractors but no miles.</b> Variable R&amp;M is $0 for them until miles are entered on <a href="#miles">Miles</a>.</div>`);
   $("globalBanner").innerHTML=b.join("");
 }
+const BILLING = __BILLING__;
+const curMonth = () => { if($("sumView") && !$("sumView").options.length) fillSumView(); const v = $("sumView") && $("sumView").value; return v && v!=="rate" ? BILLING.months.find(m=>m.ym===v) : null; };
+function fillSumView(){
+  const sel=$("sumView"); if(sel.options.length) return;
+  sel.innerHTML = BILLING.months.slice().reverse().map(m=>`<option value="${m.ym}">${m.label}${m.status==="sample"?" – test run (not billed)":""}</option>`).join("")
+    + `<option value="rate">${S.year} rate card (budget at average use)</option>`;
+}
+const useTxt = (u, per) => u==null ? "" : per==="mile" ? `${fmt(u,0)} mi` : `${fmt(u,1)} hrs`;
+const rateTxt = (r, per) => per ? `$${fmt(r, per==="mile"?4:2)}/${per==="mile"?"mi":"hr"}` : "flat";
+function monthStores(M){
+  const st = {};
+  const get = k => st[k] || (st[k] = {store:k, name:BILLING.names[k]||STORE_NAMES[k]||"", units:0, base:0, reg:0, gps:0, lytx:0, maint:0, damages:0, total:0, usage:0, assets:[], dmg:[]});
+  M.units.forEach(u=>{ const [unit,template,rtype,loc,per,rate,usage,basis,base,reg,gps,lytx,maint,total]=u; const o=get(loc);
+    o.units++; o.base+=base; o.reg+=reg; o.gps+=gps; o.lytx+=lytx; o.maint+=maint; o.total+=total;
+    o.assets.push({kind:"asset", unit, template, rtype, per, rate, usage, basis, base, reg, gps, lytx, maint, total}); });
+  M.damages.forEach(([loc,unit,desc,amt])=>{ const o=get(loc); o.damages+=amt; o.total+=amt; o.dmg.push({kind:"dmg", unit, desc, damages:amt, total:amt}); });
+  return Object.values(st);
+}
+function monthChildren(o){
+  const out=[], by={};
+  o.assets.forEach(a=>(by[a.rtype]=by[a.rtype]||[]).push(a));
+  Object.keys(by).sort().forEach(t=>{ const as=by[t].sort((a,b)=>String(a.unit).localeCompare(String(b.unit)));
+    const sum=k=>as.reduce((x,a)=>x+(a[k]||0),0), per=as[0].per;
+    out.push({kind:"type", rtype:t, count:as.length, per, rate:as[0].rate, usage:per?sum("usage"):null,
+      base:sum("base"), reg:sum("reg"), gps:sum("gps"), lytx:sum("lytx"), maint:sum("maint"), total:sum("total")});
+    as.forEach(a=>out.push(a)); });
+  o.dmg.forEach(d=>out.push(d));
+  return out;
+}
+const MSUMCOLS = [
+  {k:"store",h:"Store",cf:r=>r.kind==="type"?"":esc(r.unit)},
+  {k:"name",h:"Name",cf:r=>r.kind==="type"?esc(r.rtype):r.kind==="dmg"?`Damage: ${esc(r.desc)}`:esc(r.template)},
+  {k:"units",h:"Units",num:1,f:r=>fmt(r.units,0),cf:r=>r.kind==="type"?fmt(r.count,0):""},
+  {k:"usage",h:"Miles / Hours",num:1,f:r=>"",sv:r=>null,cf:r=>r.kind==="dmg"?"":(r.per?useTxt(r.usage,r.per)+(r.kind==="asset"&&/^estimate/.test(r.basis||"")?' <span class="pill warn" title="No DVIR reading this month: unit lifetime average">est</span>':"")+(r.kind==="asset"&&r.per==="mile"&&!r.usage?' <span class="pill" title="No Geotab miles this month: fixed charge only">0 mi</span>':""):'<span class="muted">—</span>')},
+  {k:"rate",h:"Maint. rate",num:1,f:r=>"",sv:r=>null,cf:r=>r.kind==="dmg"?"":(r.per?rateTxt(r.rate,r.per):`${money(r.kind==="type"?r.maint/r.count:r.maint)}/mo`)},
+  {k:"base",h:"Base",num:1,f:r=>money(r.base),cf:r=>r.kind==="dmg"?"":money(r.base)},
+  {k:"reg",h:"Registration",num:1,f:r=>money(r.reg),cf:r=>r.kind==="dmg"?"":money(r.reg)},
+  {k:"gps",h:"GPS",num:1,f:r=>money(r.gps),cf:r=>r.kind==="dmg"?"":money(r.gps)},
+  {k:"lytx",h:"Lytx",num:1,f:r=>money(r.lytx),cf:r=>r.kind==="dmg"?"":money(r.lytx)},
+  {k:"maint",h:"Maintenance",num:1,f:r=>money(r.maint),cf:r=>r.kind==="dmg"?"":money(r.maint)},
+  {k:"damages",h:"Damages",num:1,f:r=>r.damages?money(r.damages):'<span class="muted">—</span>',cf:r=>r.kind==="dmg"?money(r.damages):""},
+  {k:"total",h:"Total charge",num:1,f:r=>`<b>${money(r.total)}</b>`,cf:r=>money(r.total)}
+];
+function renderMonthSummary(M){
+  const q=$("sumSearch").value.trim().toLowerCase();
+  let rows = monthStores(M).filter(s=>!q || s.store.toLowerCase().includes(q) || (s.name||"").toLowerCase().includes(q));
+  const tot={store:"Total", name: q?"filtered stores":""};
+  ["units","base","reg","gps","lytx","maint","damages","total"].forEach(k=>{const v=rows.reduce((t,r)=>t+(r[k]||0),0); tot[k]= k==="units"?fmt(v,0):money(v);});
+  renderTable("sumTable", MSUMCOLS, rows, {sortKey:"store", total:tot, rerender:renderSummary, key:r=>r.store, children:monthChildren,
+    childClass:x=>x.kind==="type"?"ctype":x.kind==="dmg"?"cdmg":"casset"});
+  $("sumNote").textContent = `Maintenance at ${M.window?M.window[0]+" to "+M.window[1]:""} rates × each unit's own miles/hours for the month; trailers, reach truck and scissor lifts pay a flat monthly amount. Fuel is billed separately.`;
+}
 function renderKpis(){
+  const M = curMonth();
+  if(M){
+    const st = monthStores(M), tot = k=>st.reduce((t,s)=>t+s[k],0), fl = tot("total")-tot("damages");
+    const est = M.units.filter(u=>u[4]==="hour" && /^estimate/.test(u[7]||"")).length;
+    $("kpis").innerHTML = [
+      [`Total charge, ${M.label}`, money(tot("total"),0), M.status==="sample"?"Test run – not billed":"Billed"],
+      ["Flat rate", money(fl,0), `${fmt(M.units.length,0)} assets · ${st.length} locations`],
+      ["Damages", money(tot("damages"),0), `${M.damages.length} event${M.damages.length===1?"":"s"} over $2,500`],
+      ["Miles", fmt(M.units.reduce((t,u)=>t+(u[4]==="mile"?u[6]||0:0),0),0), "Geotab, mile-rated units"],
+      ["Hours", fmt(M.units.reduce((t,u)=>t+(u[4]==="hour"?u[6]||0:0),0),0), est?`${est} units on estimated hours`:"Forklifts and TMFLs"]
+    ].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join("");
+    return;
+  }
   const ch = CALC.stores.filter(s=>!s.excluded);
   const rows = CALC.rows.filter(r=>!r.excluded && r.counted);
   const m = ch.reduce((t,s)=>t+s.monthly,0);
@@ -769,6 +839,11 @@ function storeAssets(st){
     .map(r=>({...r, annual:r.monthly*12}));
 }
 function renderSummary(){
+  fillSumView();
+  const M = curMonth();
+  $("sumShowExWrap").style.display = M ? "none" : "";
+  if(M){ renderMonthSummary(M); return; }
+  $("sumNote").textContent = "Budget view: every unit of a type pays the type rate, with maintenance at the type's average monthly miles/hours.";
   const q=$("sumSearch").value.trim().toLowerCase(), showEx=$("sumShowEx").checked;
   let rows = CALC.stores.filter(s=>s.units>0 && (showEx||!s.excluded) && (!q || s.store.toLowerCase().includes(q) || (s.name||"").toLowerCase().includes(q)));
   const ch = rows.filter(r=>!r.excluded);
@@ -1258,6 +1333,7 @@ $("btSearch").addEventListener("input",renderBacktest);
 ["mMeas","mShowAll"].forEach(id=>$(id).addEventListener("input",renderMaint));
 ["tSearch","tClass","tShowEx"].forEach(id=>$(id).addEventListener("input",renderTypes));
 ["sumSearch","sumShowEx"].forEach(id=>$(id).addEventListener("input",renderSummary));
+$("sumView").addEventListener("change",()=>{ delete openRows.sumTable; delete sortState.sumTable; renderKpis(); renderSummary(); });
 ["aSearch","aStore","aClass","aScope","aFlagOnly"].forEach(id=>$(id).addEventListener("input",renderAssets));
 ["fType","fScope"].forEach(id=>$(id).addEventListener("input",renderFlags));
 $("adjSearch").addEventListener("input",renderAdjust);
