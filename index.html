@@ -775,7 +775,7 @@ const MSUMCOLS = [
   {k:"store",h:"Store",cf:r=>r.kind==="type"?"":esc(r.unit)},
   {k:"name",h:"Name",cf:r=>r.kind==="type"?esc(r.rtype):r.kind==="dmg"?`Damage: ${esc(r.desc)}`:esc(r.template)},
   {k:"units",h:"Units",num:1,f:r=>fmt(r.units,0),cf:r=>r.kind==="type"?fmt(r.count,0):""},
-  {k:"usage",h:"Miles / Hours",num:1,f:r=>"",sv:r=>null,cf:r=>r.kind==="dmg"?"":(r.per?useTxt(r.usage,r.per)+(r.kind==="asset"&&/^estimate/.test(r.basis||"")?' <span class="pill warn" title="No DVIR reading this month: unit lifetime average">est</span>':"")+(r.kind==="asset"&&r.per==="mile"&&!r.usage?' <span class="pill" title="No Geotab miles this month: fixed charge only">0 mi</span>':""):'<span class="muted">—</span>')},
+  {k:"usage",h:"Miles / Hours",num:1,f:r=>"",sv:r=>null,cf:r=>r.kind==="dmg"?"":(r.per?useTxt(r.usage,r.per)+(r.kind==="asset"&&r.per==="mile"&&!r.usage?' <span class="pill" title="No Geotab miles this month: fixed charge only">0 mi</span>':""):'<span class="muted">—</span>')},
   {k:"rate",h:"Maint. rate",num:1,f:r=>"",sv:r=>null,cf:r=>r.kind==="dmg"?"":(r.per?rateTxt(r.rate,r.per):`${money(r.kind==="type"?r.maint/r.count:r.maint)}/mo`)},
   {k:"base",h:"Base",num:1,f:r=>money(r.base),cf:r=>r.kind==="dmg"?"":money(r.base)},
   {k:"reg",h:"Registration",num:1,f:r=>money(r.reg),cf:r=>r.kind==="dmg"?"":money(r.reg)},
@@ -798,13 +798,12 @@ function renderKpis(){
   const M = curMonth();
   if(M){
     const st = monthStores(M), tot = k=>st.reduce((t,s)=>t+s[k],0), fl = tot("total")-tot("damages");
-    const est = M.units.filter(u=>u[4]==="hour" && /^estimate/.test(u[7]||"")).length;
     $("kpis").innerHTML = [
       [`Total charge, ${M.label}`, money(tot("total"),0), M.status==="sample"?"Test run – not billed":"Billed"],
       ["Flat rate", money(fl,0), `${fmt(M.units.length,0)} assets · ${st.length} locations`],
       ["Damages", money(tot("damages"),0), `${M.damages.length} event${M.damages.length===1?"":"s"} over $2,500`],
       ["Miles", fmt(M.units.reduce((t,u)=>t+(u[4]==="mile"?u[6]||0:0),0),0), "Geotab, mile-rated units"],
-      ["Hours", fmt(M.units.reduce((t,u)=>t+(u[4]==="hour"?u[6]||0:0),0),0), est?`${est} units on estimated hours`:"Forklifts and TMFLs"]
+      ["Hours", fmt(M.units.reduce((t,u)=>t+(u[4]==="hour"?u[6]||0:0),0),0), "Forklifts and TMFLs"]
     ].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join("");
     return;
   }
