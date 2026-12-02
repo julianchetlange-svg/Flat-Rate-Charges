@@ -180,17 +180,17 @@ textarea.in{font:12px/1.4 "IBM Plex Mono",monospace;width:100%;min-height:90px;p
   <!-- BACKTEST -->
   <section class="view" id="v-backtest">
     <div class="panel" style="margin-bottom:12px">
-      <h2>Back-test: the 2027 rates applied to Jan–Oct 2026 usage vs. what 2026 billed</h2>
+      <h2>Back-test: the 2027 rates applied to <span class="btRange">Jan–Oct</span> 2026 usage vs. what 2026 billed</h2>
       <p class="help" style="margin:0">Each unit is billed for the months it was in service at its current store: the asset-type fixed charge (base + registration + GPS + Lytx) plus maintenance at the type's $/mile or $/hour × that month's actual miles or hours (pickups $0.14, cars $0.09). Months with no telematics or hour reading use the unit's own average month. Trailers, carts, sweeper, reach truck and scissor lifts pay the flat monthly maintenance. Jan–Aug forklift/TMFL hours are estimates. Old = what the 2026 monthly flat-rate files billed (Jan–Oct). Accounting's allocation JEs and actual expense (through September) are at the bottom. Fuel is outside both.</p>
     </div>
     <div class="kpis" id="btKpis"></div>
     <div class="panel"><h2>By month: new rates vs. what 2026 billed</h2><p class="help">Old = the monthly flat-rate files sent to accounting: base flat rate by asset class, $0.42 per store mile, and $36 per Lytx camera. Damages and the excluded sites (450 Millworks was billed Jan–Aug) are shown but left out of the comparison. New rates cover every flat-rate location, including regions and offices.</p><div class="tablewrap" style="max-height:none"><table id="btMonth"></table></div></div>
-    <div class="panel"><h2>By asset type, Jan–Oct</h2><p class="help">Old base is billed by asset. The $0.42/mile and camera fees were billed by store, so they are estimated for each unit here: $0.42 × the unit's Geotab miles, and $36 for each month a road unit was billed. Totals tie to the billed amounts within a few percent (see the miles check).</p><div class="tablewrap"><table id="btType"></table></div></div>
+    <div class="panel"><h2>By asset type, <span class="btRange">Jan–Oct</span></h2><p class="help">Old base is billed by asset. The $0.42/mile and camera fees were billed by store, so they are estimated for each unit here: $0.42 × the unit's Geotab miles, and $36 for each month a road unit was billed. Totals tie to the billed amounts within a few percent (see the miles check).</p><div class="tablewrap"><table id="btType"></table></div></div>
     <div class="panel"><h2>Miles check: billed vs. Geotab</h2><p class="help">Miles billed at $0.42 against Geotab miles for mile-rated units at the same locations. Geotab miles follow each unit's current store, so a unit that moved during the year shifts miles between stores, but totals are comparable.</p><div class="tablewrap" style="max-height:none"><table id="btMiles"></table></div></div>
     <div class="panel"><h2>By store</h2><p class="help">"New, 2026 billing location" puts each unit's new charge where 2026 billed it. Units billed to a region department (761–768) are charged to that region even when the asset file shows them at a store, because their expense goes to the region. The accounting columns are the Jan–Sep allocation JEs and actual expense.</p>
       <div class="toolbar"><input type="search" id="btSearch" placeholder="Search store or asset…"><span class="muted small" id="btNote"></span></div>
       <div class="tablewrap"><table id="btStore"></table></div></div>
-    <div class="panel"><h2>By asset, Jan–Oct</h2><p class="help muted small" id="btAssetNote"></p><div class="tablewrap"><table id="btAsset"></table></div></div>
+    <div class="panel"><h2>By asset, <span class="btRange">Jan–Oct</span></h2><p class="help muted small" id="btAssetNote"></p><div class="tablewrap"><table id="btAsset"></table></div></div>
     <div class="panel"><h2>Against accounting, Jan–Sep</h2><p class="help">The 84 stores in accounting's allocation: new rates vs. the allocation JEs and actual expense (depreciation + supplier invoices).</p><div class="kpis" id="btKpis2" style="margin:0"></div></div>
   </section>
 
@@ -332,7 +332,7 @@ Monthly charge   = asset-type rate · Annual = monthly × 12</div>
 <script>
 const RAW = __ASSETS__;
 const MAINT = __MAINT__;
-const USAGE = __USAGE__;        // Jan–Oct 2026 miles/hours by unit (CPM analysis)
+const USAGE = __USAGE__;        // 2026 miles/hours by unit: Jan–Oct from the CPM analysis, later months from the monthly run's Geotab miles and hours of record
 const ACCT = __ACCT__;          // accounting: old flat-rate allocation by store/month + actual expense YTD
 const OLD = __OLD__;            // 2026 monthly flat-rate files: base / $0.42 mileage / camera / damages by store, base by asset
 const COST_EST = __COSTEST__;   // placeholder costs for assets missing Asset Original Value
@@ -1012,6 +1012,7 @@ function computeOld(M, byStore, byAsset, geo, stores){
 }
 const r2x = v=> v==null?null:Math.round(v*100)/100;
 function renderBacktest(){
+  document.querySelectorAll(".btRange").forEach(e=>e.textContent=`${USAGE.months[0]}–${USAGE.months[USAGE.months.length-1]}`);
   const B = computeBacktest(); CALC.BT = B;
   const th = B.thru, O = B.old, inAcct = B.stores.filter(s=>s.oldT!=null), L=B.M[B.M.length-1];
   const sum=(arr,k)=>arr.reduce((x,s)=>x+(s[k]||0),0), sa=a=>a.reduce((x,y)=>x+(y||0),0);
