@@ -154,7 +154,94 @@ def write_xlsx(path, ym, rows, units, new_u, meta, exempt, tot):
     wb.save(path)
 
 
+def run_actual(ym, xlsx):
+    """Compare the new-method run with the old program's ACTUAL file for the month (merged into old_billing_2026.json
+    by build_old_billing.py --merge). Damages are shown but left out of the like-for-like difference."""
+    O = j(DATA / 'old_billing_2026.json')
+    mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(ym[5:]) - 1]
+    i = O['months'].index(mon)
+    new_u = {r['unit']: r for r in csv.DictReader(open(DATA / 'history' / ym / 'billing_units.csv'))}
+    new_l = {r['location']: r for r in csv.DictReader(open(DATA / 'history' / ym / 'billing_locations.csv'))}
+    meta = j(DATA / 'history' / ym / 'meta.json')
+    _, mloc, _ = model(ym)
+    roster = {r['unit']: r for r in j(DATA / 'roster.json')['units']}
+    rows = []
+    for k in sorted((set(O['stores']) - {'450'}) | set(new_l), key=lambda s: (len(s), s)):
+        v = O['stores'].get(k)
+        b, va, c, dm, mi = ((v[x][i] if v else 0) for x in ('base', 'variable', 'camera', 'damages', 'miles'))
+        n = new_l.get(k, {})
+        nf, nv, nt = (float(n.get(x, 0) or 0) for x in ('fixed', 'variable', 'total'))
+        old_t = b + va + c
+        if not (old_t or nt or dm):
+            continue
+        rows.append([k, int(v['units'][i]) if v else 0, b, round(mi), va, c, round(old_t, 2), dm, nf, nv, nt,
+                     round(nt - old_t, 2), (nt / old_t - 1) if old_t else None, round(mloc.get(k, {}).get('miles', 0))])
+    tot = {x: sum(r[k] for r in rows) for x, k in (('base', 2), ('miles', 3), ('var', 4), ('cam', 5), ('old', 6),
+                                                    ('dmg', 7), ('nf', 8), ('nv', 9), ('new', 10), ('geo', 13))}
+    print(f"{ym} old ACTUAL: base {tot['base']:,.0f} + mileage {tot['var']:,.0f} ({tot['miles']:,.0f} mi) + cameras "
+          f"{tot['cam']:,.0f} = {tot['old']:,.0f} (+ damages {tot['dmg']:,.0f})")
+    print(f"{ym} new: {tot['new']:,.0f}; difference {tot['new'] - tot['old']:+,.0f} ({tot['new'] / tot['old'] - 1:+.1%})")
+    ur = []
+    old_assets = {a: v for a, v in O['assets'].items() if v[3][i]}
+    for a in sorted(set(old_assets) | set(new_u), key=lambda x: (x not in new_u, x)):
+        ov = old_assets.get(a); n = new_u.get(a, {})
+        r = roster.get(a, {})
+        ur.append([a, (n.get('template') or (ov[1] if ov else None)), ov[0] if ov else None, n.get('billed_to'),
+                   ov[3][i] if ov else None, float(n['fixed']) if n else None, float(n['variable']) if n else None,
+                   float(n['total']) if n else None, n.get('usage') or None, n.get('usage_basis'),
+                   'location differs' if ov and n and ov[0] != n.get('billed_to') else
+                   ('old only (not on roster)' if ov and not n else ('new only' if n and not ov else ''))])
+    if xlsx:
+        import openpyxl
+        from openpyxl.styles import Font, PatternFill, Alignment
+        wb = openpyxl.Workbook(); hdr = Font(bold=True, color='FFFFFF'); fill = PatternFill('solid', fgColor='415635')
+        def sheet(ws, head, data, money=(), pct=(), num=()):
+            ws.append(head)
+            for c in ws[1]: c.font = hdr; c.fill = fill; c.alignment = Alignment(wrap_text=True, vertical='top')
+            for r in data: ws.append(r)
+            for col in money:
+                for c in ws[col][1:]: c.number_format = '$#,##0.00'
+            for col in pct:
+                for c in ws[col][1:]: c.number_format = '0.0%'
+            for col in num:
+                for c in ws[col][1:]: c.number_format = '#,##0'
+            for c in ws[1]: ws.column_dimensions[c.column_letter].width = max(11, min(30, len(str(c.value)) + 2))
+            ws.freeze_panes = 'B2'
+        ws = wb.active; ws.title = 'Summary'
+        ws.append([f'Old (actual) vs New Flat Rate – {mon} {ym[:4]}']); ws['A1'].font = Font(bold=True, size=14); ws.append([])
+        for a, b, fmt in [('Old program – actual file', None, None), ('Base', tot['base'], '$'),
+                          (f"Mileage ($0.42 x {tot['miles']:,.0f} mi)", tot['var'], '$'), ('Lytx cameras', tot['cam'], '$'),
+                          ('Old total (excl. damages)', tot['old'], '$'), ('Damages (billed separately)', tot['dmg'], '$'),
+                          ('', None, None), ('New method – November sample', None, None), ('Fixed (locked 2027)', tot['nf'], '$'),
+                          ('Variable (maintenance)', tot['nv'], '$'), ('New total', tot['new'], '$'), ('', None, None),
+                          ('Difference (new − old, excl. damages)', tot['new'] - tot['old'], '$'),
+                          ('Difference %', tot['new'] / tot['old'] - 1, '%'), ('', None, None),
+                          ('Geotab miles, same units', tot['geo'], 'n'), ('Old file miles', tot['miles'], 'n')]:
+            ws.append([a, b])
+            if fmt == '$': ws.cell(ws.max_row, 2).number_format = '$#,##0'
+            if fmt == '%': ws.cell(ws.max_row, 2).number_format = '0.0%'
+            if fmt == 'n': ws.cell(ws.max_row, 2).number_format = '#,##0'
+            if a.startswith(('Old program', 'New method', 'Old total', 'New total', 'Difference')):
+                ws.cell(ws.max_row, 1).font = Font(bold=True)
+        ws.append([])
+        for n_ in [f"New method: locked 2027 fixed + maintenance at {meta['window'][0]} to {meta['window'][1]} rates; "
+                   f"{'; '.join(meta.get('warnings', []))}.",
+                   'Old file splits 900 Corporate units into cost centers 510/530/590/610/620/740; the new run bills them to 900.',
+                   'Units in the old file but not on the roster (not billed by the new run) are listed on By Unit.']:
+            ws.append([n_])
+        ws.column_dimensions['A'].width = 44; ws.column_dimensions['B'].width = 16
+        sheet(wb.create_sheet('By Location'), ['Location', 'Old Units', 'Old Base', 'Old Miles', 'Old Mileage', 'Old Cameras',
+              'Old Total (excl. dmg)', 'Old Damages', 'New Fixed', 'New Variable', 'New Total', 'New − Old', 'Change %',
+              'Geotab Miles (new)'], rows, money=('C', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'), pct=('M',), num=('D', 'N'))
+        sheet(wb.create_sheet('By Unit'), ['Unit', 'Template', 'Old Location', 'New Billed To', 'Old Base',
+              'New Fixed', 'New Variable', 'New Total', 'New Miles / Hours', 'New Usage Basis', 'Note'], ur,
+              money=('E', 'F', 'G', 'H'), num=('I',))
+        wb.save(xlsx)
+    return rows, tot
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('ym'); ap.add_argument('--xlsx')
+    ap.add_argument('--actual', action='store_true', help="compare with the old program's actual file for the month")
     a = ap.parse_args()
-    run(a.ym, a.xlsx)
+    (run_actual if a.actual else run)(a.ym, a.xlsx)

@@ -6,6 +6,9 @@ Usage:
 Each file needs sheets 'Flat Rate Fixed Variable' (pivot by store: asset-class base rates, 'Variable Charge',
 'Camera Monthly Fee', 'DAMAGES - ...' lines) and 'Data Detail' (one row per asset with Charge).
 Writes data/old_billing_2026.json.
+
+  python scripts/build_old_billing.py --merge FILE_NOV.xlsx   adds (or replaces) months in the existing
+  data/old_billing_2026.json without needing the earlier files.
 """
 import sys, re, json, collections
 from pathlib import Path
@@ -59,8 +62,42 @@ def load(path):
     return m, total, stores, assets, dmg_lines
 
 
+def merge(paths):
+    f = ROOT / 'data' / 'old_billing_2026.json'
+    out = json.loads(f.read_text())
+    for p in paths:
+        m, total, stores, assets, dmg = load(p)
+        mon = MONTHS[m][:3]
+        print(f'{MONTHS[m]}: total {total:,.0f}, {len(stores)} locations, {len(assets)} assets')
+        if mon in out['months']:
+            j = out['months'].index(mon)
+        else:                                   # months are appended in calendar order
+            out['months'].append(mon); out['totals'].append(0); j = len(out['months']) - 1
+            for d in out['stores'].values():
+                for k in d: d[k].append(0)
+            for e in out['assets'].values():
+                e[3].append(0)
+        n = len(out['months'])
+        out['totals'][j] = round(total, 2)
+        for d in out['stores'].values():
+            for k in d: d[k][j] = 0
+        for e in out['assets'].values():
+            e[3][j] = 0
+        for s, c in stores.items():
+            d = out['stores'].setdefault(s, {k: [0] * n for k in ('base', 'variable', 'camera', 'damages', 'units', 'miles')})
+            for k in d: d[k][j] = round(c.get(k, 0), 2)
+        for s, a, cls, fn, ch in assets:
+            e = out['assets'].setdefault(a, [s, cls, fn, [0] * n])
+            e[0], e[1], e[2] = s, cls, fn
+            e[3][j] = round(e[3][j] + ch, 2)
+        out['damages'] = [x for x in out['damages'] if x[0] != mon] + [[mon] + x for x in dmg]
+    f.write_text(json.dumps(out, separators=(',', ':')))
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 2: sys.exit(__doc__)
+    if sys.argv[1] == '--merge':
+        merge(sys.argv[2:]); sys.exit()
     loaded = {}
     for p in sys.argv[1:]:
         m, total, stores, assets, dmg = load(p)
