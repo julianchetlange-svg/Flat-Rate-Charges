@@ -303,7 +303,11 @@ def archive_spend(spend):
     f = DATA / 'spend_archive.json'
     A = j(f) if f.exists() else {'months': {}, 'partial': [], 'sources': {}}
     win = window(spend['window'][1])
-    for m in win:
+    run = str(spend.get('run') or '')
+    use = win if run.endswith('-01') or win[0] not in A['months'] else win[1:]
+    # Fexa's 365-day filter starts on the send date: a report sent after the 1st has only part of its oldest month,
+    # so that month keeps the archive's (complete) figures
+    for m in use:
         A['months'][m] = {u: v['months'][m] for u, v in spend['units'].items() if v['months'].get(m)}
         A['sources'][m] = spend.get('run')
     A['partial'] = [m for m in A['partial'] if m not in win] + [win[-1]]
