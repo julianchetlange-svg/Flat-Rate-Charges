@@ -118,7 +118,7 @@ python3 scripts/roster.py Daily_Fleet_Asset_Report.xlsx --csv roster_changes.csv
 ```
 
 ## Monthly miles from Geotab
-`scripts/geotab_miles.py` reads the Geotab "Asset Utilization Report" (sheet Report, header row 12; Distance driven = miles, Odometer). Rows with no VIN are dropped. Units match on VIN = Asset Serial Number on `data/roster.json`, then on the unit number in Asset. Rows not on the roster (rentals, For Sale, OOS Risk units off the asset list) are ignored and listed. Road units on the roster with no row or 0 miles are recorded at 0 (fixed charge only). A report that doesn't cover the whole month (To must be the 1st of the next month) is flagged `partial`; miles are not scaled.
+`scripts/geotab_miles.py` reads the Geotab "Asset Utilization Report" (sheet Report, header row 12; Distance driven = miles, Odometer). Rows with no VIN are dropped. Units match on VIN = Asset Serial Number on `data/roster.json`, then on the unit number in Asset. Rows not on the roster (rentals, For Sale, OOS Risk units off the asset list) are ignored and listed. Road units on the roster with no row or 0 miles are recorded at 0 (fixed charge only). A report that doesn't cover the whole month is flagged `partial` (miles are not scaled): From must be the 1st and To the last day (Geotab writes 00:00 or 23:59:59; only the date counts) or the 1st of the next month, and a pull stamp in the file name (`_YYYYMMDD_HHMMSS`) on or before the last day also means partial.
 ```
 python3 scripts/geotab_miles.py Default_Asset_Utilization_Report_*.xlsx 2026-11   # -> data/miles/2026-11.json
 ```
@@ -132,3 +132,30 @@ python3 scripts/geotab_miles.py Default_Asset_Utilization_Report_*.xlsx 2026-11
 python3 scripts/monthly_run.py 2026-11 --sample --xlsx Fleet_Flat_Rate_2026-11_Sample.xlsx
 ```
 The run stops if the Geotab report doesn't cover the whole month (`--allow-partial` overrides) and lists hour units billed on estimates.
+
+## Monthly procedure (run on the 1st; as used for the December 2026 test run, 1/1/2027)
+All feeds arrive at mccoysfleet@gmail.com. Steps, in order:
+```
+python3 scripts/roster.py "Daily Fleet Asset Report.xls" --csv roster_changes.csv            # Fexa, ~2 AM on the 1st
+python3 scripts/rolling12_spend.py "Rolling 12 Asset Spend Data.xls" 2027-01-01               # Fexa, 4 AM on the 1st; merged into data/spend_archive.json
+python3 scripts/hour_meter.py ingest DVIR-REPORT-MASTER-2026-12-*.csv                          # HedronMX, daily (ingest each day as it arrives)
+python3 scripts/hour_meter.py month 2026-12 --roster data/roster.json --xlsx Forklift_TMFL_Hours_Dec_2026.xlsx
+python3 scripts/geotab_miles.py Default_Asset_Utilization_Report_*.xlsx 2026-12
+python3 scripts/monthly_run.py damages-from-old "Flat Rate December 2026.xlsx" 2026-12         # until the Fexa damage report exists
+python3 scripts/monthly_run.py 2026-12 --sample --xlsx "Fleet Flat Rate - December 2026 (Sample).xlsx"
+python3 scripts/old_method_sample.py 2026-12 --actual --file "Flat Rate December 2026.xlsx" --xlsx "Old vs New Flat Rate - December 2026.xlsx"   # 2026 months only; after any --replace-sample rerun
+python3 scripts/add_usage_month.py 2026-12                                                     # back-test, once the old month's file is in
+python3 scripts/build_html.py                                                                  # then republish the calculator
+```
+- **Hours:** `scripts/hour_meter.py` applies `docs/hour_meter_reading_rules.md` (replaces `dvir_hours.py` for 2027). DVIR files start with a `sep=;` line; a day with no forklift inspections (e.g. 12/27/2026) ingests 0 readings.
+- **Rates:** the 12 complete months ending the month before the billed month, from the spend archive (Fexa caps reports at 365 days).
+- **Damages:** events of **$2,500 or more** bill to the unit's billed-to location as their own line; below $2,500 is covered by the rate. From 2027 the source is a Fexa damage report (user, 1/1/2027), filtered by the run.
+- **Only locations already on the flat-rate report are billed**; a unit at a new location is held for review.
+
+## Run log
+| Month | Status | Run | Flat rate | Damages | Total | Old program (excl. damages) | New − old |
+|---|---|---|---|---|---|---|---|
+| November 2026 | sample (not billed) | 12/1–12/2/2026 | $1,681,912 | $21,878 | $1,703,790 | $1,683,434 | −$1,522 (−0.1%) |
+| December 2026 | sample (not billed) | 1/1/2027 | $1,700,370 | $12,740 | $1,713,110 | $1,693,146 | +$7,224 (+0.4%) |
+
+**December 2026 test run (1/1/2027):** 1,175 units; fixed $932,479 + maintenance $767,891; rates on Dec 2025–Nov 2026 spend (12 of 23 maintenance rates moved slightly vs November); Geotab 693,791 road miles (old file billed 657,349); hours from 28 DVIR days (12/1, 12/20, 12/25 missing), 170 hour units on estimates (129 TMFLs). The 900 units now bill to cost centers 510/530/590/610/620/740. Damages from the old December file: 112 380073 $5,113.35, 39 755008 $4,776.72, 86 753071 $2,849.44. Old-vs-new: 44 stores up, 58 down; 4 units moved by Asset Location (694008/697001 33→765, 241003/753038 38→763); 8 units only in the old file ($7,360), 6 only in the new run ($9,786). Open: 602002 (billed; user said terminated), 602001 (new pickup at 387, no origination date). Back-test now Jan–Dec. Live billing starts with January 2027 (Feb 1 run).
