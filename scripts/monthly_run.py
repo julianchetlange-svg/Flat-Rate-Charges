@@ -37,7 +37,8 @@ Usage:
   python3 scripts/monthly_run.py damages-from-old Flat_Rate_November_2026.xlsx 2026-11   # damage events -> data/damages
 
 Damages (user, 12/2/2026): data/damages/YYYY-MM.json events (store, unit, description, amount) are billed as their own
-line to the unit's billed-to location when over $2,500 (smaller events are covered by the rate).
+line to the unit's billed-to location when $2,500 or more (smaller events are covered by the rate). From 2027 the
+events come from a Fexa damage report (format to come).
 """
 import sys, re, json, csv, argparse, calendar, datetime as dt, collections
 from pathlib import Path
@@ -333,7 +334,8 @@ def lagged_spend(ym, A):
             'units': units, 'log': {}}
 
 
-DAMAGE_MIN = 2500.0      # only damage events over $2,500 bill to the store; smaller ones are in the rate (11/18/2026)
+DAMAGE_MIN = 2500.0      # damage events of $2,500 or more bill to the store; those below are in the rate (11/18/2026;
+                         # 1/1/2027: the 2027 source is a Fexa damage report, filtered here, nothing below $2,500)
 
 
 def damages_from_old(path, ym):
@@ -362,8 +364,8 @@ def load_damages(ym, roster):
     for e in j(f)['events']:
         r = roster.get(e['unit'])
         loc = r['billed_to'] if r else e['store']
-        out.append(dict(e, location=loc, billed=e['amount'] > DAMAGE_MIN,
-                        note=None if e['amount'] > DAMAGE_MIN else f'not over ${DAMAGE_MIN:,.0f}: covered by the rate'))
+        out.append(dict(e, location=loc, billed=e['amount'] >= DAMAGE_MIN,
+                        note=None if e['amount'] >= DAMAGE_MIN else f'below ${DAMAGE_MIN:,.0f}: covered by the rate'))
     return out
 
 
@@ -479,7 +481,7 @@ def xlsx_report(path, ym, rates, rows, loc, meta, damages=()):
     ws.append(['Base', sum(r['base'] for r in rows)]); ws.append(['Registration', sum(r['registration'] for r in rows)])
     ws.append(['GPS', sum(r['gps'] for r in rows)]); ws.append(['Lytx', sum(r['lytx'] for r in rows)])
     ws.append(['Maintenance', sum(r['variable'] for r in rows)]); ws.append(['Flat rate total', sum(r['total'] for r in rows)])
-    ws.append([f'Damages (events over ${DAMAGE_MIN:,.0f})', sum(e['amount'] for e in damages if e['billed'])])
+    ws.append([f'Damages (events ${DAMAGE_MIN:,.0f} and over)', sum(e['amount'] for e in damages if e['billed'])])
     ws.append(['Total billed', sum(r['total'] for r in rows) + sum(e['amount'] for e in damages if e['billed'])])
     ws.cell(ws.max_row, 1).font = Font(bold=True)
     for r in ws.iter_rows(min_row=ws.max_row - 7, max_row=ws.max_row):

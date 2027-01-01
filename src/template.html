@@ -803,7 +803,7 @@ function renderKpis(){
     $("kpis").innerHTML = [
       [`Total charge, ${M.label}`, money(tot("total"),0), M.status==="sample"?"Test run – not billed":"Billed"],
       ["Flat rate", money(fl,0), `${fmt(M.units.length,0)} assets · ${st.length} locations`],
-      ["Damages", money(tot("damages"),0), `${M.damages.length} event${M.damages.length===1?"":"s"} over $2,500`],
+      ["Damages", money(tot("damages"),0), `${M.damages.length} event${M.damages.length===1?"":"s"} of $2,500 or more`],
       ["Miles", fmt(M.units.reduce((t,u)=>t+(u[4]==="mile"?u[6]||0:0),0),0), "Geotab, mile-rated units"],
       ["Hours", fmt(M.units.reduce((t,u)=>t+(u[4]==="hour"?u[6]||0:0),0),0), "Forklifts and TMFLs"]
     ].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join("");
