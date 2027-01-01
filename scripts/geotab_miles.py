@@ -56,7 +56,9 @@ def run(path, ym, roster_path):
     # last day but stops at the pull time: its file name carries the pull stamp, checked below.
     last = dt.datetime(y, m, calendar.monthrange(y, m)[1])
     first = dt.datetime(y, m, 1)
-    complete = frm == first and to in (last, last + dt.timedelta(days=1))
+    # Geotab writes To as midnight or as 23:59:59 on the last day (both mean through the end of it); compare dates.
+    d = lambda x: x.date() if isinstance(x, dt.datetime) else None
+    complete = d(frm) == first.date() and d(to) in (last.date(), (last + dt.timedelta(days=1)).date())
     stamp = re.search(r'_(\d{8})_\d{6}', Path(path).name)
     if complete and stamp and dt.datetime.strptime(stamp.group(1), '%Y%m%d') <= last:
         complete = False                                  # pulled before the month was over

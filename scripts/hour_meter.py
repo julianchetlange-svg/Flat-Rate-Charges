@@ -350,7 +350,9 @@ def month(ym, as_of=None, roster_path=None, xlsx=None):
     for v in out.values():
         if v['hours'] is None and v['basis'] == 'TMFL fleet average':
             v['hours'] = round(tavg * (((as_of - first).days + 1) / E.day if as_of < E else 1.0), 1)
+    days_in = sorted(k for k in S['files'] if k[:7] == ym)
     meta = dict(month=ym, as_of=as_of.isoformat(), month_to_date=as_of < E, source='hour_meter',
+                file=f"DVIR daily reports {len(days_in)} days, {days_in[0][5:] if days_in else ''} to {days_in[-1][5:] if days_in else ''}",
                 rules='docs/hour_meter_reading_rules.md', dvir_days=sorted(k for k in S['files'] if k[:7] == ym),
                 tmfl_fleet_avg=tavg, unknown_assets=unknown, built=dt.date.today().isoformat())
     dest = DATA / 'hours' / f'{ym}.json'

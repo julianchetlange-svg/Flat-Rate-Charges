@@ -1,0 +1,21 @@
+{
+ "month": "2026-12",
+ "status": "sample",
+ "run": "2027-01-01T11:57:16",
+ "window": [
+  "2025-12",
+  "2026-11"
+ ],
+ "rate_basis": "12 complete months ending the month before (spend archive)",
+ "spend_file": "archive (2026-12-01, 2027-01-01)",
+ "miles_file": "Default_Asset_Utilization_Report_20270101_115333.xlsx",
+ "hours_file": "DVIR daily reports 28 days, 12-02 to 12-31",
+ "roster_file": "Daily Fleet Asset Report 2027-01-01.xls",
+ "units": 1175,
+ "total": 1700370.23,
+ "warnings": [
+  "170 hour-rated units billed on estimated hours"
+ ],
+ "damages": 0,
+ "total_with_damages": 1700370.23
+}
