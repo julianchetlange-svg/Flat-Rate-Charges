@@ -155,7 +155,7 @@ def write_xlsx(path, ym, rows, units, new_u, meta, exempt, tot):
     wb.save(path)
 
 
-def run_actual(ym, xlsx):
+def run_actual(ym, xlsx, a_file=None):
     """Compare the new-method run with the old program's ACTUAL file for the month (merged into old_billing_2026.json
     by build_old_billing.py --merge). Damages are shown but left out of the like-for-like difference."""
     O = j(DATA / 'old_billing_2026.json')
@@ -185,6 +185,21 @@ def run_actual(ym, xlsx):
     print(f"{ym} old ACTUAL: base {tot['base']:,.0f} + mileage {tot['var']:,.0f} ({tot['miles']:,.0f} mi) + cameras "
           f"{tot['cam']:,.0f} = {tot['old']:,.0f} (+ damages {tot['dmg']:,.0f})")
     print(f"{ym} new: {tot['new']:,.0f}; difference {tot['new'] - tot['old']:+,.0f} ({tot['new'] / tot['old'] - 1:+.1%})")
+    # keep the old program's actual month with the run's history (the calculator and later comparisons read it);
+    # a --replace-sample rerun of monthly_run.py rewrites meta.json, so run this after it
+    hd = DATA / 'history' / ym
+    with open(hd / 'old_program_billing_locations.csv', 'w', newline='') as fh:
+        w = csv.writer(fh, lineterminator='\n'); w.writerow(['location', 'base', 'variable', 'camera', 'damages', 'miles', 'total'])
+        for k, v in sorted(O['stores'].items(), key=lambda x: (len(x[0]), x[0])):
+            if k == '450':
+                continue
+            b, va, c, dm, mi = (v[x][i] for x in ('base', 'variable', 'camera', 'damages', 'miles'))
+            if b or va or c or dm:
+                w.writerow([k, b, va, c, dm, mi, round(b + va + c + dm, 2)])
+    meta['old_program_actual'] = dict(file=a_file,
+                                      total=round(tot['old'] + tot['dmg'], 2), total_excl_damages=round(tot['old']),
+                                      damages=round(tot['dmg']), miles=round(tot['miles']))
+    (hd / 'meta.json').write_text(json.dumps(meta, indent=1))
     ur = []
     old_assets = {a: v for a, v in O['assets'].items() if v[3][i]}
     for a in sorted(set(old_assets) | set(new_u), key=lambda x: (x not in new_u, x)):
@@ -251,5 +266,6 @@ def run_actual(ym, xlsx):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('ym'); ap.add_argument('--xlsx')
     ap.add_argument('--actual', action='store_true', help="compare with the old program's actual file for the month")
+    ap.add_argument('--file', help='name of the old program file, recorded in meta.json')
     a = ap.parse_args()
-    (run_actual if a.actual else run)(a.ym, a.xlsx)
+    run_actual(a.ym, a.xlsx, a.file) if a.actual else run(a.ym, a.xlsx)

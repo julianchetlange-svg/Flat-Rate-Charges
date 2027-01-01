@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "status": "sample",
- "run": "2027-01-01T11:57:16",
+ "run": "2027-01-01T12:01:47",
  "window": [
   "2025-12",
   "2026-11"
@@ -16,6 +16,13 @@
  "warnings": [
   "170 hour-rated units billed on estimated hours"
  ],
- "damages": 0,
- "total_with_damages": 1700370.23
+ "damages": 12739.51,
+ "total_with_damages": 1713109.74,
+ "old_program_actual": {
+  "file": "Flat Rate December 2026.xlsx",
+  "total": 1705885.48,
+  "total_excl_damages": 1693146,
+  "damages": 12740,
+  "miles": 657349
+ }
 }
