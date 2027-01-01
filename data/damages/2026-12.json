@@ -1,0 +1,23 @@
+{
+ "source": "Flat Rate December 2026.xlsx",
+ "events": [
+  {
+   "store": "112",
+   "unit": "380073",
+   "description": "fork positioner bent",
+   "amount": 5113.35
+  },
+  {
+   "store": "39",
+   "unit": "755008",
+   "description": "headache rack bent",
+   "amount": 4776.72
+  },
+  {
+   "store": "86",
+   "unit": "753071",
+   "description": "753071 bumper was ripped off",
+   "amount": 2849.44
+  }
+ ]
+}

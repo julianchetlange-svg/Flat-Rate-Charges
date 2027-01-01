@@ -26,7 +26,7 @@ EX = {'353', '355', '355CD', '356', '359', '489', '450', '950'}
 # spelling variants -> store number (confirm new ones with the user)
 ALIASES = {
     'bee caves': '74', 'rosenburg': '38', 'north corpus': '17', 'manchaca': '62', 'dayton dist': '353',
-    'midland distribution': '356', 'burnet': '359', 'burnet distribution center': '359', 'millwork': '450',
+    'midland distribution': '356', 'burnet': '359', 'burnet distribution center': '359', 'burnet relaod': '359', 'millwork': '450',
     'millworks': '450', 'new braunfels millwork': '450', 'central delivery': '355CD', 'fleet': '735',
 }
 # where a unit is physically sitting with an outside party; billing stays with its Store Number
@@ -79,18 +79,39 @@ def resolve(loc, store_no, store_name, names):
     return store_no, 'unresolved', f'unresolved location: {loc}'
 
 
+def known_locations():
+    """Locations that have been on the flat-rate report before (user, 12/27/2026): billed in the 2026 monthly files or in
+    the monthly run's history. A unit assigned anywhere else is listed for review, not billed."""
+    known = set()
+    ob = DATA / 'old_billing_2026.json'
+    if ob.exists():
+        for s, v in json.loads(ob.read_text())['stores'].items():
+            if any((v[k][i] or 0) for k in ('base', 'variable', 'camera') for i in range(len(v['base']))):
+                known.add(s)
+    for f in (DATA / 'history').glob('*/billing_locations.csv'):
+        for r in csv.DictReader(open(f)):
+            known.add(r['location'])
+    return known - EX
+
+
 def load(path):
-    d = pd.read_excel(path, header=1, dtype=str)
-    d.columns = [c.strip() for c in d.columns]
+    raw = pd.read_excel(path, header=None, dtype=str)
+    hdr = next(i for i in range(min(10, len(raw))) if 'Store Number' in [str(x).strip() for x in raw.iloc[i]])
+    d = pd.read_excel(path, header=hdr, dtype=str)       # emailed .xls: headings on row 1; saved .xlsx copies: row 2
+    d.columns = [str(c).strip() for c in d.columns]
+    known = known_locations()
     names = {key(n): norm_store(s) for n, s in zip(d['Store Name'], d['Store Number'])}
     out = []
     for _, r in d.iterrows():
         sn = norm_store(r['Store Number'])
         to, rule, flag = resolve(r['Asset Location'], sn, r['Store Name'], names)
         cost = pd.to_numeric(r.get('Asset Original Value'), errors='coerce')
+        new_loc = to not in EX and known and to not in known
+        if new_loc:
+            flag = (flag + '; ' if flag else '') + f'location {to} has not been on the flat-rate report: not billed, review'
         out.append(dict(unit=str(r['Asset Name']).strip(), template=r['Asset Template Name'], store=sn,
                         store_name=r['Store Name'], asset_location=r['Asset Location'], billed_to=to, rule=rule,
-                        flag=flag, charge=to not in EX, status=r['Asset Status'], ownership=r['Asset Ownership'],
+                        flag=flag, charge=to not in EX and not new_loc, status=r['Asset Status'], ownership=r['Asset Ownership'],
                         serial=r['Asset Serial Number'], origination=r['Asset Date of Origination'],
                         cost=None if pd.isna(cost) or cost <= 0 else float(cost)))
     return out
@@ -108,6 +129,10 @@ if __name__ == '__main__':
     moved = [r for r in rows if r['billed_to'] != r['store']]
     print(f'{len(rows)} units; {len(moved)} bill somewhere other than their Store Number; '
           f'{sum(r["charge"] for r in rows)} on flat rate')
+    rev = [r for r in rows if r['flag'] and 'has not been on the flat-rate report' in r['flag']]
+    print(f'new locations for review: {len(rev)}', [(r['unit'], r['billed_to'], r['asset_location']) for r in rev][:20])
+    unres = [r for r in rows if r['rule'] == 'unresolved']
+    print(f'unresolved locations: {len(unres)}', [(r['unit'], r['store'], r['asset_location']) for r in unres][:20])
     if a.csv:
         with open(a.csv, 'w', newline='') as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator='\n'); w.writeheader()
